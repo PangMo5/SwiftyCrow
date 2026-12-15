@@ -80,6 +80,9 @@ enum OCRVisualSpacing {
       let advance = advances.isEmpty ? 0 : advances[advances.count / 2]
       let minimumGap = max(3, inkHeight * 0.85, advance * 1.8)
       var gaps = zip(columns, columns.dropFirst()).filter { CGFloat($1 - $0 - 1) >= minimumGap }
+      if !gaps.isEmpty, !hasControlSeparator, !possibleIcon, isJustifiedRow(line, among: result.lines) {
+        return [line]
+      }
       var accessoryBoundary: Int?
       let prefixEnd = line.styleRuns.first(where: { $0.range.location == 0 && NSMaxRange($0.range) == prefix.utf16.count })?.box
         .maxX
@@ -226,6 +229,46 @@ enum OCRVisualSpacing {
   // MARK: Private
 
   private static let whitespace = try! NSRegularExpression(pattern: #"\s+"#)
+
+  /// Justification can put a button-sized gap between every word. Require
+  /// the same physical column above and below the row and two explicit
+  /// wrap links before giving the paragraph priority over those gaps.
+  private static func isJustifiedRow(_ line: OCRResult.Line, among lines: [OCRResult.Line]) -> Bool {
+    guard
+      let group = line.recognitionGroupID,
+      line.continuesToNextLine == true,
+      !line.preventsJoining,
+      line.tableCell == nil
+    else { return false }
+    let box = line.boundingBoxNormalized
+    var previous = false
+    var following = false
+    for other in lines where other.recognitionGroupID == group && other.recognitionContextID == line.recognitionContextID {
+      let peer = other.boundingBoxNormalized
+      let height = max(peer.height, box.height)
+      let distance = abs(peer.midY - box.midY)
+      guard
+        !other.isVerticalBlock,
+        !other.preventsJoining,
+        other.tableCell == nil,
+        distance >= height * 0.65,
+        distance <= height * 1.65,
+        min(peer.height, box.height) > height * 0.65,
+        abs(peer.minX - box.minX) * line.imageAspectRatio < height * 0.5,
+        abs(peer.maxX - box.maxX) * line.imageAspectRatio < height * 0.6
+      else { continue }
+      if peer.midY < box.midY, other.continuesToNextLine == true {
+        previous = true
+      }
+      if peer.midY > box.midY {
+        following = true
+      }
+      if previous, following {
+        return true
+      }
+    }
+    return false
+  }
 
   private static func distance(_ a: OverlayColor, _ b: OverlayColor) -> CGFloat {
     max(abs(a.red - b.red), abs(a.green - b.green), abs(a.blue - b.blue))

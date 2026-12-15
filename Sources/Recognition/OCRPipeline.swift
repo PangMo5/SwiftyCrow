@@ -208,9 +208,10 @@ enum OCRPipeline {
     logStage("Repeated row recovery", since: repeatedRowsStarted)
     // Coverage uses this input's coordinates and ownership. The remainder
     // input still covers text outside every detached content plane.
-    let uncovered = OCRCoverage.uncovered(
+    let uncovered = OCRCoverage.missingRows(
       detected,
       by: lines.flatMap(OCRCoverage.evidenceBoxes),
+      image: image,
     )
     if let crop = OCRCoverage.cropBounds(for: uncovered, imageSize: CGSize(width: image.width, height: image.height)) {
       let supplementalStarted = clock.now
@@ -222,13 +223,13 @@ enum OCRPipeline {
           CGFloat(image.height),
       )
       let previousCount = lines.count
-      lines = OCRCandidateReconciler.adding(supplemental, to: lines)
+      lines = OCRCandidateReconciler.adding(supplemental.filter { OCRCoverage.fillsGap($0, in: uncovered) }, to: lines)
       try traceObserver?("coverage", lines)
       logStage("Uncovered text recognition", since: supplementalStarted)
       Log.ocr.debug("Recognized \(lines.count - previousCount, privacy: .public) additional lines in uncovered text regions")
     }
     let gapRecoveryStarted = clock.now
-    let gapRecovered = try await OCRCoverage.recoveringUncoveredRows(detected, recognized: lines, image: image) { crop in
+    let gapRecovered = try await OCRCoverage.recoveringUncoveredRows(uncovered, recognized: lines, image: image) { crop in
       try await VisionTextRecognizer.additionalText(
         in: image,
         language: language,
@@ -249,6 +250,10 @@ enum OCRPipeline {
     lines = try await OCRLineRefiner.refine(lines, in: image, language: language)
     try traceObserver?("lines", lines)
     logStage("Line refinement", since: lineRefinementStarted)
+    let readingStarted = clock.now
+    lines = try await OCRReadingRecovery.recover(lines, image: image, language: language)
+    try traceObserver?("reading", lines)
+    logStage("Script and glyph count verification", since: readingStarted)
     let inlineStarted = clock.now
     lines = try await OCRInlineScriptRecovery.recover(lines, image: image)
     try traceObserver?("scripts", lines)

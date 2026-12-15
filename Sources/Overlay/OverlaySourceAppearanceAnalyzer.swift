@@ -369,6 +369,12 @@ enum OverlaySourceAppearanceAnalyzer {
       if !line.isVerticalBlock, line.appearance.inkHeightScale > 0 {
         line.horizontalInkScale = line.appearance.inkHeightScale
       }
+      if let styleRaster, OCRGeometry.hasUprightInk(line, width: styleRaster.width, height: styleRaster.height, sample: {
+        styleRaster.color(at: $1 * styleRaster.width + $0)
+      }) {
+        line.rotationRadians = 0
+        line.orientedBox = nil
+      }
       if ruleBand.height < 1 {
         line.replacementPatches = line.replacementPatches.map { patch in
           var patch = patch
@@ -379,7 +385,12 @@ enum OverlaySourceAppearanceAnalyzer {
       return line
     })
     guard !Task.isCancelled else { return result }
-    let assigned = OCRTableStructure.classifyingObservedCells(styled, cells: tableCells)
+    let controls = styleRaster.map { raster in
+      OCRInterfaceRows.resolve(styled, width: raster.width, height: raster.height) {
+        raster.color(at: $1 * raster.width + $0)
+      }
+    } ?? styled
+    let assigned = OCRTableStructure.classifyingObservedCells(controls, cells: tableCells)
     let references = styleRaster.map { completingChromaticReferences(assigned, raster: $0) } ?? assigned
     let separated = OCRInlineSourceFragments.capturingAnnotations(
       OCRVisualStructure.separatingCompoundControls(OCRVisualStructure.separatingStyleAccessories(references)),
@@ -397,7 +408,8 @@ enum OverlaySourceAppearanceAnalyzer {
         sample: { x, y in raster.color(at: y * raster.width + x) },
       )
     } ?? rubyOwned
-    let prepared = OCRVisualStructure.preservingIdentifierTags(spaced.removingNestedDuplicates()).absorbingRubyAnnotations()
+    let aligned = OCRInterfaceRows.aligningTicks(spaced.removingNestedDuplicates(), imageHeight: image.height)
+    let prepared = OCRVisualStructure.preservingIdentifierTags(aligned).absorbingRubyAnnotations()
     didPrepareParagraphs?(prepared.lines)
     let coalesced = prepared.coalescingParagraphFragments(clearVerticalExpansion: styleRaster.map { raster in
       { lhs, rhs in
@@ -475,6 +487,43 @@ enum OverlaySourceAppearanceAnalyzer {
         line.surface = previousSurface.flatMap {
           isCompactTextSurface($0, around: sourceBox) ? $0 : nil
         } ?? updatedSurface ?? previousSurface
+      }
+      if
+        !line.isVerticalBlock,
+        let surface = line.surface,
+        surface.confidence >= 0.5,
+        isCompactTextSurface(surface, around: line.boundingBoxNormalized),
+        let first = line.styleRuns.first,
+        line.styleRuns.allSatisfy({
+          $0.sourceFragment == nil && $0.appearance.background.distance(to: first.appearance.background) < 0.025
+        })
+      {
+        // A tight caption plate can end inside the sampling ring. When the
+        // full text shares the plate, the backdrop outside it cannot supply
+        // the paragraph's color, font, or weight.
+        if line.wasCoalesced, line.appearance.background.distance(to: first.appearance.background) > 0.06 {
+          let samples = line.styleRuns.map {
+            WeightedAppearance(appearance: $0.appearance, weight: CGFloat(max(1, $0.range.length)))
+          }
+          line.appearance = combinedAppearance(samples, fallback: line.appearance)
+        }
+        // An uncalibrated decorative button face can look italic in one
+        // word alone. Avoid manufacturing a semantic accent from that word
+        // when the font estimates themselves disagree across the label.
+        if
+          line.rowCount == 1,
+          line.appearance.fontSizeScale == 0,
+          line.styleRuns.count >= 3,
+          line.styleRuns.allSatisfy({
+            $0.appearance.foreground.distance(to: first.appearance.foreground) < 0.08
+              && $0.appearance.fontWeight == first.appearance.fontWeight
+          })
+        {
+          let sizes = line.styleRuns.map(\.appearance.fontSizeScale).filter { $0 > 0 }
+          if let small = sizes.min(), let large = sizes.max(), large > small * 1.4 {
+            for i in line.styleRuns.indices { line.styleRuns[i].appearance.isItalic = line.appearance.isItalic }
+          }
+        }
       }
       if let styleRaster {
         let sourceLength = (line.text as NSString).length

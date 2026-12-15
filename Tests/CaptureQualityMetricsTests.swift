@@ -8,6 +8,29 @@ import Testing
 
 struct CaptureQualityMetricsTests {
   @Test
+  func `independent labels must be complete translated owners with the expected multiplicity`() {
+    func label(_ text: String, translated: Bool = true) -> OverlayLine {
+      var line = OverlayLine(id: UUID(), source: .init(
+        recognized: .init(boundingBoxNormalized: .zero, text: text),
+        language: .init(identifier: "en"),
+      ))
+      if translated {
+        line.showTranslation("예시", language: .init(identifier: "ko"))
+      }
+      return line
+    }
+    let rows = [label("Ready"), label("Ready"), label("Save article")]
+    let expected = ["Ready", "Ready", "Save article"]
+    #expect(CaptureQualityMetrics.independentLabelIssues(lines: rows, expected: expected).isEmpty)
+    #expect(!CaptureQualityMetrics.independentLabelIssues(lines: rows + [label("Ready")], expected: expected).isEmpty)
+    #expect(!CaptureQualityMetrics.independentLabelIssues(lines: [label("Ready + Ready")], expected: ["Ready", "Ready"]).isEmpty)
+    #expect(!CaptureQualityMetrics.independentLabelIssues(
+      lines: [label("Save article", translated: false)],
+      expected: ["Save article"],
+    ).isEmpty)
+  }
+
+  @Test
   func `paragraph owners prefer complete titles over incidental mentions`() {
     let source = ["From the free encyclopedia, Wikia.", "Wikia", "The free encyclopedia"]
     #expect(CaptureQualityMetrics.paragraphIssues(texts: source, expected: source).isEmpty)

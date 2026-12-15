@@ -411,7 +411,15 @@ struct BalloonRaster {
         let contained = lines.filter { region.contains($0.boundingBoxNormalized.center) }
         guard contained.count >= minimumTextLines else { continue }
         let textBounds = contained.dropFirst().reduce(contained[0].boundingBoxNormalized) { $0.union($1.boundingBoxNormalized) }
-        guard bounds.width * bounds.height < textBounds.width * textBounds.height * 6 else { continue }
+        let relativeArea = bounds.width * bounds.height / max(0.000001, textBounds.width * textBounds.height)
+        // Short dialogue can be centered in a large oval. A rectangular
+        // panel or the page itself must not acquire the same ownership.
+        let curvedDialogue = contained.count >= 2 && contained.allSatisfy(\.isVerticalBlock)
+          && abs(bounds.midX - textBounds.midX) < bounds.width * 0.15
+          && abs(bounds.midY - textBounds.midY) < bounds.height * 0.15
+          && spans[spans.count / 10].width < bounds.width * 0.8
+          && spans[spans.count * 9 / 10].width < bounds.width * 0.8
+        guard relativeArea < (curvedDialogue ? 16 : 6) else { continue }
         result.append(region)
       }
     }

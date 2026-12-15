@@ -64,6 +64,7 @@ struct CaptureFeature {
     var strategy: TranslationStrategy
     var target: String
     var text: String
+    var trailingContext: String? = nil
     var attributedText: AttributedString? = nil
     var groupContext: TranslationGroupContext.Member? = nil
   }
@@ -575,20 +576,18 @@ struct CaptureFeature {
         newLines.append(OverlayLine(id: id, source: line))
         continue
       }
-      let translationLine = TranslationLine(
+      let translationLine = TranslationLine.request(
         id: id,
-        text: line.text,
-        attributedText: stableSources[index].attributedTextForTranslation(),
-        trailingContext: contextGroups[index] == nil
-          ? OverlayTranslationPolicy.trailingContext(at: index, in: stableSources)
-          : nil,
-        groupContext: contextGroups[index],
+        at: index,
+        in: stableSources,
+        member: contextGroups[index],
       )
       let key = TranslationCacheKey(
         source: source.maximalIdentifier,
         strategy: strategy,
         target: targetLanguage.code,
-        text: translationLine.requestText,
+        text: translationLine.text,
+        trailingContext: translationLine.trailingContext,
         attributedText: translationLine.attributedText,
         groupContext: translationLine.groupContext,
       )

@@ -6,6 +6,9 @@ import Foundation
 // MARK: - OCRGeometry
 
 enum OCRGeometry {
+
+  // MARK: Internal
+
   enum AlignmentEvidence: Equatable, Sendable {
     case unavailable
     case ambiguous
@@ -34,6 +37,56 @@ enum OCRGeometry {
     let requiredHeight = 12 / scales[scales.count / 4]
     let requiredSide = requiredHeight * max(imageSize.width, imageSize.height) / imageSize.height
     return Int(min(2048, max(1024, ceil(requiredSide / 256) * 256)))
+  }
+
+  /// The descender in a short word can tilt Vision's envelope. Compare the
+  /// horizontal concentration of ink edges with the proposed correction,
+  /// its mirror and a smaller correction. Do not flatten an ambiguous row.
+  static func hasUprightInk(
+    _ line: OCRResult.Line,
+    width: Int,
+    height: Int,
+    sample: (Int, Int) -> OverlayColor?,
+  ) -> Bool {
+    guard
+      line.rowCount == 1,
+      !line.isVerticalBlock,
+      !line.preservesSource,
+      (0.025...0.13).contains(abs(line.rotationRadians))
+    else { return false }
+    let rect = line.boundingBoxNormalized.applying(CGAffineTransform(scaleX: CGFloat(width), y: CGFloat(height)))
+      .integral.intersection(CGRect(x: 0, y: 0, width: width, height: height))
+    let slope = tan(line.rotationRadians)
+    let rise = abs(slope * rect.width)
+    let style = line.appearance
+    let contrast = style.foreground.distance(to: style.background)
+    guard !rect.isEmpty, (8...150).contains(rect.height), rise >= 1.2, rise < rect.height * 0.7, contrast > 0.18
+    else { return false }
+    let padding = ceil(rise) + 2
+    let bins = Int(rect.height + 2 * padding)
+    var profiles = [CGFloat(0), slope, -slope, slope / 2].map { EdgeProfile(slope: $0, bins: bins) }
+    var first = Int(rect.maxX)
+    var last = Int(rect.minX)
+    var count = 0
+    for x in Int(rect.minX)..<Int(rect.maxX) {
+      var previous: CGFloat = 0
+      for y in Int(rect.minY)..<Int(rect.maxY) {
+        guard let pixel = sample(x, y) else { continue }
+        let ink = min(1, pixel.distance(to: style.background) / contrast)
+        let change = ink - previous
+        previous = ink
+        guard abs(change) > 0.1 else { continue }
+        first = min(first, x)
+        last = x
+        count += 1
+        for i in profiles.indices {
+          profiles[i].record(x: CGFloat(x) - rect.midX, y: CGFloat(y) - rect.minY + padding, change: change)
+        }
+      }
+    }
+    guard count >= 24, CGFloat(last - first) > rect.width * 0.62 else { return false }
+    let scores = profiles.map(\.concentration)
+    return scores[0] > max(scores[1], scores[2]) * 1.15 && scores[0] > scores[3] * 1.08
   }
 
   /// Alignment comes from complete physical rows, not individual inline spans
@@ -161,6 +214,52 @@ enum OCRGeometry {
       height: union.height,
     )
   }
+
+  // MARK: Private
+
+  private struct EdgeProfile {
+
+    // MARK: Lifecycle
+
+    init(slope: CGFloat, bins: Int) {
+      self.slope = slope
+      upper = [CGFloat](repeating: 0, count: bins)
+      lower = upper
+    }
+
+    // MARK: Internal
+
+    let slope: CGFloat
+    var upper: [CGFloat]
+    var lower: [CGFloat]
+
+    var concentration: CGFloat {
+      func energy(_ bins: [CGFloat]) -> CGFloat {
+        var sum: CGFloat = 0
+        for i in 1..<bins.count - 1 {
+          let smoothed = bins[i - 1] + 2 * bins[i] + bins[i + 1]
+          sum += smoothed * smoothed
+        }
+        return sum
+      }
+      return energy(upper) + energy(lower)
+    }
+
+    mutating func record(x: CGFloat, y: CGFloat, change: CGFloat) {
+      let position = y - x * slope
+      let i = Int(position)
+      let fraction = position - CGFloat(i)
+      if change > 0 {
+        upper[i] += change * (1 - fraction)
+        upper[i + 1] += change * fraction
+      } else {
+        lower[i] -= change * (1 - fraction)
+        lower[i + 1] -= change * fraction
+      }
+    }
+
+  }
+
 }
 
 extension OCRResult.Line {

@@ -11,6 +11,41 @@ import Translation
 /// A line to translate (or its translated result), tagged with the overlay
 /// line's id so batch responses can be matched back as they stream in.
 struct TranslationLine: Equatable, Sendable {
+  /// Repeated plain requests in one language session can share a model
+  /// response. Every frame still owns its ID, including pending failures.
+  struct Batch {
+
+    // MARK: Lifecycle
+
+    init(_ lines: [TranslationLine]) {
+      var representatives = [Key: UUID]()
+      for line in lines {
+        if line.attributedText == nil, line.groupContext == nil {
+          let key = Key(text: line.text, context: line.trailingContext)
+          if let id = representatives[key] {
+            duplicates[id, default: []].append(line.id)
+            continue
+          }
+          representatives[key] = line.id
+        }
+        requests.append(line)
+      }
+    }
+
+    // MARK: Internal
+
+    private(set) var requests = [TranslationLine]()
+    private(set) var duplicates = [UUID: [UUID]]()
+
+    // MARK: Private
+
+    private struct Key: Hashable {
+      let text: String
+      let context: String?
+    }
+
+  }
+
   var id: UUID
   var text: String
   var attributedText: AttributedString? = nil
@@ -22,6 +57,28 @@ struct TranslationLine: Equatable, Sendable {
   var requestText: String {
     guard let trailingContext else { return text }
     return "\(text): \(trailingContext)"
+  }
+
+  /// Give each repeated value the same semantic request. Its neighboring
+  /// values and ordinal can change between frames without changing its sense.
+  static func request(
+    id: UUID,
+    at index: Int,
+    in sources: [OverlayLine.Source],
+    member: TranslationGroupContext.Member?,
+  ) -> Self {
+    let source = sources[index]
+    var line = Self(id: id, text: source.text, attributedText: source.attributedTextForTranslation())
+    if let member {
+      if member.isRepeatedColumn {
+        line.trailingContext = member.context.topic
+      } else {
+        line.groupContext = member
+      }
+    } else {
+      line.trailingContext = OverlayTranslationPolicy.trailingContext(at: index, in: sources)
+    }
+    return line
   }
 }
 
@@ -242,14 +299,17 @@ extension TranslationClient: DependencyKey {
                   continuation.yield(TranslationLine(id: id, text: targetText, attributedText: attributedTarget))
                 }
               }
-              let ordinary = lines.filter { !contextualIDs.contains($0.id) }
-              if !ordinary.isEmpty {
-                for try await response in session.translate(batch: requests(for: ordinary)) {
+              let ordinary = TranslationLine.Batch(lines.filter { !contextualIDs.contains($0.id) })
+              if !ordinary.requests.isEmpty {
+                for try await response in session.translate(batch: requests(for: ordinary.requests)) {
                   guard let id = response.clientIdentifier.flatMap(UUID.init(uuidString:)) else { continue }
                   if #available(macOS 26.4, *) {
                     try accept(response.targetText, id: id, metadata: response.attributedTargetText)
                   } else {
                     try accept(response.targetText, id: id)
+                  }
+                  for duplicate in ordinary.duplicates[id] ?? [] {
+                    try accept(response.targetText, id: duplicate)
                   }
                 }
               }

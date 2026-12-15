@@ -93,6 +93,9 @@ struct OverlayLine: Equatable, Identifiable, Sendable {
     var horizontalGlyphScale: CGFloat
     var horizontalInkScale: CGFloat
     var horizontalLineAdvanceScale: CGFloat
+    /// Upper bound for typesetting identical live labels, normalized to the
+    /// capture height. Never used for positioning or restoring source pixels.
+    var liveFittingHeight: CGFloat?
     var replacementPatches: [OverlaySourcePatch]
     var styleRuns: [OverlaySourceStyleRun]
     var preservesSource: Bool
@@ -157,6 +160,18 @@ struct OverlayLine: Equatable, Identifiable, Sendable {
       return value.unicodeScalars.contains(where: CharacterSet.decimalDigits.contains)
     }
 
+    func isCompanionLink(to other: Self) -> Bool {
+      let accent = appearance.foreground
+      return surface == nil && other.surface == nil && tableCell == nil && other.tableCell == nil
+        && recognitionContextID == other.recognitionContextID && language.maximalIdentifier == other.language.maximalIdentifier
+        && layout == .horizontal(rows: 1) && other.layout == layout
+        && max(accent.red, accent.green, accent.blue) - min(accent.red, accent.green, accent.blue) > 0.22
+        && other.appearance.foreground.distance(to: accent) < 0.1
+        && abs(box.midY - other.box.midY) < min(box.height, other.box.height) * 0.5
+        && appearance.fontSizeScale > 0
+        && abs(appearance.fontSizeScale - other.appearance.fontSizeScale) < appearance.fontSizeScale * 0.15
+    }
+
     /// Removes sub-pixel Vision noise without pinning text that genuinely moved.
     /// A live capture is normally the same static pixels every tick, but Vision's
     /// boxes can wander by a few capture pixels and make the replacement visibly
@@ -180,8 +195,7 @@ struct OverlayLine: Equatable, Identifiable, Sendable {
         language.maximalIdentifier == previous.language.maximalIdentifier,
         Self.hasSameOrientation(layout, previous.layout),
         imageSize.width > 0,
-        imageSize.height > 0,
-        Self.maximumEdgeDelta(box, previous.box, imageSize: imageSize) <= 4
+        imageSize.height > 0
       else { return self }
 
       var result = self
@@ -189,6 +203,31 @@ struct OverlayLine: Equatable, Identifiable, Sendable {
       // Stabilizing only the latter left the actual displayed size oscillating.
       let currentInk = appearance.inkHeightScale > 0 ? appearance.inkHeightScale : horizontalInkScale
       let oldInk = previous.appearance.inkHeightScale > 0 ? previous.appearance.inkHeightScale : previous.horizontalInkScale
+      // The same painted heading can acquire a few pixels of extra vertical
+      // padding when the theme changes or it scrolls. When the target wraps,
+      // that padding changes the fitted point size even at a stable source
+      // size. Keep only a fitting limit, checked against fresh ink each time.
+      let previousHeight = previous.liveFittingHeight ?? previous.box.height
+      if
+        layout == .horizontal(rows: 1),
+        previous.layout == layout,
+        !isReconstructedTextRegion,
+        !previous.isReconstructedTextRegion,
+        rotationRadians == 0,
+        previous.rotationRadians == 0,
+        recognitionContextID == previous.recognitionContextID,
+        appearance.fontDesign == previous.appearance.fontDesign,
+        min(oldInk, currentInk) > 0,
+        abs(currentInk - oldInk) <= max(1 / imageSize.height, oldInk * 0.06),
+        abs(box.width - previous.box.width) <= max(4 / imageSize.width, previous.box.width * 0.05),
+        abs(box.minX - previous.box.minX) * imageSize.width <= 4,
+        previousHeight > 0,
+        box.height > previousHeight,
+        box.height <= previousHeight * 1.2
+      {
+        result.liveFittingHeight = previousHeight
+      }
+      guard Self.maximumEdgeDelta(box, previous.box, imageSize: imageSize) <= 4 else { return result }
       if
         previous.appearance.fontSizeScale > 0,
         currentInk > 0,
@@ -717,7 +756,14 @@ struct OverlayLine: Equatable, Identifiable, Sendable {
           .count(where: { $0.sourceRange == run.range && Range($0.targetRange, in: translation.text) != nil }) == 1
       else { return false }
     }
-    return translation.text != source.text
+    // Some model responses differ only by spacing around attributed
+    // spans. Redrawing the source here would discard its actual typeface.
+    guard translation.text != source.text else { return false }
+    if translation.text.first(where: { !$0.isWhitespace }) != source.text.first(where: { !$0.isWhitespace }) {
+      return true
+    }
+    return !translation.text.split(whereSeparator: \.isWhitespace)
+      .elementsEqual(source.text.split(whereSeparator: \.isWhitespace))
   }
 
   var displayedStyleRuns: [OverlayTextStyleRun] {

@@ -215,7 +215,12 @@ final class CaptureQualityRunner {
           .isUnavailable ||
           (line.translatedText != nil && line.translatedText != line.source.text && !line.shouldReplaceSourcePixels))
     }.map { "Required source-fragment mapping unavailable: \($0.source.text)" }
-    var layoutIssues = occurrenceIssues + missingPlacements + missingFragments
+    let independentLabels = CaptureQualityMetrics.independentLabelIssues(
+      lines: final.overlayLines,
+      expected: item.requiredIndependentLabels ?? [],
+    )
+    var layoutIssues = occurrenceIssues + missingPlacements + missingFragments + independentLabels
+      + CaptureQualityMetrics.uniformLabelIssues(placements, expected: item.requiredUniformLabels ?? [])
       + CaptureQualityMetrics.sourceBoundaryIssues(placements, canvas: size)
       + CaptureQualityMetrics.sourceFragmentIssues(lines: final.overlayLines, expected: item.requiredSourceFragments ?? [])
       + (item.requiredTranslatedText ?? [])

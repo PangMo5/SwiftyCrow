@@ -19,6 +19,8 @@ struct CaptureQualityCase: Decodable {
   var minimumFontRatio: CGFloat?
   var protectedRectangles: [[Double]]?
   var requiredParagraphs: [String]?
+  var requiredIndependentLabels: [String]?
+  var requiredUniformLabels: [String]?
   var requiredTranslatedText: [String]?
   var requiredStyles: [CaptureStyleExpectation]?
   var textAvoidanceRegions: [[Double]]?

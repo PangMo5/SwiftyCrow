@@ -57,6 +57,27 @@ struct OCRBalloonRefinerTests {
   }
 
   @Test
+  func `a short vertical exchange requires a centered curved interior`() throws {
+    let image = try bubbles()
+    let raster = try #require(BalloonRaster(image: image, longestSide: 1024))
+    let text = [0.2, 0.26].map {
+      OCRResult.Line(
+        boundingBoxNormalized: CGRect(x: $0, y: 0.36, width: 0.04, height: 0.26),
+        text: "行こう",
+        isVerticalBlock: true,
+        verticalCharScale: 0.04,
+      )
+    }
+    #expect(raster.textRegions(around: text, minimumTextLines: 2).count == 1)
+    let edge = text.map { line in
+      var shifted = line
+      shifted.boundingBoxNormalized.origin.x += 0.09
+      return shifted
+    }
+    #expect(raster.textRegions(around: edge, minimumTextLines: 2).isEmpty)
+  }
+
+  @Test
   func `page background is not A text container`() throws {
     let context = try #require(CGContext(
       data: nil,

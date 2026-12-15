@@ -365,6 +365,39 @@ enum CaptureQualityMetrics {
     }
   }
 
+  /// Checking for a substring cannot distinguish independent controls from
+  /// a sentence, a duplicated OCR pass, or a skipped translation.
+  static func independentLabelIssues(lines: [OverlayLine], expected: [String]) -> [String] {
+    guard !expected.isEmpty else { return [] }
+    func key(_ text: String) -> String {
+      text.split(whereSeparator: \.isWhitespace).joined(separator: " ").lowercased()
+    }
+    let groups = Dictionary(grouping: lines, by: { key($0.source.text) })
+    return Dictionary(grouping: expected, by: key).sorted { $0.key < $1.key }.compactMap { text, labels in
+      let matches = groups[text] ?? []
+      guard !text.isEmpty, matches.count == labels.count, matches.allSatisfy({ $0.shouldReplaceSourcePixels })
+      else { return "Expected \(labels.count) independent translated label(s): \(text), found \(matches.count)" }
+      return nil
+    }
+  }
+
+  /// Only the fixture can say whether repeated text has the same meaning
+  /// and style. The same word used as a noun and a verb may need two targets.
+  static func uniformLabelIssues(_ placements: [OverlayPlacement], expected: [String]) -> [String] {
+    Set(expected).sorted().compactMap { text in
+      let matches = placements.filter { $0.line.source.text == text }
+      guard
+        matches.count >= 2,
+        let example = matches.first,
+        matches.allSatisfy({
+          $0.line.displayedText == example.line.displayedText && $0.alignment == example.alignment
+            && abs($0.rotationRadians) < 0.025 && abs($0.fontSize / example.fontSize - 1) < 0.15
+        })
+      else { return "Repeated label differs in translation or layout: \(text)" }
+      return nil
+    }
+  }
+
   static func paragraphIssues(texts: [String], expected: [String]) -> [String] {
     func normalized(_ text: String) -> String {
       text.precomposedStringWithCanonicalMapping.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)

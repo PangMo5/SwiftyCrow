@@ -98,6 +98,12 @@ enum OCRTextSemantics {
     if !text.contains(where: \.isWhitespace), isFileName(text) {
       return true
     }
+    if text.first == "@", text.range(of: #"^@[\p{L}\p{N}][\p{L}\p{N}_.-]*$"#, options: .regularExpression) != nil {
+      return true
+    }
+    if isDisplayedEquation(text) {
+      return true
+    }
     if isPhoneticReference(text) {
       return true
     }
@@ -127,6 +133,26 @@ enum OCRTextSemantics {
       return true
     }
     return isVersionedProductName(text)
+  }
+
+  /// A standalone equation owns its source glyphs, including Greek letters
+  /// that Vision may transcribe as visually similar Latin characters.
+  /// Do not classify a sentence containing an inline formula as a literal.
+  static func isDisplayedEquation(_ text: String) -> Bool {
+    guard
+      let separator = text.firstIndex(where: { "=≈≠≤≥≡".contains($0) }),
+      !text.contains(where: \.isNewline),
+      text.count <= 160
+    else { return false }
+    let lhs = String(text[..<separator]).trimmingCharacters(in: .whitespaces)
+    let rhs = String(text[text.index(after: separator)...]).trimmingCharacters(in: .whitespaces)
+    guard
+      !rhs.isEmpty,
+      !endsSentence(rhs),
+      lhs.range(of: #"^[\p{L}][\p{N}₀-₉′_]*(?:\(\s*[\p{L}\p{N}_, ]+\s*\))?$"#, options: .regularExpression) != nil,
+      rhs.contains(where: { $0.isNumber || "+−-×÷∑∫√*/^()".contains($0) })
+    else { return false }
+    return !rhs.split(whereSeparator: { !$0.isLetter }).contains { $0.count > 4 }
   }
 
   static func isVersionedProductName(_ text: String) -> Bool {

@@ -129,7 +129,8 @@ enum OCRInlineSourceFragments {
 
   static func capturingAnnotations(_ result: OCRResult, image: CGImage) -> OCRResult {
     let size = CGSize(width: image.width, height: image.height)
-    return .init(lines: result.lines.map { original in
+    let annotated = OCRFootnoteReferences.separating(in: result, image: image)
+    return .init(lines: annotated.lines.map { original in
       var line = original
       for annotation in OCRVisualStructure.inlineAnnotations(in: original) where !annotation.isSeparator {
         let neighbors = original.styleRuns.filter {

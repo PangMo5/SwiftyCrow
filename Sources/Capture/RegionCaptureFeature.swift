@@ -282,17 +282,11 @@ struct RegionCaptureFeature {
       newLines.append(overlayLine)
       if needsTranslation {
         groups[source.maximalIdentifier, default: (source, [])].items
-          .append(TranslationLine(
+          .append(TranslationLine.request(
             id: overlayLine.id,
-            text: line.text,
-            attributedText: overlayLine.source.attributedTextForTranslation(),
-            trailingContext: contextGroups[index] == nil
-              ? OverlayTranslationPolicy.trailingContext(
-                at: index,
-                in: sourceLines,
-              )
-              : nil,
-            groupContext: contextGroups[index],
+            at: index,
+            in: sourceLines,
+            member: contextGroups[index],
           ))
       }
     }

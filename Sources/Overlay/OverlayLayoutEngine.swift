@@ -619,11 +619,15 @@ enum OverlayLayoutEngine {
       case .vertical:
         preferredFontSize
       }
+    var fittingSize = frame.size
+    if let height = line.source.liveFittingHeight, regions.isEmpty, case .horizontal = flow {
+      fittingSize.height = min(fittingSize.height, height * canvasHeight)
+    }
     let fitted: CoreTextTypesetter.FittedLayout =
       if case .horizontal = flow {
         HorizontalTextRenderer.fittedLayout(
           line: line,
-          in: frame.size,
+          in: fittingSize,
           preferred: fittedPreferred,
           lineHeightMultiple: lineHeightMultiple,
           regions: regions,
@@ -748,6 +752,22 @@ enum OverlayLayoutEngine {
       // Writing direction shapes the target glyphs; physical alignment belongs
       // to the captured layout, including a single row with no native hint.
       let defaultAlignment: OverlayTextAlignment = line.source.language.characterDirection == .rightToLeft ? .trailing : .leading
+      if
+        rows == 2,
+        line.source.alignment == nil,
+        tableCell == nil,
+        let surface = line.source.surface,
+        surface.confidence >= 0.5,
+        surface.box.contains(line.source.box),
+        surface.box.width > line.source.box.width * 1.25,
+        surface.box.height < line.source.box.height * 1.8,
+        abs(surface.box.midX - line.source.box.midX) < surface.box.width * 0.025,
+        abs(surface.box.midY - line.source.box.midY) < surface.box.height * 0.1
+      {
+        // Two equal-length subtitle rows have ambiguous ragged edges. The
+        // enclosing plate supplies the center when both margins are visible.
+        return .center
+      }
       // Equal or conflicting physical rows cannot support the native hint.
       // Preserve the source reading edge when geometry is genuinely ambiguous;
       // missing row geometry still allows a native alignment hint below.
@@ -780,6 +800,9 @@ enum OverlayLayoutEngine {
 
       if tableCell == nil, isIsolatedCenteredHeading(line, among: lines) {
         return .center
+      }
+      if let anchor = sharedRowAlignment(for: line, among: lines) {
+        return anchor
       }
 
       if let cell = tableCell {
@@ -818,6 +841,58 @@ enum OverlayLayoutEngine {
         canvasWidth: canvas.width * contextBounds(of: line.source).width,
       ) ?? fallback
     }
+  }
+
+  /// Two labels sitting at opposite margins establish their own alignment.
+  /// A nearby row in a card can have the same midpoint by coincidence.
+  private static func sharedRowAlignment(for line: OverlayLine, among lines: [OverlayLine]) -> OverlayTextAlignment? {
+    let source = line.source
+    guard
+      source.alignment == nil,
+      source.tableCell == nil,
+      source.surface == nil,
+      abs(source.rotationRadians) < 0.025
+    else { return nil }
+    let context = contextBounds(of: source)
+    let threshold = context.width * 0.15
+    guard
+      min(source.box.minX - context.minX, context.maxX - source.box.maxX) < threshold
+      || abs(source.box.midX - context.midX) < threshold
+    else { return nil }
+    let row = lines.filter { peer in
+      let other = peer.source
+      return other.recognitionContextID == source.recognitionContextID && other.layout == .horizontal(rows: 1)
+        && abs(source.box.midY - other.box.midY) <= min(source.box.height, other.box.height) * 0.5
+    }.sorted { $0.source.box.minX < $1.source.box.minX }
+    guard
+      (2...3).contains(row.count),
+      let left = row.first,
+      let right = row.last,
+      row.allSatisfy({ $0.source.tableCell == nil && $0.source.surface == nil }),
+      left.source.box.minX - context.minX < threshold,
+      context.maxX - right.source.box.maxX < threshold
+    else { return nil }
+    let balanced = abs(left.source.box.minX + right.source.box.maxX - 2 * context.midX) <= context.width * 0.04
+    if row.count == 2 {
+      guard
+        right.source.box.minX - left.source.box.maxX > context.width * 0.3,
+        balanced || left.source.isCompanionLink(to: right.source)
+      else { return nil }
+    } else {
+      let middle = row[1].source
+      let a = middle.box.minX - left.source.box.maxX
+      let b = right.source.box.minX - middle.box.maxX
+      guard
+        balanced,
+        min(a, b) > context.width * 0.05,
+        abs(a - b) < context.width * 0.04,
+        middle.box.height > max(left.source.box.height, right.source.box.height) * 1.3
+      else { return nil }
+      if line.id == row[1].id {
+        return .center
+      }
+    }
+    return line.id == left.id ? .leading : .trailing
   }
 
   /// One large isolated heading supplies hierarchy evidence as well as equal

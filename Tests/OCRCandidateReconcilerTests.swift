@@ -7,6 +7,27 @@ import Testing
 
 struct OCRCandidateReconcilerTests {
   @Test
+  func `a padded tilted reread does not duplicate a short axis label`() {
+    let original = OCRResult.Line(
+      boundingBoxNormalized: CGRect(x: 0.28, y: 0.14, width: 0.028, height: 0.025),
+      text: "May",
+      recognitionGroupID: 7,
+    )
+    let tilted = OCRResult.Line(
+      boundingBoxNormalized: CGRect(x: 0.274, y: 0.135, width: 0.039, height: 0.04),
+      text: "May",
+      rotationRadians: 0.08,
+    )
+    var neighbor = original
+    neighbor.boundingBoxNormalized.origin.x += 0.07
+    #expect(OCRCandidateReconciler.canonical([tilted, original, neighbor]) == [original, neighbor])
+    #expect(OCRCandidateReconciler.canonical([original, tilted]) == [original])
+    var ungrouped = original
+    ungrouped.recognitionGroupID = nil
+    #expect(OCRCandidateReconciler.canonical([tilted, ungrouped]) == [ungrouped])
+  }
+
+  @Test
   func `spelling confidence cannot erase native literal ownership`() {
     let box = CGRect(x: 0.2, y: 0.3, width: 0.05, height: 0.02)
     let cell = OCRTableCell(table: 0, row: 3, column: 1, box: box)

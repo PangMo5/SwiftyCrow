@@ -86,7 +86,9 @@ enum OCRVisualStructure {
       }
       let line = lines[index]
       let text = line.text.trimmingCharacters(in: .whitespacesAndNewlines)
-      let repeatedCode = codeRows.contains { other in
+      // A preceding row with coincidentally even word widths does not turn
+      // the next sentence into a command just because both start alike.
+      let repeatedCode = codeRows.contains(index) && codeRows.contains { other in
         other != index && sameColumn(line, lines[other])
           && line.text.split(whereSeparator: \.isWhitespace).first == lines[other].text.split(whereSeparator: \.isWhitespace)
           .first
@@ -259,6 +261,7 @@ enum OCRVisualStructure {
         value.count <= 16
       else { return nil }
       let reference = isReferenceTranscript(value)
+        || (value.count == 1 && "⁰¹²³⁴⁵⁶⁷⁸⁹".contains(value))
       let separator = value.count == 1 && "|1Il".contains(value)
         && ink.width * line.imageAspectRatio <= ink.height * 0.18
         && text.length <= 80 && line.text.first.map { "[［【".contains($0) } == true
@@ -465,6 +468,48 @@ enum OCRVisualStructure {
     return bullet ? .listMarker : nil
   }
 
+  /// Range boxes can include half the surrounding whitespace. Once ink is
+  /// available, measure the gaps between glyphs instead. Repeated ticks and
+  /// separated runs of links have different spacing from ordinary prose.
+  private static func controlBoundaries(_ runs: [OverlaySourceStyleRun], in line: OCRResult.Line) -> Set<Int> {
+    guard
+      runs.count >= 2,
+      !line.preservesSource,
+      line.tableCell == nil,
+      line.text.count <= 80,
+      !OCRTextSemantics.endsSentence(line.text),
+      runs.allSatisfy({ $0.inkBox != nil && $0.sourceFragment == nil && $0.range.length > 0 })
+    else { return [] }
+    let boxes = runs.compactMap(\.inkBox)
+    let heights = boxes.map(\.height).sorted()
+    let height = heights[heights.count / 2]
+    guard
+      height > 0,
+      heights[0] > height * 0.55,
+      boxes.allSatisfy({ abs($0.midY - boxes[0].midY) < height * 0.35 })
+    else { return [] }
+    let gaps = zip(boxes, boxes.dropFirst()).map { ($1.minX - $0.maxX) * line.imageAspectRatio }
+    let minimumGap = runs.count >= 5 ? height * 0.9 : height * 2
+    if
+      line.continuesToNextLine != true,
+      runs.allSatisfy({ $0.range.length <= 6 }),
+      gaps.allSatisfy({ $0 > minimumGap })
+    {
+      return Set(runs.dropFirst().map(\.range.location))
+    }
+    guard runs.count >= 4 else { return [] }
+    let color = runs[0].appearance.foreground
+    guard
+      max(color.red, color.green, color.blue) - min(color.red, color.green, color.blue) >= 0.22,
+      runs.allSatisfy({ $0.appearance.foreground.distance(to: color) < 0.15 && $0.appearance.fontDesign != .monospaced })
+    else { return [] }
+    let typical = gaps.sorted()[gaps.count / 2]
+    return Set(gaps.indices.compactMap { index in
+      guard gaps[index] > max(typical * 1.7, height * 0.8) else { return nil }
+      return runs[index + 1].range.location
+    })
+  }
+
   private static func splitControls(
     _ line: OCRResult.Line,
     preservesLeadingAccessory: Bool,
@@ -483,13 +528,41 @@ enum OCRVisualStructure {
     else { return [line] }
     let runs = line.styleRuns.sorted { $0.range.location < $1.range.location }
     guard runs.count >= 2 else { return [line] }
+    let labelRuns = runs.drop(while: { run in
+      guard let range = Range(run.range, in: line.text) else { return false }
+      return !line.text[range].contains(where: { $0.isLetter || $0.isNumber })
+    })
+    let measuredCuts: Set<Int> = separatesGaps ? [] : controlBoundaries(Array(labelRuns), in: line)
     let source = line.text as NSString
+    // A handle and the adjacent timestamp often share one native line.
+    // Keep the handle's spelling, casing and ink separate from the caption.
+    let handle = line.text.split(whereSeparator: \.isWhitespace).first { token in
+      token.first == "@" && token.count > 1 && OCRTextSemantics.isIdentifier(String(token))
+    }.flatMap { token -> NSRange? in
+      let range = source.range(of: String(token))
+      guard
+        range.location != NSNotFound,
+        NSMaxRange(range) < source.length,
+        source.substring(to: range.location).trimmingCharacters(in: .whitespaces).count <= 1,
+        let last = runs.last(where: { NSMaxRange($0.range) == NSMaxRange(range) }),
+        let next = runs.first(where: { $0.range.location > NSMaxRange(range) }),
+        let a = last.inkBox,
+        let b = next.inkBox,
+        abs(a.midY - b.midY) < min(a.height, b.height) * 0.4
+      else { return nil }
+      let changedColor = last.appearance.foreground.distance(to: next.appearance.foreground) > 0.15
+      let gap = (b.minX - a.maxX) * line.imageAspectRatio
+      guard gap > min(a.height, b.height) * (changedColor ? 0.3 : 0.5) else { return nil }
+      return range
+    }
     let trailingIcon = runs.last.flatMap { last -> OverlaySourceStyleRun? in
       guard
         let previous = runs.dropLast().last,
         let icon = last.inkBox,
         let label = previous.inkBox,
         last.range.length <= 2,
+        NSMaxRange(last.range) <= source.length,
+        !source.substring(with: last.range).allSatisfy({ "。，、！？.,;:!?…".contains($0) }),
         last.appearance.fontSizeScale == 0,
         icon.height < label.height * 0.5,
         abs(icon.midY - label.midY) < label.height * 0.3,
@@ -530,6 +603,18 @@ enum OCRVisualStructure {
     for run in runs {
       let previous = groups.last?.last
       let smallerStyle = previous.map { previous in
+        // An enclosing button can inflate measurements on an edge word.
+        // Keep a same-colour label intact inside its own compact surface.
+        if
+          let surface = line.surface,
+          surface.confidence >= 0.35,
+          surface.box.width <= line.boundingBoxNormalized.width * 2.2,
+          surface.box.height <= line.boundingBoxNormalized.height * 3,
+          previous.appearance.foreground.distance(to: run.appearance.foreground) < 0.1,
+          previous.appearance.background.distance(to: run.appearance.background) < 0.1
+        {
+          return false
+        }
         let immediateHeight = styleScale(previous)
         guard styleScale(run) < immediateHeight * 0.6 else { return false }
         // A tall parenthesis or formula glyph is not the typography of the
@@ -562,6 +647,10 @@ enum OCRVisualStructure {
         let previous = groups.last?.last,
         (leadingLiteral || preservesAccessory) && NSMaxRange(previous.range) == prefixLength
         || (separatesGaps && (run.box.minX - previous.box.maxX) * aspect > max(run.box.height, previous.box.height) * 0.8)
+        || (hasWordBoundary && measuredCuts.contains(run.range.location))
+        ||
+        (hasWordBoundary && handle
+          .map { $0.location == run.range.location || NSMaxRange($0) == NSMaxRange(previous.range) } == true)
         || (smallerStyle && (hasWordBoundary || startsBracketedAccessory))
         || trailingIcon?.range == run.range
       {
@@ -607,7 +696,10 @@ enum OCRVisualStructure {
       fragment.preventsJoining = accessoryRole == .listMarker && groups.count == 2 && range.location > 0
         ? line.preventsJoining
         : true
-      if preservesAccessory, range.location == 0 {
+      if
+        (preservesAccessory && range.location == 0) || handle == range
+        || handle.map({ NSMaxRange(range) <= $0.location }) == true
+      {
         fragment.preservesSource = true
       }
       if let trailingIcon, NSIntersectionRange(range, trailingIcon.range).length > 0 {
