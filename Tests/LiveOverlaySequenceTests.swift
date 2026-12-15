@@ -66,7 +66,6 @@ struct LiveOverlaySequenceTests {
     state.isLive = true
     state.overlayActive = true
     state.imageSize = original.imageSize
-    state.recognitionFrame = original
     state.lastFrameSignature = original.signature
     state.recognitionSettings = LiveFrame.Settings(state.settings)
     var line = OverlayLine(id: UUID(), source: source(language: "en"))

@@ -130,8 +130,8 @@ struct CaptureFeatureTests {
     }
   }
 
-  @Test
-  func `unchanged live OCR keeps in flight translation and refreshes source style`() async {
+  @Test(arguments: [false, true])
+  func `unchanged live OCR keeps in flight translation and refreshes source style`(_ translatedDuringAnalysis: Bool) async {
     var state = makeState()
     state.$settings.withLock {
       $0.languages.source = Language(code: "ja")
@@ -163,8 +163,14 @@ struct CaptureFeatureTests {
     let capture = CaptureFeature.LiveCapture(
       backdrop: nil,
       imageSize: CGSize(width: 900, height: 600),
-      result: OCRResult(lines: [refreshed]),
+      rawSources: [.init(recognized: refreshed, language: Locale.Language(identifier: "ja"))],
+      previous: state.overlayLines,
+      witness: { _ in nil },
     )
+    // The source match was computed while this line was still pending.
+    if translatedDuringAnalysis {
+      state.overlayLines[0].showTranslation("An important discussion", language: .init(identifier: "en-US"))
+    }
     let expectedSource = OverlayLine.Source(
       recognized: refreshed,
       language: Locale.Language(identifier: "ja"),
@@ -182,7 +188,8 @@ struct CaptureFeatureTests {
     }
 
     #expect(store.state.translationGeneration == 2)
-    #expect(store.state.overlayLines[0].isPending)
+    #expect(store.state.overlayLines[0].isPending == !translatedDuringAnalysis)
+    #expect(store.state.overlayLines[0].translatedText == (translatedDuringAnalysis ? "An important discussion" : nil))
     expectNoDifference(store.state.overlayLines[0].source.box, refreshed.boundingBoxNormalized)
   }
 

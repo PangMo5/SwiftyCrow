@@ -316,6 +316,7 @@ enum OCRPipeline {
       tableCells: document.tableCells,
       didPrepareParagraphs: didPrepare,
     )
+    try Task.checkCancellation()
     if let preparedRows {
       try traceObserver?("paragraph-input", preparedRows.rows.withLock { $0 })
     }

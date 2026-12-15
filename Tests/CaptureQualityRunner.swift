@@ -54,13 +54,15 @@ final class CaptureQualityRunner {
     let image = try required(CGImageSourceCreateImageAtIndex(source, 0, nil))
     let size = CGSize(width: image.width, height: image.height)
     let prefersHorizontal = AccessibilitySettings.prefersHorizontalTextLayout
-    func renderedPNG(_ data: Data, _ lines: [OverlayLine]) throws -> Data {
-      try required(CaptureResultImage.render(
-        imageData: data,
-        imageSize: size,
+    let worker = OverlayRasterWorker()
+    func renderedPNG(_ source: CGImage, _ lines: [OverlayLine]) async throws -> Data {
+      let input = OverlayRasterWorker.Input(
+        source: .init(image: source),
         lines: lines,
+        size: size,
         prefersHorizontalTextLayout: prefersHorizontal,
-      )?.pngData)
+      )
+      return try required(await worker.png(input))
     }
     let language = item.sourceLanguage ?? Language.autoCode
     let traceDirectory = ProcessInfo.processInfo.environment["SWIFTYCROW_QUALITY_TRACE"] == "1"
@@ -84,7 +86,8 @@ final class CaptureQualityRunner {
       $0.languageDetection = .liveValue
       $0.translation = .liveValue
       $0.uuid = .incrementing
-      // The fixture replaces only screen acquisition. Preview encoding,
+      $0.continuousClock = ContinuousClock()
+      // The fixture replaces only screen acquisition. Preview delivery,
       // recognition, concurrent translation/restoration and reducer delivery
       // now follow the actual user-action path instead of injecting final OCR.
       $0.screenCapture.captureImage = { _, _, _ in image }
@@ -275,7 +278,7 @@ final class CaptureQualityRunner {
       ] as [String: Any]
     }, to: output.appendingPathComponent("\(index)-translation.json"))
     let translatedAt = ContinuousClock.now
-    let png = try renderedPNG(data, final.overlayLines)
+    let png = try await renderedPNG(image, final.overlayLines)
     let renderedAt = ContinuousClock.now
     if let maximum = item.maximumReviewLines {
       let count = ocr.lines.count(where: \.needsReview)
@@ -315,7 +318,7 @@ final class CaptureQualityRunner {
     try png.write(to: output.appendingPathComponent("\(index)-result.png"))
     let backgroundExpectations = item.requiredRestoredBackgrounds ?? []
     let restorationOnlyPNG = traceDirectory != nil || !backgroundExpectations.isEmpty
-      ? try renderedPNG(data, final.overlayLines.map(CaptureQualityMetrics.hidingTargetInk))
+      ? try await renderedPNG(image, final.overlayLines.map(CaptureQualityMetrics.hidingTargetInk))
       : nil
     if !backgroundExpectations.isEmpty, let restorationOnlyPNG {
       let source = try required(CGImageSourceCreateWithData(restorationOnlyPNG as CFData, nil))
@@ -334,20 +337,20 @@ final class CaptureQualityRunner {
         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue,
       ))
       clear.clear(CGRect(origin: .zero, size: size))
-      let transparent = try required(clear.makeImage()?.pngData)
+      let transparent = try required(clear.makeImage())
       let targetOnly = final.overlayLines.map { source in
         var line = source
         line.source.replacementPatches = []
         return line
       }
-      try renderedPNG(transparent, targetOnly)
+      try await renderedPNG(transparent, targetOnly)
         .write(to: traceDirectory.appendingPathComponent("target-only.png"))
       let unconstrained = targetOnly.map { source in
         var line = source
         line.source.layoutExclusions = []
         return line
       }
-      try renderedPNG(transparent, unconstrained)
+      try await renderedPNG(transparent, unconstrained)
         .write(to: traceDirectory.appendingPathComponent("unconstrained-target-only.png"))
       for (lineIndex, line) in final.overlayLines.enumerated() {
         for (patchIndex, patch) in line.source.replacementPatches.enumerated() {

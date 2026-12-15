@@ -119,7 +119,9 @@ private final class RegionSelectorController {
 
   private func present(initialMode: SelectionMode, _ continuation: CheckedContinuation<CaptureTarget?, Never>) {
     mode = initialMode
-    refreshWindows()
+    if mode == .window {
+      refreshWindows()
+    }
 
     let cursor = NSEvent.mouseLocation
     var keyPanel: SelectorPanel?

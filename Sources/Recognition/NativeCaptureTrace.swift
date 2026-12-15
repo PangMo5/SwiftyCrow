@@ -11,14 +11,13 @@ enum NativeCaptureTrace {
 
   // MARK: Internal
 
-  @MainActor
-  static func renderInput(imageData: Data, lines: [OverlayLine], size: CGSize) {
+  static func renderInput(source: CGImage, lines: [OverlayLine], size: CGSize, placements: [OverlayPlacement]) {
     guard let path = ProcessInfo.processInfo.environment["SWIFTYCROW_NATIVE_TRACE_ROOT"], !path.isEmpty else { return }
     do {
       let directory = URL(fileURLWithPath: path).appendingPathComponent("render-" + UUID().uuidString, isDirectory: true)
       try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+      guard let imageData = source.pngData else { throw CocoaError(.coderInvalidValue) }
       try imageData.write(to: directory.appendingPathComponent("source.png"))
-      let placements = OverlayLayoutEngine.placements(for: lines, in: size)
       let protected = OverlayLayoutEngine.protectedSourceFrames(for: lines, placements: placements, in: size, displayScale: 1)
       let records = lines.map { line -> [String: Any] in
         [

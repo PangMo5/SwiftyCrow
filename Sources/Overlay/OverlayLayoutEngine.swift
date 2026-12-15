@@ -63,10 +63,16 @@ enum OverlayLayoutEngine {
     for lines: [OverlayLine],
     in canvasSize: CGSize,
     prefersHorizontalTextLayout: Bool = false,
+    reusing previous: [OverlayPlacement] = [],
   ) -> [OverlayPlacement] {
     guard canvasSize.width > 0, canvasSize.height > 0 else { return [] }
+    let reusable = Dictionary(uniqueKeysWithValues: previous.map { ($0.id, $0) })
     return lines.compactMap { line in
-      proposal(for: line, among: lines, in: canvasSize, prefersHorizontalTextLayout: prefersHorizontalTextLayout)
+      guard !Task.isCancelled else { return nil }
+      if let placement = reusable[line.id], line == placement.line {
+        return placement
+      }
+      return proposal(for: line, among: lines, in: canvasSize, prefersHorizontalTextLayout: prefersHorizontalTextLayout)
     }.filter(\.isTextLayoutComplete)
   }
 

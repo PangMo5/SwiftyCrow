@@ -7,6 +7,22 @@ import Testing
 @testable import SwiftyCrow
 
 struct CaptureAnalysisExecutorTests {
+  @Test
+  func `memory pressure bounds simultaneous rasters and vertical requests`() {
+    typealias Limits = CaptureAnalysisExecutor.Limits
+    let normal = Limits(pressure: .normal, processors: 12)
+    #expect(normal.rasterWorkers == 8)
+    #expect(normal.columnRequests == 2)
+    let warning = Limits(pressure: .warning, processors: 12)
+    #expect(warning.rasterWorkers == 2)
+    #expect(warning.columnRequests == 1)
+    let critical = Limits(pressure: .critical, processors: 12)
+    #expect(critical.rasterWorkers == 1)
+    #expect(critical.columnRequests == 1)
+    #expect(Limits(pressure: [.warning, .critical], processors: 12) == critical)
+    #expect(Limits(pressure: .normal, processors: 1) == critical)
+  }
+
   @MainActor
   @Test(arguments: [0, 1, 40])
   func `raster work leaves the main actor even for A single input`(_ count: Int) async {

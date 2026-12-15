@@ -175,11 +175,11 @@ struct SidewaysLabelTests {
     ))
     context.setFillColor(CGColor(gray: 1, alpha: 1))
     context.fill(CGRect(origin: .zero, size: Self.canvas))
-    let data = try #require(context.makeImage()?.pngData)
-    let rendered = try #require(CaptureResultImage.render(
-      imageData: data,
-      imageSize: Self.canvas,
+    let backgroundImage = try #require(context.makeImage())
+    let rendered = try #require(OverlayRasterRenderer.render(
+      source: backgroundImage,
       lines: [line],
+      size: Self.canvas,
       prefersHorizontalTextLayout: false,
     ))
     context.draw(rendered, in: CGRect(origin: .zero, size: Self.canvas))

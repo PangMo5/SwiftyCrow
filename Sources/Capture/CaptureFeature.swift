@@ -21,12 +21,42 @@ struct CaptureFeature {
     case translation
   }
 
-  /// One live capture: the backdrop (for the detached Window mode) plus the
-  /// recognized lines and their sampled source appearance.
+  /// Freeze the source side of the recognition result. In-flight translations
+  /// can finish while matching is running, so only retain their previous IDs.
   struct LiveCapture: Sendable {
-    var backdrop: OverlayBackdrop?
-    var imageSize: CGSize
-    var result: OCRResult
+
+    // MARK: Lifecycle
+
+    init(
+      backdrop: OverlayBackdrop?,
+      imageSize: CGSize,
+      rawSources: [OverlayLine.Source],
+      previous: [OverlayLine],
+      witness: (OverlayLine.Source) -> LiveFrame.Witness?,
+    ) {
+      self.backdrop = backdrop
+      self.imageSize = imageSize
+      self.rawSources = rawSources
+      let matches = LiveSourceIdentity.matches(for: rawSources, in: previous)
+      previousIDs = matches.map { $0?.id }
+      sources = rawSources.indices.map { index in
+        guard let previous = matches[index] else { return rawSources[index] }
+        return rawSources[index].stabilized(relativeTo: previous.source, imageSize: imageSize)
+      }
+      witnesses = sources.map(witness)
+      contextGroups = TranslationGroupContext.associations(in: sources)
+    }
+
+    // MARK: Internal
+
+    let backdrop: OverlayBackdrop?
+    let imageSize: CGSize
+    let rawSources: [OverlayLine.Source]
+    let sources: [OverlayLine.Source]
+    let previousIDs: [UUID?]
+    let witnesses: [LiveFrame.Witness?]
+    let contextGroups: [Int: TranslationGroupContext.Member]
+
   }
 
   struct TranslationCacheKey: Hashable, Sendable {
@@ -96,19 +126,21 @@ struct CaptureFeature {
     var recognitionGeneration = 0
     var lastFrameSignature: LiveFrame.Signature?
     var recognitionSettings: LiveFrame.Settings?
-    /// Keep at most the running/last recognized frame and the newest pending
-    /// frame. Continuous pixel changes must not starve OCR by cancelling it.
+    /// Retain full pixels only during recognition and for the newest pending
+    /// frame. A static page needs just its signature and per-line witnesses.
     var visualSourceWitnesses = [UUID: LiveFrame.Witness]()
-    var recognitionFrame: LiveFrame?
+    var recognitionSignature: LiveFrame.Signature?
     var pendingRecognitionFrame: LiveFrame?
-    var recognitionInFlight = false
     var isSourceInteracting = false
     var translationCacheOrder = [TranslationCacheKey]()
     var translationCache = [TranslationCacheKey: TranslatedText]()
     var translationRequestContext: TranslationRequestContext?
-
     @Shared(.overlayFrame) var overlayFrame
     @Shared(.settings) var settings
+
+    var recognitionInFlight: Bool {
+      recognitionSignature != nil
+    }
   }
 
   enum Action {
@@ -151,9 +183,8 @@ struct CaptureFeature {
         state.recognitionGeneration += 1
         state.lastFrameSignature = nil
         state.recognitionSettings = nil
-        state.recognitionFrame = nil
+        state.recognitionSignature = nil
         state.pendingRecognitionFrame = nil
-        state.recognitionInFlight = false
         state.isSourceInteracting = false
         state.translationGeneration += 1
         state.overlayActive = false
@@ -193,7 +224,10 @@ struct CaptureFeature {
         }
         state.sourceWindowAvailable = true
         let kind: OverlayFrame.SelectionKind = state.sourceWindowID == nil ? .region : .window
-        state.$overlayFrame.withLock { $0 = OverlayFrame(rect: target.frame, selectionKind: kind) }
+        let selection = OverlayFrame(rect: target.frame, selectionKind: kind)
+        if state.overlayFrame != selection {
+          state.$overlayFrame.withLock { $0 = selection }
+        }
         state.overlayActive = true
         state.overlayPlacementID += 1
         return .send(.setLive(true))
@@ -210,7 +244,7 @@ struct CaptureFeature {
           return .none
         }
         state.sourceWindowAvailable = frame != nil
-        if let frame {
+        if let frame, frame != state.overlayFrame.rect {
           state.$overlayFrame.withLock { $0.updateGeometry(frame) }
         }
         // Retire every old-frame request in this action, before the new frame
@@ -220,7 +254,10 @@ struct CaptureFeature {
       case .overlayPlaced(let frame):
         state.sourceWindowID = nil
         state.sourceWindowAvailable = true
-        state.$overlayFrame.withLock { $0 = OverlayFrame(rect: frame) }
+        let selection = OverlayFrame(rect: frame)
+        if state.overlayFrame != selection {
+          state.$overlayFrame.withLock { $0 = selection }
+        }
         state.overlayActive = true
         state.overlayPlacementID += 1
         return .send(.setLive(true))
@@ -232,9 +269,8 @@ struct CaptureFeature {
         state.recognitionGeneration += 1
         state.lastFrameSignature = nil
         state.recognitionSettings = nil
-        state.recognitionFrame = nil
+        state.recognitionSignature = nil
         state.pendingRecognitionFrame = nil
-        state.recognitionInFlight = false
         state.translationGeneration += 1
         state.overlayLines = []
         state.visualSourceWitnesses = [:]
@@ -273,9 +309,10 @@ struct CaptureFeature {
           guard snapshot.signature != state.lastFrameSignature || settings != state.recognitionSettings else {
             return .none
           }
-          state.lastFrameSignature = snapshot.signature
           let invalidate = settings != state.recognitionSettings
-            || (state.recognitionFrame.map { snapshot.imageSize != $0.imageSize } ?? true)
+            || state.lastFrameSignature?.width != snapshot.signature.width
+            || state.lastFrameSignature?.height != snapshot.signature.height
+          state.lastFrameSignature = snapshot.signature
           if invalidate {
             state.pendingRecognitionFrame = nil
             state.translationGeneration += 1
@@ -295,7 +332,7 @@ struct CaptureFeature {
           // recognizing the latest pending frame, so continuous video cannot
           // starve recognition. Only pixel-matching regions remain painted.
           if state.recognitionInFlight {
-            state.pendingRecognitionFrame = snapshot == state.recognitionFrame ? nil : snapshot
+            state.pendingRecognitionFrame = snapshot.signature == state.recognitionSignature ? nil : snapshot
             return .none
           }
           return recognize(snapshot, settings: settings, frame: frame, into: &state)
@@ -311,12 +348,11 @@ struct CaptureFeature {
         // This request has finished even when its settings are no longer
         // applicable. Leaving it marked in-flight would strand pending frames
         // if the user switches settings back before the next capture tick.
-        state.recognitionInFlight = false
         guard state.recognitionSettings == LiveFrame.Settings(state.settings) else {
           state.recognitionGeneration += 1
           state.lastFrameSignature = nil
           state.recognitionSettings = nil
-          state.recognitionFrame = nil
+          state.recognitionSignature = nil
           state.pendingRecognitionFrame = nil
           state.translationGeneration += 1
           state.translationRequestContext = nil
@@ -333,12 +369,16 @@ struct CaptureFeature {
         switch result {
         case .success(let capture):
           let applied = captureSucceeded(capture, into: &state)
-          if let recognizedFrame = state.recognitionFrame {
-            state.visualSourceWitnesses = Dictionary(uniqueKeysWithValues: state.overlayLines.compactMap { line in
-              recognizedFrame.witness(for: line.source).map { (line.id, $0) }
-            })
-            refreshVisualFreshness(state.pendingRecognitionFrame ?? recognizedFrame, into: &state)
+          if state.recognitionInFlight {
+            let proofs = zip(state.overlayLines, capture.witnesses).compactMap { line, proof in
+              proof.map { (line.id, $0) }
+            }
+            state.visualSourceWitnesses = Dictionary(uniqueKeysWithValues: proofs)
+            // A witness was just computed from the recognition frame. Only a
+            // newer snapshot needs to be checked against those same bytes.
+            refreshVisualFreshness(state.pendingRecognitionFrame, into: &state)
           }
+          state.recognitionSignature = nil
           guard let pending = state.pendingRecognitionFrame else { return applied }
           state.pendingRecognitionFrame = nil
           return .merge(
@@ -461,22 +501,9 @@ struct CaptureFeature {
 
   // MARK: Private
 
-  private static func normalizedCenterDistance(_ lhs: CGRect, _ rhs: CGRect) -> CGFloat {
-    hypot(lhs.midX - rhs.midX, lhs.midY - rhs.midY)
-  }
-
   private func applyOCRResult(_ capture: LiveCapture, into state: inout State) -> Effect<Action> {
-    let result = capture.result
     let windowMode = state.settings.overlay.liveMode == .window
-
-    let verifiedBounds: [UUID: CGRect] =
-      if let frame = state.recognitionFrame, frame.imageSize == capture.imageSize {
-        state.visualSourceWitnesses.compactMapValues { frame.matches($0) ? $0.bounds : nil }
-      } else {
-        [:]
-      }
-
-    guard !result.lines.isEmpty || !verifiedBounds.isEmpty else {
+    guard !capture.sources.isEmpty else {
       state.translationGeneration += 1
       state.overlayLines = []
       state.visualSourceWitnesses = [:]
@@ -486,28 +513,30 @@ struct CaptureFeature {
       return .cancel(id: CancelID.translation)
     }
 
-    let configured = state.settings.languages.source
+    // The frame's settings and generation have already been validated. When
+    // all source owners (including styles and positions) are unchanged, keep
+    // the resolved content. The caller still installs this frame's witnesses.
+    if
+      state.translationRequestContext == nil,
+      !state.isTranslating,
+      !state.translationUnavailable,
+      capture.sources.elementsEqual(state.overlayLines, by: { source, line in
+        !line.isPending && !line.isUnavailable && line.source == source
+      })
+    {
+      state.backdrop = windowMode ? capture.backdrop : nil
+      return .none
+    }
+
     let targetLanguage = state.settings.languages.target
     let target = targetLanguage.localeLanguage
     let strategy = state.settings.translation.strategy
     let cache = state.translationCache
-    // Auto resolves a source per line, using its independent input as context
-    // for short lines; an explicit source applies to every line. A line already in the
-    // target language shows its source text instead of being translated.
-    let lineSources = languageDetection.resolveRecognizedSources(for: result.lines, configured: configured)
-    let observations = result.lines.indices.map { index in
-      OverlayLine.Source(recognized: result.lines[index], language: lineSources[index].localeLanguage)
-    }
-    let rawSources = LiveSourceIdentity.sources(observations, previous: state.overlayLines, verifiedBounds: verifiedBounds)
-    let previousMatches = matchedPreviousLines(for: rawSources, in: state.overlayLines)
-    let stableSources = rawSources.indices.map { index in
-      guard let previous = previousMatches[index] else { return rawSources[index] }
-      return rawSources[index].stabilized(relativeTo: previous.source, imageSize: capture.imageSize)
-    }
-    let contextGroups = TranslationGroupContext.associations(in: stableSources)
-    let preservesSource = stableSources.indices.map {
-      OverlayTranslationPolicy.preservesSource(at: $0, in: stableSources)
-    }
+    let rawSources = capture.rawSources
+    let stableSources = capture.sources
+    let contextGroups = capture.contextGroups
+    let current = Dictionary(uniqueKeysWithValues: state.overlayLines.map { ($0.id, $0) })
+    let previousMatches = capture.previousIDs.map { id in id.flatMap { current[$0] } }
     let sourceSetIsUnchanged = rawSources.count == state.overlayLines.count
       && previousMatches.allSatisfy { $0 != nil }
     if
@@ -541,8 +570,13 @@ struct CaptureFeature {
     for (index, line) in stableSources.enumerated() {
       let source = line.language
       let sameLanguage = source.usesSameWritingSystem(as: target)
+      let id = previousMatches[index]?.id ?? uuid()
+      guard !sameLanguage, !OverlayTranslationPolicy.preservesSource(at: index, in: stableSources) else {
+        newLines.append(OverlayLine(id: id, source: line))
+        continue
+      }
       let translationLine = TranslationLine(
-        id: previousMatches[index]?.id ?? uuid(),
+        id: id,
         text: line.text,
         attributedText: stableSources[index].attributedTextForTranslation(),
         trailingContext: contextGroups[index] == nil
@@ -558,15 +592,8 @@ struct CaptureFeature {
         attributedText: translationLine.attributedText,
         groupContext: translationLine.groupContext,
       )
-      let needsTranslation = !sameLanguage && !preservesSource[index]
-      let cached = needsTranslation ? cache[key] : nil
-
-      var overlayLine = OverlayLine(
-        id: translationLine.id,
-        source: stableSources[index],
-        initialContent: needsTranslation ? .pending : .source,
-      )
-      if let cached {
+      var overlayLine = OverlayLine(id: id, source: line, initialContent: .pending)
+      if let cached = cache[key] {
         overlayLine.showTranslation(
           cached.text,
           attributedText: cached.attributedText,
@@ -653,42 +680,14 @@ struct CaptureFeature {
     .cancellable(id: CancelID.translation, cancelInFlight: true)
   }
 
-  /// Matches duplicate source strings by geometry rather than array position.
-  /// Vision is free to change observation order between frames; positional
-  /// matching swapped identities on repeated labels and made SwiftUI replace
-  /// otherwise stable text views.
-  private func matchedPreviousLines(
-    for lines: [OverlayLine.Source],
-    in previousLines: [OverlayLine],
-  ) -> [OverlayLine?] {
-    var remaining = Array(previousLines.indices)
-    return lines.indices.map { index in
-      let language = lines[index].language.maximalIdentifier
-      let candidates = remaining.filter { previousIndex in
-        let previous = previousLines[previousIndex]
-        return previous.source.text == lines[index].text
-          && previous.source.language.maximalIdentifier == language
-      }
-      guard
-        let match = candidates.min(by: { lhs, rhs in
-          Self.normalizedCenterDistance(lines[index].box, previousLines[lhs].source.box)
-            < Self.normalizedCenterDistance(lines[index].box, previousLines[rhs].source.box)
-        })
-      else { return nil }
-      remaining.removeAll { $0 == match }
-      return previousLines[match]
-    }
-  }
-
-  private func refreshVisualFreshness(_ snapshot: LiveFrame, into state: inout State) {
+  private func refreshVisualFreshness(_ snapshot: LiveFrame?, into state: inout State) {
     // Detached mode paints onto its matching captured backdrop, not the live desktop.
     guard state.settings.overlay.liveMode != .window else { return }
     for index in state.overlayLines.indices {
-      guard let witness = state.visualSourceWitnesses[state.overlayLines[index].id] else {
-        state.overlayLines[index].sourcePixelsAreCurrent = false
-        continue
+      let current = state.visualSourceWitnesses[state.overlayLines[index].id].map { snapshot?.matches($0) ?? true } ?? false
+      if state.overlayLines[index].sourcePixelsAreCurrent != current {
+        state.overlayLines[index].sourcePixelsAreCurrent = current
       }
-      state.overlayLines[index].sourcePixelsAreCurrent = snapshot.matches(witness)
     }
   }
 
@@ -707,12 +706,13 @@ struct CaptureFeature {
     into state: inout State,
   ) -> Effect<Action> {
     state.recognitionGeneration += 1
-    state.recognitionFrame = snapshot
+    state.recognitionSignature = snapshot.signature
     state.recognitionSettings = settings
-    state.recognitionInFlight = true
     state.isCapturing = state.overlayLines.isEmpty
     state.lastError = nil
     let generation = state.recognitionGeneration
+    let previous = state.overlayLines
+    let witnesses = state.visualSourceWitnesses
     return .run { [ocr, clock] send in
       let result = await Result {
         let recognized = try await withDeadline(CaptureDeadline.ocr, stage: .ocr, clock: clock) {
@@ -720,10 +720,12 @@ struct CaptureFeature {
           return try await ocr.recognizeText(snapshot.backdrop.image, settings.source)
         }
         try Task.checkCancellation()
-        return LiveCapture(
-          backdrop: settings.mode == .window ? snapshot.backdrop : nil,
-          imageSize: snapshot.imageSize,
-          result: recognized,
+        return try await prepareLiveCapture(
+          recognized,
+          snapshot: snapshot,
+          settings: settings,
+          previous: previous,
+          witnesses: witnesses,
         )
       }
       try Task.checkCancellation()
@@ -732,12 +734,36 @@ struct CaptureFeature {
     .cancellable(id: CancelID.recognition, cancelInFlight: true)
   }
 
+  @concurrent
+  private func prepareLiveCapture(
+    _ result: OCRResult,
+    snapshot: LiveFrame,
+    settings: LiveFrame.Settings,
+    previous: [OverlayLine],
+    witnesses: [UUID: LiveFrame.Witness],
+  ) async throws -> LiveCapture {
+    let observations = result.lines.isEmpty ? [] : await languageDetection.overlaySources(
+      for: result.lines,
+      configured: settings.source,
+    )
+    try Task.checkCancellation()
+    let verifiedBounds = witnesses.compactMapValues { !Task.isCancelled && snapshot.matches($0) ? $0.bounds : nil }
+    try Task.checkCancellation()
+    let sources = LiveSourceIdentity.sources(observations, previous: previous, verifiedBounds: verifiedBounds)
+    return LiveCapture(
+      backdrop: settings.mode == .window ? snapshot.backdrop : nil,
+      imageSize: snapshot.imageSize,
+      rawSources: sources,
+      previous: previous,
+      witness: { Task.isCancelled ? nil : snapshot.witness(for: $0) },
+    )
+  }
+
   private func captureFailed(_ error: any Error, into state: inout State) -> Effect<Action> {
     state.recognitionGeneration += 1
     state.lastFrameSignature = nil // Retry even when the next pixels are identical.
-    state.recognitionFrame = nil
+    state.recognitionSignature = nil
     state.pendingRecognitionFrame = nil
-    state.recognitionInFlight = false
     state.isCapturing = false
     state.isPreparingRecognition = false
     state.lastError = error.localizedDescription
@@ -771,9 +797,8 @@ struct CaptureFeature {
     state.recognitionGeneration += 1
     state.lastFrameSignature = nil
     state.recognitionSettings = nil
-    state.recognitionFrame = nil
+    state.recognitionSignature = nil
     state.pendingRecognitionFrame = nil
-    state.recognitionInFlight = false
     state.isSourceInteracting = false
     state.isLive = isLive
     state.isCapturing = isLive
@@ -816,7 +841,7 @@ struct CaptureFeature {
                 }
                 var capturedFrame = frame
                 capturedFrame.updateGeometry(captured.frame)
-                return (capturedFrame, try LiveFrame(image: captured.image))
+                return (capturedFrame, try await LiveFrame.analyze(captured.image))
               }
               return (frame, try await captureFrame(overlayFrame: frame))
             }
@@ -852,6 +877,7 @@ struct CaptureFeature {
     }
   }
 
+  @concurrent
   private func captureFrame(overlayFrame: OverlayFrame) async throws -> LiveFrame {
     let image = try await withDeadline(
       CaptureDeadline.screenCapture,

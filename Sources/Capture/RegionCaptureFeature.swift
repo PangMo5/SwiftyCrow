@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2021-2026 PangMo5 and contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import Accessibility
 import AppKit
 import ComposableArchitecture
 import CoreGraphics
@@ -19,8 +20,7 @@ struct RegionCaptureFeature {
   @ObservableState
   struct State: Equatable {
     var target: CaptureTarget
-    var imageData: Data?
-    var imageSize = CGSize.zero
+    var backdrop: OverlayBackdrop?
     var overlayLines = [OverlayLine]()
     var isTranslating = false
     var isRecognizing = false
@@ -39,8 +39,11 @@ struct RegionCaptureFeature {
     var requestedSettings: AppSettings?
     var startedAt: ContinuousClock.Instant?
     var latency = [String: Double]()
-
     @Shared(.settings) var settings
+
+    var imageSize: CGSize {
+      backdrop?.size ?? .zero
+    }
 
     mutating func recordLatency(_ milestone: String) {
       guard let startedAt, latency[milestone] == nil else { return }
@@ -53,10 +56,10 @@ struct RegionCaptureFeature {
   enum Action {
     case task
     case captureIsTakingLong
-    case capturePreviewReady(Data?, CGSize)
+    case capturePreviewReady(OverlayBackdrop)
     case resultWindowPresented
-    case recognized(CapturedRegion, restorationPending: Bool = true)
-    case captured(Result<CapturedRegion, any Error>)
+    case recognized(TranslationPlan, restorationPending: Bool)
+    case captured(Result<OCRResult, any Error>)
     case translationResponse(id: UUID, translation: TranslatedText, target: Locale.Language)
     case translationUnavailable(lineIDs: Set<UUID>, message: String?)
     case copyOriginalRequested
@@ -75,7 +78,7 @@ struct RegionCaptureFeature {
     Reduce { state, action in
       switch action {
       case .task:
-        guard !state.isRecognizing, state.imageData == nil else { return .none }
+        guard !state.isRecognizing, state.backdrop == nil else { return .none }
         state.isRecognizing = true
         state.startedAt = .now
         state.requestedSettings = state.settings
@@ -94,9 +97,8 @@ struct RegionCaptureFeature {
         state.isTakingLong = true
         return .none
 
-      case .capturePreviewReady(let data, let size):
-        state.imageData = data
-        state.imageSize = size
+      case .capturePreviewReady(let backdrop):
+        state.backdrop = backdrop
         state.recordLatency("preview")
         return .none
 
@@ -141,74 +143,21 @@ struct RegionCaptureFeature {
           }
           return .none
         }
-        return .send(.recognized(captured, restorationPending: false))
+        // Recognizers without a progress callback supply the final text here.
+        return prepareTranslation(captured, settings: state.requestedSettings ?? state.settings)
 
-      case .recognized(let captured, let restorationPending):
-        // A cancelled/deadlined recognizer can finish its native request late.
-        // It must never resurrect a failed capture through the progress callback.
-        guard !restorationPending || state.isRecognizing else { return .none }
+      case .recognized(let plan, let restorationPending):
+        guard state.isRecognizing else { return .none }
         state.isRestoring = restorationPending
         state.isRecognizing = false
         state.isTakingLong = false
-        if let data = captured.pngData {
-          state.imageData = data
-        }
-        state.imageSize = captured.size
-        let settings = state.requestedSettings ?? state.settings
-        let configured = settings.languages.source
-        let target = settings.languages.target.localeLanguage
-        let strategy = settings.translation.strategy
-        // Auto resolves a source per line, with short-label context limited to
-        // its independent input. Lines in the target language show their source.
-        let lineSources = languageDetection.resolveRecognizedSources(for: captured.lines, configured: configured)
-        let sourceLines = captured.lines.indices.map {
-          OverlayLine.Source(
-            recognized: captured.lines[$0],
-            language: lineSources[$0].localeLanguage,
-          )
-        }
-        let preservesSource = sourceLines.indices.map {
-          OverlayTranslationPolicy.preservesSource(at: $0, in: sourceLines)
-        }
-
-        let contextGroups = TranslationGroupContext.associations(in: sourceLines)
-        var newLines = [OverlayLine]()
-        // Lines to translate, grouped by source language (one session per group).
-        var groups = [String: (source: Locale.Language, items: [TranslationLine])]()
-        for (index, line) in captured.lines.enumerated() {
-          let source = lineSources[index].localeLanguage
-          let sameLanguage = source.usesSameWritingSystem(as: target)
-          let sourceLine = sourceLines[index]
-          let needsTranslation = !sameLanguage && !preservesSource[index]
-          var overlayLine = OverlayLine(
-            id: uuid(),
-            source: sourceLine,
-            initialContent: needsTranslation ? .pending : .source,
-          )
-          overlayLine.sourcePixelsAreCurrent = !state.isRestoring
-          newLines.append(overlayLine)
-          if needsTranslation {
-            groups[source.maximalIdentifier, default: (source, [])].items
-              .append(TranslationLine(
-                id: overlayLine.id,
-                text: line.text,
-                attributedText: overlayLine.source.attributedTextForTranslation(),
-                trailingContext: contextGroups[index] == nil
-                  ? OverlayTranslationPolicy.trailingContext(
-                    at: index,
-                    in: sourceLines,
-                  )
-                  : nil,
-                groupContext: contextGroups[index],
-              ))
-          }
-        }
-        state.overlayLines = newLines
+        state.overlayLines = plan.lines
         state.recordLatency("textReady")
-
-        guard !state.overlayLines.isEmpty, !groups.isEmpty else { return .cancel(id: CancelID.slowHint) }
+        guard !plan.batches.isEmpty else { return .cancel(id: CancelID.slowHint) }
         state.isTranslating = true
-        let batches = Array(groups.values)
+        let batches = plan.batches
+        let target = plan.target
+        let strategy = plan.strategy
         return .merge(.cancel(id: CancelID.slowHint), Effect<Action>.run { send in
           await withTaskGroup(of: Void.self) { group in
             for batch in batches {
@@ -254,25 +203,19 @@ struct RegionCaptureFeature {
         return .merge(.cancel(id: CancelID.slowHint), .cancel(id: CancelID.translation))
 
       case .translationResponse(let id, let translation, let target):
-        guard state.overlayLines.contains(where: { $0.id == id }) else { return .none }
+        guard let index = state.overlayLines.firstIndex(where: { $0.id == id }) else { return .none }
         let text = translation.text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
-          if let index = state.overlayLines.firstIndex(where: { $0.id == id }) {
-            state.overlayLines[index].showUnavailable()
-          }
+          state.overlayLines[index].showUnavailable()
           state.isTranslating = state.overlayLines.contains(where: \.isPending)
           state.lastError = String(localized: "Translation returned empty text.")
           return .none
         }
-        if
-          let index = state.overlayLines.firstIndex(where: { $0.id == id })
-        {
-          state.overlayLines[index].showTranslation(
-            text,
-            attributedText: text == translation.text ? translation.attributedText : nil,
-            language: target,
-          )
-        }
+        state.overlayLines[index].showTranslation(
+          text,
+          attributedText: text == translation.text ? translation.attributedText : nil,
+          language: target,
+        )
         state.isTranslating = state.overlayLines.contains(where: \.isPending)
         if !state.isRestoring {
           if
@@ -318,21 +261,64 @@ struct RegionCaptureFeature {
     }
   }
 
+  @concurrent
+  func translationPlan(_ captured: OCRResult, settings: AppSettings, restorationPending: Bool) async -> TranslationPlan {
+    let target = settings.languages.target.localeLanguage
+    let sourceLines = await languageDetection.overlaySources(for: captured.lines, configured: settings.languages.source)
+    let contextGroups = TranslationGroupContext.associations(in: sourceLines)
+    var newLines = [OverlayLine]()
+    // Lines to translate, grouped by source language (one session per group).
+    var groups = [String: (source: Locale.Language, items: [TranslationLine])]()
+    for (index, line) in sourceLines.enumerated() {
+      let source = line.language
+      let sameLanguage = source.usesSameWritingSystem(as: target)
+      let needsTranslation = !sameLanguage && !OverlayTranslationPolicy.preservesSource(at: index, in: sourceLines)
+      var overlayLine = OverlayLine(
+        id: uuid(),
+        source: line,
+        initialContent: needsTranslation ? .pending : .source,
+      )
+      overlayLine.sourcePixelsAreCurrent = !restorationPending
+      newLines.append(overlayLine)
+      if needsTranslation {
+        groups[source.maximalIdentifier, default: (source, [])].items
+          .append(TranslationLine(
+            id: overlayLine.id,
+            text: line.text,
+            attributedText: overlayLine.source.attributedTextForTranslation(),
+            trailingContext: contextGroups[index] == nil
+              ? OverlayTranslationPolicy.trailingContext(
+                at: index,
+                in: sourceLines,
+              )
+              : nil,
+            groupContext: contextGroups[index],
+          ))
+      }
+    }
+    return TranslationPlan(
+      lines: newLines,
+      batches: Array(groups.values),
+      target: target,
+      strategy: settings.translation.strategy,
+    )
+  }
+
   // MARK: Private
 
   private enum CancelID { case slowHint, translation }
 
-  @concurrent
-  private static func encodePreview(_ image: CGImage, size: CGSize, send: Send<Action>) async -> Data? {
-    let data = image.pngData
-    await send(.capturePreviewReady(data, size))
-    return data
+  private func prepareTranslation(_ result: OCRResult, settings: AppSettings) -> Effect<Action> {
+    .run { send in
+      let plan = await translationPlan(result, settings: settings, restorationPending: false)
+      try Task.checkCancellation()
+      await send(.recognized(plan, restorationPending: false))
+    }
   }
 
   private func captureEffect(target: CaptureTarget, settings: AppSettings) -> Effect<Action> {
     .run { [clock, ocr, screenCapture] send in
       let captured = await Result {
-        let snapshot = settings
         // Both stages are bounded so a daemon that stops answering surfaces as an
         // error instead of an endlessly spinning window, and the message names
         // which stage it was.
@@ -356,20 +342,18 @@ struct RegionCaptureFeature {
           return image
         }
         try Task.checkCancellation()
-        let size = CGSize(width: image.width, height: image.height)
-        // Encoding is CPU work; it must neither occupy the main actor nor
-        // delay Vision. Both child tasks are scoped to this capture effect.
-        async let preview: Data? = Self.encodePreview(image, size: size, send: send)
-        let result = try await withDeadline(CaptureDeadline.ocr, stage: .ocr, clock: clock) {
-          try await ocr.recognizeCapture(image, snapshot.languages.source) { result in
-            await send(.recognized(CapturedRegion(pngData: nil, size: size, lines: result.lines)))
+        // Present the exact immutable pixels immediately. PNG compression
+        // belongs to export and must never gate either preview or recognition.
+        await send(.capturePreviewReady(OverlayBackdrop(image: image)))
+        try Task.checkCancellation()
+        return try await withDeadline(CaptureDeadline.ocr, stage: .ocr, clock: clock) {
+          try await ocr.recognizeCapture(image, settings.languages.source) { result in
+            guard !Task.isCancelled else { return }
+            let plan = await translationPlan(result, settings: settings, restorationPending: true)
+            guard !Task.isCancelled else { return }
+            await send(.recognized(plan, restorationPending: true))
           }
         }
-        return CapturedRegion(
-          pngData: await preview,
-          size: size,
-          lines: result.lines,
-        )
       }
       guard !Task.isCancelled else { return }
       if case .failure(let error) = captured {
@@ -381,12 +365,15 @@ struct RegionCaptureFeature {
 
 }
 
-// MARK: - CapturedRegion
+// MARK: RegionCaptureFeature.TranslationPlan
 
-struct CapturedRegion: Equatable, Sendable {
-  var pngData: Data?
-  var size: CGSize
-  var lines: [OCRResult.Line]
+extension RegionCaptureFeature {
+  struct TranslationPlan: Sendable {
+    let lines: [OverlayLine]
+    let batches: [(source: Locale.Language, items: [TranslationLine])]
+    let target: Locale.Language
+    let strategy: TranslationStrategy
+  }
 }
 
 // MARK: - CGImage PNG
@@ -472,12 +459,17 @@ final class RegionResultWindowController {
 
     // NSHostingController (not NSHostingView) joins the responder chain, so
     // SwiftUI .keyboardShortcut and .help work inside the window.
+    let preview = OverlayPreview()
     let hosting = NSHostingController(
       rootView: RegionResultView(
         store: store,
+        preview: preview,
         owningWindow: { [weak panel] in panel },
-        onSaveImage: { [weak self, weak panel] data in self?.saveImage(data, panel: panel) },
-        onCopyImage: { [weak self, weak panel] data in self?.copyImage(data, panel: panel) },
+        chooseSaveURL: { [weak self, weak panel] in
+          guard let self, let panel else { return nil }
+          return await chooseSaveURL(panel: panel)
+        },
+        copyImage: { [weak self] data in await self?.pasteboard.copyImage(data) ?? false },
         onClose: { [weak panel] in panel?.close() },
       )
     )
@@ -491,11 +483,19 @@ final class RegionResultWindowController {
     // Start the effect here rather than waiting for SwiftUI's visible .task.
     observeToken = observe { [weak self, weak panel] in
       guard let self, let panel, self.panel === panel else { return }
-      guard store.imageData != nil || store.lastError != nil else { return }
-      if store.imageSize != .zero {
-        fitWindow(panel, toPixelSize: store.imageSize)
+      guard store.backdrop != nil || store.lastError != nil else { return }
+      if let backdrop = store.backdrop {
+        preview.update(.init(
+          source: backdrop,
+          lines: store.overlayLines,
+          size: backdrop.size,
+          prefersHorizontalTextLayout: AccessibilitySettings.prefersHorizontalTextLayout,
+        ))
       }
       if !panel.didPresent {
+        if store.imageSize != .zero {
+          fitWindow(panel, toPixelSize: store.imageSize)
+        }
         // Promote the menu-bar agent only when its result is ready to appear.
         // The shared coordinator balances activation with Settings windows.
         panel.didPresent = true
@@ -513,6 +513,7 @@ final class RegionResultWindowController {
     ) { [weak self] _ in
       MainActor.assumeIsolated {
         Log.capture.debug("Capture result window closed")
+        preview.cancel()
         if panel.didPresent {
           WindowActivation.closed()
         }
@@ -539,23 +540,12 @@ final class RegionResultWindowController {
   private var observeToken: ObserveToken?
   private var closeObserver: NSObjectProtocol?
 
-  private func saveImage(_ data: Data, panel: NSWindow?) {
-    Task { @MainActor in
-      let formatter = DateFormatter()
-      formatter.locale = Locale(identifier: "en_US_POSIX")
-      formatter.dateFormat = "yyyy-MM-dd-HHmmss"
-      let name = "SwiftyCrow-\(formatter.string(from: now)).png"
-      if await savePanel.savePNG(data, name) {
-        panel?.close()
-      }
-    }
-  }
-
-  private func copyImage(_ data: Data, panel: NSWindow?) {
-    Task { @MainActor in
-      await pasteboard.copyImage(data)
-      panel?.close()
-    }
+  private func chooseSaveURL(panel: NSWindow) async -> URL? {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.dateFormat = "yyyy-MM-dd-HHmmss"
+    let name = "SwiftyCrow-\(formatter.string(from: now)).png"
+    return await savePanel.destination(panel, name)
   }
 
   private func fitWindow(_ panel: NSWindow, toPixelSize pixelSize: CGSize) {

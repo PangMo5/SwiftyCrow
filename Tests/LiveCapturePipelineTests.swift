@@ -72,6 +72,7 @@ struct LiveCapturePipelineTests {
     let continuations = LockIsolated<[AsyncThrowingStream<OCRResult, any Error>.Continuation]>([])
     let store = TestStore(initialState: state()) { CaptureFeature() } withDependencies: {
       $0.continuousClock = TestClock()
+      $0.languageDetection = .liveValue
       $0.ocr.recognizeText = { _, _ in
         let stream = AsyncThrowingStream<OCRResult, any Error> { continuation in
           continuations.withValue { $0.append(continuation) }
@@ -88,7 +89,7 @@ struct LiveCapturePipelineTests {
     #expect(store.state.pendingRecognitionFrame == noisy)
     store.state.$settings.withLock { $0.languages.target = Language(code: "ja") }
     let oldOCR = try #require(continuations.value.first)
-    oldOCR.yield(capture().result)
+    oldOCR.yield(recognition())
     oldOCR.finish()
     await store.receive(\.liveCaptureResponse)
     #expect(!store.state.recognitionInFlight)
@@ -113,7 +114,6 @@ struct LiveCapturePipelineTests {
     let newest = try LiveFrame(image: image(gray: 0.11))
     var initial = state()
     initial.lastFrameSignature = first.signature
-    initial.recognitionFrame = first
     initial.recognitionSettings = LiveFrame.Settings(initial.settings)
     var translated = line()
     translated.showTranslation("안녕하세요", language: Locale.Language(identifier: "ko"))
@@ -166,7 +166,7 @@ struct LiveCapturePipelineTests {
     #expect(store.state.pendingRecognitionFrame == newest)
 
     let firstOCR = try #require(continuations.value.first)
-    firstOCR.yield(capture().result)
+    firstOCR.yield(recognition())
     firstOCR.finish()
     await store.receive(\.liveCaptureResponse)
     for _ in 0..<100 where continuations.value.count < 2 { await Task.yield() }
@@ -177,7 +177,7 @@ struct LiveCapturePipelineTests {
     #expect(!store.state.overlayLines[0].shouldReplaceSourcePixels)
     // Even a small source edit reaches OCR and replaces the previous text.
     // The earlier completed OCR is applied while a newer frame is pending.
-    var changed = capture().result
+    var changed = recognition()
     changed.lines[0].text = "Goodbye"
     let latestOCR = try #require(continuations.value.last)
     latestOCR.yield(changed)
@@ -189,9 +189,11 @@ struct LiveCapturePipelineTests {
     expectNoDifference(store.state.overlayLines.map(\.translatedText), ["번역: Goodbye"])
     expectNoDifference(cancellations.value, 0)
     #expect(!store.state.recognitionInFlight)
+    #expect(store.state.recognitionSignature == nil)
+    #expect(store.state.lastFrameSignature == newest.signature)
     #expect(store.state.overlayLines[0].sourcePixelsAreCurrent)
     await store.send(.dismissOverlay)
-    #expect(store.state.recognitionFrame == nil)
+    #expect(store.state.recognitionSignature == nil)
     #expect(store.state.pendingRecognitionFrame == nil)
     await store.finish()
   }
@@ -275,9 +277,8 @@ struct LiveCapturePipelineTests {
     initial.isTranslating = true
     initial.recognitionGeneration = 4
     initial.translationGeneration = 8
-    initial.recognitionFrame = try LiveFrame(image: image(gray: 0.2))
+    initial.recognitionSignature = try LiveFrame(image: image(gray: 0.2)).signature
     initial.pendingRecognitionFrame = try LiveFrame(image: image(gray: 0.22))
-    initial.recognitionInFlight = true
     let store = TestStore(initialState: initial) { CaptureFeature() }
     store.exhaustivity = .off
     let frame = store.state.overlayFrame
@@ -285,7 +286,7 @@ struct LiveCapturePipelineTests {
     #expect(store.state.overlayLines.isEmpty)
     #expect(!store.state.isTranslating)
     #expect(!store.state.recognitionInFlight)
-    #expect(store.state.recognitionFrame == nil)
+    #expect(store.state.recognitionSignature == nil)
     #expect(store.state.pendingRecognitionFrame == nil)
     let afterScroll = store.state
     await store.send(.liveCaptureResponse(generation: 4, frame: frame, result: .success(capture())))
@@ -330,7 +331,6 @@ struct LiveCapturePipelineTests {
   func `image size change clears translation and cancels old recognition`() async throws {
     let first = try LiveFrame(image: image(gray: 0.2))
     var initial = state()
-    initial.recognitionFrame = first
     initial.recognitionSettings = LiveFrame.Settings(initial.settings)
     initial.lastFrameSignature = first.signature
     initial.overlayLines = [line()]
@@ -388,8 +388,7 @@ struct LiveCapturePipelineTests {
     initial.recognitionSettings = LiveFrame.Settings(initial.settings)
     let store = TestStore(initialState: initial) { CaptureFeature() }
     store.exhaustivity = .off
-    var empty = capture()
-    empty.result.lines = []
+    let empty = capture(sources: [])
     await store.send(.liveCaptureResponse(generation: 0, frame: initial.overlayFrame, result: .success(empty)))
     #expect(store.state.overlayLines.isEmpty)
     #expect(!store.state.isTranslating)
@@ -463,14 +462,15 @@ struct LiveCapturePipelineTests {
       })
     }
     store.exhaustivity = .off
-    var moved = capture()
-    moved.result.lines[0].boundingBoxNormalized.origin.y += 0.2
+    var movedSource = original.source
+    movedSource.box.origin.y += 0.2
+    let moved = capture(sources: [movedSource], previous: [original])
     await store.send(.liveCaptureResponse(generation: 0, frame: initial.overlayFrame, result: .success(moved)))
     await store.receive(\.translationResponse)
     await store.receive(\.translationFinished)
     expectNoDifference(requests.value, 1)
     expectNoDifference(store.state.translationGeneration, 1)
-    expectNoDifference(store.state.overlayLines[0].source.box, moved.result.lines[0].boundingBoxNormalized)
+    expectNoDifference(store.state.overlayLines[0].source.box, moved.sources[0].box)
     expectNoDifference(store.state.overlayLines[0].translatedText, "안녕하세요")
   }
 
@@ -557,7 +557,7 @@ struct LiveCapturePipelineTests {
     #expect(store.state.recognitionGeneration > initial.recognitionGeneration)
     #expect(store.state.translationGeneration > initial.translationGeneration)
     await store.send(.liveFrameResponse(generation: oldGeneration, frame: oldFrame, result: .success(snapshot)))
-    #expect(store.state.recognitionFrame == nil)
+    #expect(store.state.recognitionSignature == nil)
     await store.send(.sourceWindowGeometryChanged(id: 99, frame: .zero))
     #expect(store.state.overlayFrame.rect == moved)
     await store.send(.sourceWindowGeometryChanged(id: 42, frame: nil))
@@ -616,6 +616,48 @@ struct LiveCapturePipelineTests {
     await store.finish()
   }
 
+  @Test
+  func `unchanged sources keep completed content even after cache eviction`() async {
+    var initial = state()
+    var translated = line()
+    translated.showTranslation("안녕하세요", language: .init(identifier: "ko"))
+    initial.overlayLines = [translated]
+    initial.recognitionSettings = LiveFrame.Settings(initial.settings)
+    initial.translationGeneration = 4
+    let store = TestStore(initialState: initial) { CaptureFeature() }
+    let same = capture(sources: [translated.source], previous: [translated])
+    await store.send(.liveCaptureResponse(generation: 0, frame: initial.overlayFrame, result: .success(same))) {
+      $0.imageSize = same.imageSize
+    }
+    #expect(store.state.translationGeneration == 4)
+    #expect(store.state.overlayLines.first?.translatedText == "안녕하세요")
+  }
+
+  @Test
+  func `unchanged but unavailable content retries translation`() async {
+    var initial = state()
+    var failed = line()
+    failed.showUnavailable()
+    initial.overlayLines = [failed]
+    initial.translationUnavailable = true
+    initial.recognitionSettings = LiveFrame.Settings(initial.settings)
+    let store = TestStore(initialState: initial) { CaptureFeature() } withDependencies: {
+      $0.translation.translateBatch = { lines, _, _, _ in
+        AsyncThrowingStream { continuation in
+          for line in lines { continuation.yield(.init(id: line.id, text: "안녕하세요")) }
+          continuation.finish()
+        }
+      }
+    }
+    store.exhaustivity = .off
+    let same = capture(sources: [failed.source], previous: [failed])
+    await store.send(.liveCaptureResponse(generation: 0, frame: initial.overlayFrame, result: .success(same)))
+    await store.receive(\.translationResponse)
+    await store.receive(\.translationFinished)
+    #expect(store.state.overlayLines.first?.translatedText == "안녕하세요")
+    #expect(!store.state.translationUnavailable)
+  }
+
   // MARK: Private
 
   private func state() -> CaptureFeature.State {
@@ -632,15 +674,25 @@ struct LiveCapturePipelineTests {
   private func line() -> OverlayLine {
     OverlayLine(
       id: UUID(uuidString: "00000000-0000-0000-0000-000000000001")!,
-      source: .init(recognized: capture().result.lines[0], language: Locale.Language(identifier: "en")),
+      source: .init(recognized: recognition().lines[0], language: Locale.Language(identifier: "en")),
       initialContent: .pending,
     )
   }
 
-  private func capture() -> CaptureFeature.LiveCapture {
-    .init(backdrop: nil, imageSize: CGSize(width: 1000, height: 600), result: OCRResult(lines: [
+  private func capture(sources: [OverlayLine.Source]? = nil, previous: [OverlayLine] = []) -> CaptureFeature.LiveCapture {
+    .init(
+      backdrop: nil,
+      imageSize: CGSize(width: 1000, height: 600),
+      rawSources: sources ?? [line().source],
+      previous: previous,
+      witness: { _ in nil },
+    )
+  }
+
+  private func recognition() -> OCRResult {
+    OCRResult(lines: [
       .init(boundingBoxNormalized: CGRect(x: 0.2, y: 0.2, width: 0.3, height: 0.06), text: "Hello")
-    ]))
+    ])
   }
 
   private func image(gray: CGFloat, width: Int = 32) throws -> CGImage {

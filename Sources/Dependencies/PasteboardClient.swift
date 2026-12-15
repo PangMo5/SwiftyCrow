@@ -9,7 +9,7 @@ import DependenciesMacros
 
 @DependencyClient
 struct PasteboardClient {
-  var copyImage: @Sendable (_ pngData: Data) async -> Void
+  var copyImage: @Sendable (_ pngData: Data) async -> Bool = { _ in false }
   var copyString: @Sendable (_ text: String) async -> Void
 }
 
@@ -20,9 +20,7 @@ extension PasteboardClient: DependencyKey {
     PasteboardClient(
       copyImage: { data in
         await MainActor.run {
-          guard let image = NSImage(data: data) else { return }
-          NSPasteboard.general.clearContents()
-          NSPasteboard.general.writeObjects([image])
+          Self.writePNG(data, to: .general)
         }
       },
       copyString: { text in
@@ -32,6 +30,12 @@ extension PasteboardClient: DependencyKey {
         }
       },
     )
+  }
+
+  @MainActor
+  static func writePNG(_ data: Data, to pasteboard: NSPasteboard) -> Bool {
+    pasteboard.clearContents()
+    return pasteboard.setData(data, forType: .png)
   }
 }
 

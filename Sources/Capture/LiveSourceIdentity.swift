@@ -43,4 +43,29 @@ enum LiveSourceIdentity {
     }
     return output
   }
+
+  /// Resolve duplicate strings by their nearest center within the same
+  /// language. Vision can reorder identical labels between frames.
+  static func matches(for sources: [OverlayLine.Source], in previous: [OverlayLine]) -> [OverlayLine?] {
+    struct Key: Hashable {
+      let text: String
+      let language: String
+
+      init(_ source: OverlayLine.Source) {
+        text = source.text
+        language = source.language.maximalIdentifier
+      }
+    }
+    var remaining = Dictionary(grouping: previous, by: { Key($0.source) })
+    return sources.map { source in
+      let key = Key(source)
+      guard let candidates = remaining[key], !candidates.isEmpty else { return nil }
+      func distance(_ index: Int) -> CGFloat {
+        let box = candidates[index].source.box
+        return hypot(source.box.midX - box.midX, source.box.midY - box.midY)
+      }
+      guard let nearest = candidates.indices.min(by: { distance($0) < distance($1) }) else { return nil }
+      return remaining[key]?.remove(at: nearest)
+    }
+  }
 }

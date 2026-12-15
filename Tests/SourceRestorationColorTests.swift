@@ -1168,10 +1168,10 @@ struct SourceRestorationColorTests {
       overlay.showTranslation("Translated", language: .init(identifier: "ko"))
       return overlay
     }
-    let rendered = try #require(CaptureResultImage.render(
-      imageData: image.pngData,
-      imageSize: CGSize(width: width, height: height),
+    let rendered = try #require(OverlayRasterRenderer.render(
+      source: image,
       lines: overlays,
+      size: CGSize(width: width, height: height),
     ))
     let raster = try #require(CGContext(
       data: nil,

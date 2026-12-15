@@ -102,21 +102,21 @@ extension ScreenCaptureClient: DependencyKey {
         let excludedApplications = excludingProcessID.map { processID in
           content.applications.filter { $0.processID == processID }
         } ?? []
-        let excludedWindows = excludingProcessID.map { processID in
-          content.windows.filter { $0.owningApplication?.processID == processID }
-        } ?? []
-        let filter =
-          if !excludedApplications.isEmpty {
-            SCContentFilter(
-              display: display,
-              excludingApplications: excludedApplications,
-              exceptingWindows: [],
-            )
-          } else {
-            // Some system states omit an application entry while still reporting
-            // its windows. Keep the same process-based contract in that case.
-            SCContentFilter(display: display, excludingWindows: excludedWindows)
-          }
+        let filter: SCContentFilter
+        if !excludedApplications.isEmpty {
+          filter = SCContentFilter(
+            display: display,
+            excludingApplications: excludedApplications,
+            exceptingWindows: [],
+          )
+        } else {
+          // Some system states omit an application entry while still reporting
+          // its windows. Keep the same process-based contract in that case.
+          let excludedWindows = excludingProcessID.map { processID in
+            content.windows.filter { $0.owningApplication?.processID == processID }
+          } ?? []
+          filter = SCContentFilter(display: display, excludingWindows: excludedWindows)
+        }
 
         let configuration = SCStreamConfiguration()
         configuration.pixelFormat = kCVPixelFormatType_32BGRA

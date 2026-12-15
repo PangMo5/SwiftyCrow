@@ -10,7 +10,7 @@ import NaturalLanguage
 /// Detects the dominant language of recognized text, so an "Auto" source can
 /// resolve to a concrete language for translation.
 @DependencyClient
-struct LanguageDetectionClient {
+struct LanguageDetectionClient: Sendable {
   /// The dominant language of `text`, or nil if undetermined or below
   /// `minConfidence` (0...1). Short strings detect poorly, so per-line callers
   /// pass a threshold and fall back to a whole-capture detection.
@@ -66,6 +66,14 @@ extension LanguageDetectionClient: DependencyKey {
 }
 
 extension LanguageDetectionClient {
+  /// Language recognition can touch system models. Keep the entire per-page
+  /// pass, including source style analysis, outside the UI reducer.
+  @concurrent
+  func overlaySources(for lines: [OCRResult.Line], configured: Language) async -> [OverlayLine.Source] {
+    let languages = resolveRecognizedSources(for: lines, configured: configured)
+    return lines.indices.map { OverlayLine.Source(recognized: lines[$0], language: languages[$0].localeLanguage) }
+  }
+
   /// Prefer the recognizer's language evidence when it agrees with the actual
   /// script. Native labels are not infallible (Latin code may be labeled Thai),
   /// and mixed/absent metadata still uses the text/context resolver below.
@@ -121,9 +129,20 @@ extension LanguageDetectionClient {
     guard configured.isAuto else { return Array(repeating: configured, count: texts.count) }
     let prose = texts.filter { !OCRTextSemantics.isIdentifier($0) && !OCRTextSemantics.isCode($0) }
     let fallback = detect(prose.joined(separator: "\n"), 0) ?? .defaultSource
+    // Both the page vote and individual lines use the same confidence
+    // threshold. Preserve inconclusive results as well as positive guesses.
+    var guesses = [String: Language?]()
+    func guess(_ text: String) -> Language? {
+      if let cached = guesses[text] {
+        return cached
+      }
+      let language = detect(text, 0.65)
+      guesses.updateValue(language, forKey: text)
+      return language
+    }
     var latinWeights = [String: Int]()
     for text in prose where text.split(whereSeparator: \.isWhitespace).count >= 3 {
-      if let language = detect(text, 0.65), language.localeLanguage.script?.identifier == "Latn" {
+      if let language = guess(text), language.localeLanguage.script?.identifier == "Latn" {
         latinWeights[language.code, default: 0] += text.unicodeScalars.count(where: CharacterSet.letters.contains)
       }
     }
@@ -159,7 +178,8 @@ extension LanguageDetectionClient {
         }
       }
       let isLatinText = letters >= 2 && text.unicodeScalars.filter(CharacterSet.letters.contains).allSatisfy {
-        String($0).range(of: #"^\p{Latin}$"#, options: .regularExpression) != nil
+        // ASCII letters always belong to the Latin script.
+        $0.isASCII || String($0).range(of: #"^\p{Latin}$"#, options: .regularExpression) != nil
       }
       let wordCount = text.split(whereSeparator: \.isWhitespace).count
       let compactCounter = wordCount <= 5 && text.contains(where: \.isNumber)
@@ -171,7 +191,7 @@ extension LanguageDetectionClient {
         // controls. Short UI text uses the page's established script context.
         return shortLatinSource
       }
-      if let language = detect(text, 0.65) {
+      if let language = guess(text) {
         if
           isLatinText,
           language != shortLatinSource,

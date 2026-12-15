@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2021-2026 PangMo5 and contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import Accessibility
 import AppKit
 import ComposableArchitecture
 import CoreText
@@ -34,10 +35,12 @@ enum LiveCaptureQualityRunner {
       }
       let store = Store(initialState: state) { CaptureFeature() } withDependencies: {
         $0.continuousClock = ContinuousClock()
+        $0.uuid = .incrementing
         $0.ocr = .liveValue
         $0.translation = .liveValue
         $0.languageDetection = .liveValue
       }
+      let worker = OverlayRasterWorker()
       var firstHeadingFont: CGFloat?
       for step in 0..<9 {
         let image = try scene(copy, step: step)
@@ -104,9 +107,14 @@ enum LiveCaptureQualityRunner {
         CGImageDestinationAddImage(destination, image, nil)
         guard CGImageDestinationFinalize(destination) else { throw CocoaError(.fileWriteUnknown) }
         try (png as Data).write(to: root.appendingPathComponent("\(id)-source.png"))
-        if let rendered = CaptureResultImage.png(imageData: png as Data, imageSize: frame.imageSize, lines: lines) {
-          try rendered.write(to: root.appendingPathComponent("\(id)-result.png"))
-        }
+        let input = OverlayRasterWorker.Input(
+          source: frame.backdrop,
+          lines: lines,
+          size: frame.imageSize,
+          prefersHorizontalTextLayout: AccessibilitySettings.prefersHorizontalTextLayout,
+        )
+        guard let rendered = await worker.png(input) else { throw CocoaError(.coderInvalidValue) }
+        try rendered.write(to: root.appendingPathComponent("\(id)-result.png"))
         records.append([
           "id": id,
           "language": copy.code,

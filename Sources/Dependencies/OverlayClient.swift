@@ -8,13 +8,17 @@ import Foundation
 
 // MARK: - OverlayBackdrop
 
-/// An immutable capture shared with the detached live-result window.
+/// An immutable capture shared by recognition, preview and export.
 ///
 /// `CGImage` owns immutable pixel storage and can safely be retained across the
 /// capture and main actors. Identity equality is intentional: every successful
 /// capture produces a new image, while unrelated state updates keep the same one.
 struct OverlayBackdrop: @unchecked Sendable, Equatable {
   let image: CGImage
+
+  var size: CGSize {
+    CGSize(width: image.width, height: image.height)
+  }
 
   static func ==(lhs: Self, rhs: Self) -> Bool {
     lhs.image === rhs.image

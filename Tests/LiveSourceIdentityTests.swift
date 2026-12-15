@@ -31,4 +31,22 @@ struct LiveSourceIdentityTests {
     #expect(LiveSourceIdentity.sources([outside], previous: [line], verifiedBounds: [line.id: old.box]) == [outside])
     #expect(LiveSourceIdentity.sources([], previous: [line], verifiedBounds: [line.id: old.box]) == [old])
   }
+
+  @Test
+  func `duplicate labels match by language and distance and are consumed once`() {
+    func source(_ y: CGFloat, language: String = "en") -> OverlayLine.Source {
+      .init(
+        recognized: .init(boundingBoxNormalized: CGRect(x: 0.1, y: y, width: 0.3, height: 0.1), text: "Menu"),
+        language: .init(identifier: language),
+      )
+    }
+    let first = OverlayLine(id: UUID(), source: source(0.1))
+    let last = OverlayLine(id: UUID(), source: source(0.7))
+    let other = OverlayLine(id: UUID(), source: source(0.71, language: "fr"))
+    let matches = LiveSourceIdentity.matches(
+      for: [source(0.71), source(0.12), source(0.1), source(0.3, language: "fr")],
+      in: [first, last, other],
+    )
+    #expect(matches.map { $0?.id } == [last.id, first.id, nil, other.id])
+  }
 }

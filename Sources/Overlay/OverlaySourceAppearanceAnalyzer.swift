@@ -26,12 +26,18 @@ enum OverlaySourceAppearanceAnalyzer {
     tableCells: [OCRTableCell] = [],
     didPrepareParagraphs: (@Sendable ([OCRResult.Line]) -> Void)? = nil,
   ) async -> OCRResult {
+    guard !Task.isCancelled else { return result }
+    guard !result.lines.isEmpty else {
+      didPrepareParagraphs?([])
+      return result
+    }
     let styleRaster = PixelRaster(image: image, longestSide: appearanceRasterLongestSide(
       for: result,
       imageSize: CGSize(width: image.width, height: image.height),
     ))
     let surfaceRaster = PixelRaster(image: image, longestSide: 384)
     let styled = OCRResult(lines: await CaptureAnalysisExecutor.map(result.lines) { line in
+      guard !Task.isCancelled else { return line }
       // Literal pixels will not be replaced. Sampling every word and flood
       // filling their surfaces adds work without contributing to the result.
       if line.preservesSource || OCRTextSemantics.isIdentifier(line.text) || OCRTextSemantics.isCode(line.text) {
@@ -372,6 +378,7 @@ enum OverlaySourceAppearanceAnalyzer {
       }
       return line
     })
+    guard !Task.isCancelled else { return result }
     let assigned = OCRTableStructure.classifyingObservedCells(styled, cells: tableCells)
     let references = styleRaster.map { completingChromaticReferences(assigned, raster: $0) } ?? assigned
     let separated = OCRInlineSourceFragments.capturingAnnotations(
@@ -408,6 +415,7 @@ enum OverlaySourceAppearanceAnalyzer {
       )
     } ?? coalesced
     return OCRResult(lines: await CaptureAnalysisExecutor.map(allocated.lines) { line in
+      guard !Task.isCancelled else { return line }
       var line = line
       let clippingBox = line.replacementPatches.compactMap(\.clippingBox).first
       if line.wasCoalesced, !line.isVerticalBlock, let styleRaster {
