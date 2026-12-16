@@ -2458,6 +2458,41 @@
         }
       }
     },
+    "Keep text recognition ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep text recognition ready"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字認識の準備状態を維持"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "글자 인식 준비 상태 유지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让文字识别保持就绪"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓文字辨識保持就緒"
+          }
+        }
+      }
+    },
     "LIVE": {
       "extractionState": "manual",
       "localizations": {
@@ -5330,6 +5365,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "SwiftyCrow 會在背景檢查新版本，並在有更新時通知你。"
+          }
+        }
+      }
+    },
+    "SwiftyCrow reads sample text about every 10 minutes to reduce delays after a break. This never captures your screen but can use more power.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SwiftyCrow reads sample text about every 10 minutes to reduce delays after a break. This never captures your screen but can use more power."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しばらく使わなかった後の待ち時間を短くするため、約10分ごとにサンプルの文字を読み取ります。画面はキャプチャしません。消費電力が増えることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 캡처 없이 약 10분마다 예시 문구를 읽어요. 오랜만에 사용할 때 대기 시간이 줄어드는 대신 전력 소모가 늘 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大约每 10 分钟识别一次示例文字，缩短长时间未使用后的等待时间。此操作不会截取屏幕，但可能会增加耗电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大約每 10 分鐘辨識一次範例文字，縮短一段時間未使用後的等待時間。這項操作不會擷取螢幕，但可能會增加耗電量。"
           }
         }
       }

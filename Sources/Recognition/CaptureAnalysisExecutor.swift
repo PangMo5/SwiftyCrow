@@ -35,6 +35,10 @@ enum CaptureAnalysisExecutor {
     Limits(pressure: pressure.current, processors: ProcessInfo.processInfo.activeProcessorCount)
   }
 
+  static var isUnderMemoryPressure: Bool {
+    !pressure.current.isDisjoint(with: [.warning, .critical])
+  }
+
   @concurrent
   static func map<Element: Sendable, Output: Sendable>(
     _ elements: [Element],

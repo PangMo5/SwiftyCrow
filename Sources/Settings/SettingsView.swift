@@ -36,7 +36,7 @@ struct SettingsView: View {
         switch store.pane {
         case .general: GeneralSection(store: store)
         case .languages: LanguagesSection(store: store)
-        case .translation: TranslationSection()
+        case .translation: TranslationSection(store: store)
         case .overlay: OverlaySection()
         case .shortcuts: ShortcutsSection()
         case .updates: UpdatesSection(store: store)
@@ -167,11 +167,11 @@ private struct LanguagesSection: View {
 
 private struct TranslationSection: View {
 
-  // MARK: Internal
+  let store: StoreOf<SettingsFeature>
 
   var body: some View {
     Section {
-      Picker("Preferred strategy", selection: Binding($settings.translation.strategy)) {
+      Picker("Preferred strategy", selection: Binding(store.$settings.translation.strategy)) {
         ForEach(TranslationStrategy.allCases) { strategy in
           Text(strategy.displayName).tag(strategy)
         }
@@ -185,11 +185,22 @@ private struct TranslationSection: View {
       .font(.caption)
       .foregroundStyle(.secondary)
     }
+    Section {
+      Toggle("Keep text recognition ready", isOn: Binding(
+        get: { store.settings.translation.keepOCRReady },
+        set: { store.send(.keepOCRReadyChanged($0)) },
+      ))
+      if let error = store.$settings.saveError {
+        Text(verbatim: error.localizedDescription).font(.caption).foregroundStyle(.red)
+      }
+    } footer: {
+      Text(
+        "SwiftyCrow reads sample text about every 10 minutes to reduce delays after a break. This never captures your screen but can use more power."
+      )
+      .font(.caption)
+      .foregroundStyle(.secondary)
+    }
   }
-
-  // MARK: Private
-
-  @Shared(.settings) private var settings
 
 }
 

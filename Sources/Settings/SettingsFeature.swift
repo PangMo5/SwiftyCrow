@@ -39,6 +39,7 @@ struct SettingsFeature {
     case accessRequestFinished(Bool)
     case launchAtLoginLoaded(Bool)
     case launchAtLoginChanged(Bool)
+    case keepOCRReadyChanged(Bool)
     case languagesLoaded(source: [Language], target: [Language])
     case canCheckForUpdatesChanged(Bool)
     case checkForUpdatesTapped
@@ -131,6 +132,16 @@ struct SettingsFeature {
       case .launchAtLoginChanged(let enabled):
         state.launchAtLogin = enabled
         return .run { [loginItem] _ in loginItem.setEnabled(enabled) }
+
+      case .keepOCRReadyChanged(let enabled):
+        guard state.settings.translation.keepOCRReady != enabled else { return .none }
+        state.$settings.withLock { $0.translation.keepOCRReady = enabled }
+        // File storage coalesces rapid changes. Flush this opt-in so a quick
+        // toggle followed by Quit cannot restore the previous choice on launch.
+        return .run { [settings = state.$settings] _ in
+          do { try await settings.save() }
+          catch { Log.ocr.error("Could not save text recognition preference: \(error.localizedDescription, privacy: .private)") }
+        }
 
       case .languagesLoaded(let source, let target):
         state.sourceLanguages = source
