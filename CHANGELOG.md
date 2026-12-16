@@ -8,7 +8,7 @@ All notable changes to SwiftyCrow. This file is the source of truth for the
 release notes shown on the website and on GitHub Releases (the release workflow
 appends an Install / Update section when publishing).
 
-## 2.11.0 (Unreleased)
+## 2.11.0 (2026-12-16)
 
 ### Capture and live translation
 
