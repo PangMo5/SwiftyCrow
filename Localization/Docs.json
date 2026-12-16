@@ -594,6 +594,13 @@
     "zh-Hans": "**译文保留在原文区域内：** 菜单项和标签分别保持在各自原有的文字区域内。在不重新排列周围界面的情况下，改进段落对齐、字号适配、链接、强调和行内背景。",
     "zh-Hant": "**譯文保留在原文區域內：** 選單項目與標籤分別維持在各自原有的文字區域內。在不重新排列周圍介面的情況下，改善段落對齊、字級調整、連結、強調與行內背景。"
   },
+  "542b395cb9bcc190": {
+    "en": "Reads built-in sample text about every 10 minutes and after the display wakes to reduce delays after a break. SwiftyCrow skips this work after recent use, while the display sleeps, in Low Power Mode, or when the Mac is hot or low on memory. This can use more power but never captures your screen.",
+    "ja": "しばらく使わなかった後の待ち時間を短くするため、約10分ごとと画面のスリープ解除時に内蔵のサンプル文字を読み取ります。文字認識の直後、画面のスリープ中、低電力モード時、高温時、メモリ不足時は実行しません。消費電力が増えることがありますが、画面はキャプチャしません。",
+    "ko": "오랜만에 사용할 때 대기 시간을 줄이기 위해 약 10분마다, 또는 화면이 깨어나면 앱에 내장된 예시 문구를 읽어요. 최근에 글자를 인식했거나 화면이 잠든 경우, 저전력 모드이거나 발열이 심한 경우, 메모리가 부족한 경우에는 건너뛰어요. 전력을 더 사용할 수 있지만 화면은 캡처하지 않아요.",
+    "zh-Hans": "约每 10 分钟及显示器唤醒时识别内置示例文字，缩短长时间未使用后的等待时间。刚识别过文字、显示器休眠、处于低电量模式、温度过高或内存紧张时会跳过。此操作可能会增加耗电量，但不会截取屏幕。",
+    "zh-Hant": "約每 10 分鐘及顯示器喚醒時辨識內建範例文字，縮短一段時間未使用後的等待時間。剛辨識過文字、顯示器睡眠、處於低耗電模式、溫度過高或記憶體不足時會略過。這項操作可能會增加耗電量，但不會擷取螢幕。"
+  },
   "544e990d6957cff1": {
     "en": "**Per-line translation cache:** Repeat captures of the same screen skip the translation call.",
     "ja": "**行ごとの翻訳キャッシュ：** 同じ画面を再キャプチャすると、翻訳呼び出しを省きます。",
@@ -1602,6 +1609,13 @@
     "zh-Hans": "系统语言",
     "zh-Hant": "系統語言"
   },
+  "bc1427b985cff252": {
+    "en": "**{0}:** Translation strategy and text recognition",
+    "ja": "**{0}：** 翻訳方式と文字認識",
+    "ko": "**{0}:** 번역 방식과 글자 인식",
+    "zh-Hans": "**{0}：** 翻译方式与文字识别",
+    "zh-Hant": "**{0}：** 翻譯方式與文字辨識"
+  },
   "bc71354348056aef": {
     "en": "**Menu bar overlay control:** Turn the floating overlay on or off straight from the menu bar popover without opening Settings.",
     "ja": "**メニューバーから表示を操作：** 設定を開かずに、メニューバーの操作パネルから翻訳範囲をオン・オフできます。",
@@ -2175,13 +2189,6 @@
     "ko": "**두 가지 번역 방식:** 속도를 우선하면 **빠르게**, 지원 기기의 macOS 26.4 이상에서 Apple Intelligence를 쓰려면 **자연스럽게**를 선택해 주세요.",
     "zh-Hans": "**两种翻译方式：** 选择**快速**以优先保证速度，或在运行 macOS 26.4 及以上版本的支持设备上选择**高质量**，使用 Apple Intelligence。",
     "zh-Hant": "**兩種翻譯方式：** 選擇**快速**以速度優先，或在執行 macOS 26.4 以上版本的支援裝置上選擇**高品質**，使用 Apple Intelligence。"
-  },
-  "f2ebb2109c12ea7f": {
-    "en": "**{0}:** Translation strategy",
-    "ja": "**{0}：** 翻訳方式",
-    "ko": "**{0}:** 번역 방식",
-    "zh-Hans": "**{0}：** 翻译方式",
-    "zh-Hant": "**{0}：** 翻譯方式"
   },
   "f4e070f635456ed8": {
     "en": "Pick the **Source** and **Target** languages in Settings ({0}).",

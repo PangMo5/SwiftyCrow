@@ -27,8 +27,26 @@ enum OCRPipeline {
       return captured
     }
     #endif
+    let started = ContinuousClock.now
+    return try await OCRPreparation.shared.withRecognition {
+      try await recognizePrepared(image, language: language, started: started, textReady: textReady)
+    }
+  }
+
+  // MARK: Private
+
+  private final class ParagraphTraceBuffer: Sendable {
+    let rows = Mutex<[OCRResult.Line]>([])
+  }
+
+  @concurrent
+  private static func recognizePrepared(
+    _ image: CGImage,
+    language: Language,
+    started: ContinuousClock.Instant,
+    textReady: @Sendable (OCRResult) async -> Void,
+  ) async throws -> OCRResult {
     let clock = ContinuousClock()
-    let started = clock.now
     var timings = [String: Double]()
     func logStage(_ stage: String, since start: ContinuousClock.Instant) {
       let elapsed = clock.now - start
@@ -39,7 +57,6 @@ enum OCRPipeline {
         Log.ocr.debug("\(stage, privacy: .public) completed in \(elapsed.loggedSeconds, privacy: .public)s")
       }
     }
-    try await OCRPreparation.shared.beginRecognition()
     logStage("Recognition preparation wait", since: started)
     let coverageStarted = clock.now
     let detected = try await VisionTextRecognizer.detectedText(in: image)
@@ -152,12 +169,6 @@ enum OCRPipeline {
     restored.documentRegions = inputs.map(\.bounds)
     restored.documentOwnershipRegions = inputs.map(\.ownership)
     return restored
-  }
-
-  // MARK: Private
-
-  private final class ParagraphTraceBuffer: Sendable {
-    let rows = Mutex<[OCRResult.Line]>([])
   }
 
   /// All geometry and image-dependent analysis stays in one physical input.

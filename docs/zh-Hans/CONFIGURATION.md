@@ -20,7 +20,7 @@ SwiftyCrow 从以下位置读取配置：
 - **`[languages]`：** 源语言和目标语言组合
 - **`[overlay]`：** 实时翻译显示
 - **`[shortcuts]`：** 全局快捷键和截图窗口快捷键
-- **`[translation]`：** 翻译方式
+- **`[translation]`：** 翻译方式与文字识别
 - **`[updates]`：** 自动检查更新
 
 以下项目**不保存在**此文件中：
@@ -113,6 +113,7 @@ toggleLiveMode = "cmd + shift - m"
 |键|类型|默认值|说明|
 | --- | --- | --- | --- |
 |`strategy`|string|`"lowLatency"`|所选翻译方式为 `lowLatency` 或 `highFidelity`（macOS 26.4 及以上）。必须安装对应模型，不会自动切换到其他方式。|
+|`keepOCRReady`|bool|`false`|约每 10 分钟及显示器唤醒时识别内置示例文字，缩短长时间未使用后的等待时间。刚识别过文字、显示器休眠、处于低电量模式、温度过高或内存紧张时会跳过。此操作可能会增加耗电量，但不会截取屏幕。|
 
 <a id="updates"></a>
 ## `[updates]`

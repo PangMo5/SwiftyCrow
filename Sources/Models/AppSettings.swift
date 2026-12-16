@@ -205,9 +205,11 @@ struct TranslationSettings: Codable, Equatable, Sendable {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     let d = TranslationSettings()
     strategy = try c.decodeIfPresent(TranslationStrategy.self, forKey: .strategy) ?? d.strategy
+    keepOCRReady = try c.decodeIfPresent(Bool.self, forKey: .keepOCRReady) ?? d.keepOCRReady
   }
 
   var strategy = TranslationStrategy.lowLatency
+  var keepOCRReady = false
 }
 
 // MARK: - UpdateSettings

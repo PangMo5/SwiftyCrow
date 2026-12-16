@@ -114,6 +114,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     didFinishLaunching = true
     Task { await OCRPreparation.shared.start() }
+    NSWorkspace.shared.notificationCenter.addObserver(
+      self,
+      selector: #selector(screensDidWake),
+      name: NSWorkspace.screensDidWakeNotification,
+      object: nil,
+    )
     startOnboardingIfReady()
 
     // Start Sparkle's background check schedule by reading the dependency.
@@ -129,6 +135,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func applicationWillTerminate(_: Notification) {
+    NSWorkspace.shared.notificationCenter.removeObserver(self, name: NSWorkspace.screensDidWakeNotification, object: nil)
+    preparationSettingsTask?.cancel()
     Task { await OCRPreparation.shared.cancel() }
     UserDefaults.standard.synchronize()
     lifetimeTask?.cancel()
@@ -142,6 +150,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   func bind(_ store: StoreOf<AppFeature>) {
     guard self.store == nil, !ProcessInfo.processInfo.isRunningUnitTests else { return }
     self.store = store
+    preparationSettingsTask = Task {
+      for await enabled in Observations({ store.settings.translation.keepOCRReady }) {
+        await OCRPreparation.shared.setKeepReady(enabled)
+      }
+    }
     onboardingObservation = observe { [weak self] in
       let presented = store.onboarding.isPresented
       self?.onboardingWindow.render(store.scope(state: \.onboarding, action: \.onboarding), isPresented: presented)
@@ -186,11 +199,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private var didFinishLaunching = false
   private var store: StoreOf<AppFeature>?
   private var lifetimeTask: Task<Void, Never>?
+  private var preparationSettingsTask: Task<Void, Never>?
   private var onboardingObservation: ObserveToken?
   private let onboardingWindow = OnboardingWindowController()
   private var overlayObservation: ObserveToken?
   private var renderStates: AsyncStream<OverlayRenderState>.Continuation?
   private var renderTask: Task<Void, Never>?
+
+  @objc
+  private func screensDidWake(_: Notification) {
+    guard store?.settings.translation.keepOCRReady == true else { return }
+    Task { await OCRPreparation.shared.refreshIfNeeded() }
+  }
 
   private func startOnboardingIfReady() {
     guard didFinishLaunching, let store else { return }

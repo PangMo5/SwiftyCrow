@@ -21,7 +21,7 @@ Settings are grouped into tables that mirror the in-app Settings panes:
 - **`[languages]`:** Source and target language pair
 - **`[overlay]`:** Live translation overlay
 - **`[shortcuts]`:** Global hotkeys and capture-window keys
-- **`[translation]`:** Translation strategy
+- **`[translation]`:** Translation strategy and text recognition
 - **`[updates]`:** Automatic update checks
 
 One thing is intentionally **not** in this file:
@@ -119,6 +119,7 @@ toggleLiveMode = "cmd + shift - m"
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `strategy` | string | `"lowLatency"` | Selected local strategy: `lowLatency` or `highFidelity` (macOS 26.4+). The selected model must be installed; SwiftyCrow never switches to another strategy automatically. |
+| `keepOCRReady` | bool | `false` | Reads built-in sample text about every 10 minutes and after the display wakes to reduce delays after a break. SwiftyCrow skips this work after recent use, while the display sleeps, in Low Power Mode, or when the Mac is hot or low on memory. This can use more power but never captures your screen. |
 
 ## `[updates]`
 
