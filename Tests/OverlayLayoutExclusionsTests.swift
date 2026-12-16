@@ -150,7 +150,7 @@ struct OverlayLayoutExclusionsTests {
     let placement = try #require(placements.first)
     #expect(placement.fontSize >= 24)
     #expect(HorizontalTextRenderer.plan(for: placement).fits(placement.frame.size))
-    let rendered = try #require(CaptureResultImage.render(imageData: original.pngData, imageSize: size, lines: [line]))
+    let rendered = try #require(OverlayRasterRenderer.render(source: original, lines: [line], size: size))
     let protected = CGRect(
       x: artwork.minX / size.width,
       y: artwork.minY / size.height,
@@ -160,7 +160,7 @@ struct OverlayLayoutExclusionsTests {
     #expect(CaptureQualityMetrics.protectedPixelChanges(original: original, rendered: rendered, rectangles: [protected]) == 0)
     if sample.0 == "ko", angle == 0 {
       line.source.layoutExclusions = []
-      let unconstrained = try #require(CaptureResultImage.render(imageData: original.pngData, imageSize: size, lines: [line]))
+      let unconstrained = try #require(OverlayRasterRenderer.render(source: original, lines: [line], size: size))
       #expect(CaptureQualityMetrics
         .protectedPixelChanges(original: original, rendered: unconstrained, rectangles: [protected]) > 0)
     }

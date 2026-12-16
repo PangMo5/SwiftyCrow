@@ -561,10 +561,10 @@ struct AppearanceRowOwnershipTests {
       line.showTranslation(recognized.text.contains("Edit") ? "[편집]" : "설명", language: .init(identifier: "ko"))
       return line
     }
-    let rendered = try #require(CaptureResultImage.render(
-      imageData: image.pngData,
-      imageSize: CGSize(width: width, height: height),
+    let rendered = try #require(OverlayRasterRenderer.render(
+      source: image,
       lines: translated,
+      size: CGSize(width: width, height: height),
     ))
     #expect(CaptureQualityMetrics.protectedPixelChanges(
       original: image,

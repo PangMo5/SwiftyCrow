@@ -20,6 +20,8 @@ struct CapturePresentationTests {
   func `result window waits for source acquisition`(_ fails: Bool) async throws {
     let started = AsyncStream<Void>.makeStream()
     let release = AsyncStream<Void>.makeStream()
+    let recognizing = AsyncStream<Void>.makeStream()
+    let finishRecognition = AsyncStream<Void>.makeStream()
     let image = try fixtureImage()
     let controller = withDependencies {
       $0.defaultFileStorage = .inMemory
@@ -35,8 +37,11 @@ struct CapturePresentationTests {
         }
         return image
       }
-      $0.ocr.recognizeCapture = { _, _, _ in
+      $0.ocr.recognizeCapture = { source, _, _ in
         #expect(!captureRunsOnMainThread())
+        #expect(source === image)
+        recognizing.continuation.yield(())
+        for await _ in finishRecognition.stream { break }
         return OCRResult(lines: [])
       }
     } operation: {
@@ -52,6 +57,15 @@ struct CapturePresentationTests {
     #expect(!panel.isVisible)
     release.continuation.yield(())
     release.continuation.finish()
+    if !fails {
+      for await _ in recognizing.stream { break }
+      let deadline = ContinuousClock.now + .seconds(2)
+      while !panel.isVisible, ContinuousClock.now < deadline {
+        try await Task.sleep(for: .milliseconds(10))
+      }
+      #expect(panel.isVisible, "The original must already be visible while recognition is suspended")
+      finishRecognition.continuation.finish()
+    }
     await task.finish()
     #expect(panel.isVisible)
     panel.close()

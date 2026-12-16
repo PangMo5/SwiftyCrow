@@ -15,7 +15,7 @@ struct OverlayView: View {
 
   // MARK: Internal
 
-  let lines: [OverlayLine]
+  let model: OverlayWindowModel
   let isTranslating: Bool
   let isLive: Bool
   /// Translation failed (usually a missing model). Details and recovery live
@@ -115,6 +115,10 @@ struct OverlayView: View {
 
   // MARK: Private
 
+  private var lines: [OverlayLine] {
+    model.isInteracting ? [] : model.lines
+  }
+
   private var hasWarnings: Bool {
     lastError != nil || translationUnavailable || lines.contains(where: { $0.source.needsReview })
   }
@@ -129,7 +133,7 @@ struct OverlayView: View {
       // Region marker only — the translation lives in the detached window.
       Color.clear
     } else if !lines.isEmpty {
-      TranslationOverlayLayer(lines: lines)
+      TranslationOverlayLayer(model: model)
     } else {
       // Idle (live off / waiting): a transparent, pass-through frame.
       Color.clear

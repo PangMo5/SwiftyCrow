@@ -10,28 +10,28 @@ import UniformTypeIdentifiers
 
 @DependencyClient
 struct SavePanelClient {
-  /// Presents a PNG save panel and writes `pngData`. Returns whether the user
-  /// confirmed (so callers can decide whether to dismiss).
-  var savePNG: @Sendable (_ pngData: Data, _ suggestedName: String) async -> Bool = { _, _ in false }
+  var destination: @MainActor @Sendable (_ window: NSWindow, _ suggestedName: String) async -> URL?
+
+  /// A failed or out-of-space write must leave an existing file intact.
+  @concurrent
+  static func writePNG(_ data: Data, to url: URL) async throws {
+    try Task.checkCancellation()
+    try data.write(to: url, options: .atomic)
+  }
 }
 
 // MARK: DependencyKey
 
 extension SavePanelClient: DependencyKey {
-  static var liveValue: SavePanelClient {
-    SavePanelClient(
-      savePNG: { data, suggestedName in
-        await MainActor.run {
-          let panel = NSSavePanel()
-          panel.allowedContentTypes = [.png]
-          panel.nameFieldStringValue = suggestedName
-          guard panel.runModal() == .OK, let url = panel.url else { return false }
-          try? data.write(to: url)
-          return true
-        }
-      }
-    )
-  }
+  static let liveValue = SavePanelClient(
+    destination: { window, suggestedName in
+      let panel = NSSavePanel()
+      panel.allowedContentTypes = [.png]
+      panel.nameFieldStringValue = suggestedName
+      guard await panel.beginSheetModal(for: window) == .OK else { return nil }
+      return panel.url
+    }
+  )
 }
 
 extension DependencyValues {

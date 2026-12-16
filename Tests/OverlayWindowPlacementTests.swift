@@ -14,7 +14,7 @@ struct OverlayWindowPlacementTests {
   // MARK: Internal
 
   @Test
-  func `offscreen native window retains its server identity`() {
+  func `offscreen native window retains its server identity`() async {
     let window = NSWindow(
       contentRect: CGRect(x: 10, y: 10, width: 160, height: 100),
       styleMask: [.titled],
@@ -25,9 +25,22 @@ struct OverlayWindowPlacementTests {
     defer { window.close() }
     window.orderFront(nil)
     let id = CGWindowID(window.windowNumber)
-    #expect(windowIsKnownToServer(id) == true)
+    let flipHeight = coordinateFlipHeight()
+    // WindowServer receives AppKit ordering transactions asynchronously.
+    func matches(_ expected: TrackedWindow) async -> Bool {
+      let deadline = ContinuousClock.now + .seconds(2)
+      repeat {
+        if await TrackedWindow.read(id, excludingPID: -1, flipHeight: flipHeight) == expected {
+          return true
+        }
+        try? await Task.sleep(for: .milliseconds(10))
+      } while ContinuousClock.now < deadline && !Task.isCancelled
+      return false
+    }
+    #expect(await matches(.visible(window.frame)))
     window.orderOut(nil)
-    #expect(windowIsKnownToServer(id) == true, "A hidden window is not a closed window")
+    #expect(await matches(.hidden))
+    #expect(await TrackedWindow.read(.max, excludingPID: -1, flipHeight: flipHeight) == .closed)
   }
 
   @Test

@@ -42,6 +42,44 @@ struct OverlayLayoutEngineTests {
     }
   }
 
+  @Test
+  func `a pair of outer labels takes precedence over a coincident card midpoint`() {
+    let sources = [
+      CGRect(x: 0.05, y: 0.14, width: 0.2, height: 0.04),
+      CGRect(x: 0.8, y: 0.14, width: 0.15, height: 0.04),
+      CGRect(x: 0.10, y: 0.20, width: 0.1, height: 0.04),
+    ].enumerated().map { index, frame in
+      translatedLine(id: lineID(index), box: frame, sourceIsVertical: false, text: "표시", target: "ko")
+    }
+    let size = CGSize(width: 1000, height: 600)
+    let result = OverlayLayoutEngine.placements(for: sources, in: size)
+    #expect(result.first { $0.id == sources[0].id }?.alignment == .leading)
+    #expect(result.first { $0.id == sources[1].id }?.alignment == .trailing)
+    var independent = sources
+    independent[1].source.recognitionContextID = 10
+    #expect(OverlayLayoutEngine.placements(for: independent, in: size).first?.alignment == .center)
+  }
+
+  @Test
+  func `a two line caption can use the center of its close fitting plate`() {
+    let size = CGSize(width: 1000, height: 600)
+    var caption = translatedLine(
+      box: .init(x: 0.35, y: 0.44, width: 0.3, height: 0.12),
+      sourceIsVertical: false,
+      sourceRows: 2,
+      text: "강을 건넜습니다.",
+      target: "ko",
+    )
+    caption.source.rowAlignmentEvidence = .ambiguous
+    caption.source.surface = .init(box: .init(x: 0.28, y: 0.42, width: 0.44, height: 0.16), confidence: 0.8)
+    #expect(OverlayLayoutEngine.placements(for: [caption], in: size).first?.alignment == .center)
+    caption.source.surface?.box.origin.x += 0.04
+    #expect(OverlayLayoutEngine.placements(for: [caption], in: size).first?.alignment == .leading)
+    caption.source.surface?.box.origin.x -= 0.04
+    caption.source.rowAlignmentEvidence = .aligned(.trailing)
+    #expect(OverlayLayoutEngine.placements(for: [caption], in: size).first?.alignment == .trailing)
+  }
+
   @Test(arguments: [false, true])
   func `isolated centered heading requires measured hierarchy`(_ heading: Bool) throws {
     var title = translatedLine(

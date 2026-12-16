@@ -106,6 +106,7 @@ enum JapaneseRubyOCRCorrector {
 
     var recognizedCorrections = [Int: Candidate]()
     for start in stride(from: 0, to: inputs.count, by: maximumBatchSize) {
+      try Task.checkCancellation()
       let end = min(inputs.count, start + maximumBatchSize)
       recognizedCorrections.merge(
         try await corrections(in: Array(inputs[start ..< end])),
@@ -440,19 +441,42 @@ enum JapaneseRubyOCRCorrector {
         && line.verticalCharScale > 0
         && (line.text.count <= 3 || line.boundingBoxNormalized.width / line.verticalCharScale >= 1.15)
     }
-    for index in indices.prefix(12) {
+    // The first pass for each column depends only on the original document.
+    // Keep at most two Vision requests alive and consume their results in
+    // reading order so the shared confirmation budget is deterministic.
+    let columns = Array(indices.prefix(12))
+    guard !columns.isEmpty else { return lines }
+    let limit = CaptureAnalysisExecutor.limits.columnRequests
+    let readings = try await withThrowingTaskGroup(of: (Int, [OCRResult.Line]).self) { group in
+      var readings = [[OCRResult.Line]](repeating: [], count: columns.count)
+      for position in columns.indices {
+        try Task.checkCancellation()
+        if position >= limit, let (finished, lines) = try await group.next() {
+          readings[finished] = lines
+        }
+        group.addTask {
+          try Task.checkCancellation()
+          let line = lines[columns[position]]
+          let crop = verticalCorrectionCrop(for: line, among: lines, imageSize: CGSize(width: image.width, height: image.height))
+          let recognized = try await VisionTextRecognizer.additionalText(
+            in: image,
+            language: .init(code: "ja"),
+            crop: crop,
+            minimumGlyphHeight: line.verticalCharScale * CGFloat(image.width),
+            preferredScale: 2,
+          )
+          return (position, recognized)
+        }
+      }
+      for try await (position, lines) in group {
+        readings[position] = lines
+      }
+      return readings
+    }
+    for (index, recognized) in zip(columns, readings) {
       try Task.checkCancellation()
       let line = lines[index]
       let b = line.boundingBoxNormalized
-      let crop = verticalCorrectionCrop(for: line, among: lines, imageSize: CGSize(width: image.width, height: image.height))
-      let recognized = try await VisionTextRecognizer.additionalText(
-        in: image,
-        language: .init(code: "ja"),
-        crop: crop,
-        minimumGlyphHeight: line
-          .verticalCharScale * CGFloat(image.width),
-        preferredScale: 2,
-      )
       let observations = OCRResult(lines: recognized).absorbingRubyAnnotations().lines
       let fragments = OCRVerticalColumnRecovery.fragments(for: line, candidates: observations)
       if !fragments.isEmpty {

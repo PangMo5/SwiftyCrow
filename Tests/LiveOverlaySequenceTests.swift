@@ -34,6 +34,40 @@ struct LiveOverlaySequenceTests {
   }
 
   @Test
+  func `theme padding does not enlarge a fitted heading on scroll or pin its mask`() throws {
+    let size = CGSize(width: 1200, height: 800)
+    var initial = source(language: "ko")
+    initial.text = "설정과 개인정보"
+    initial.box = CGRect(x: 0.04, y: 0.06, width: 0.21, height: 34 / size.height)
+    initial.appearance.fontSizeScale = 36 / size.height
+    initial.appearance.inkHeightScale = 29 / size.height
+    func placement(_ source: OverlayLine.Source) throws -> OverlayPlacement {
+      var line = OverlayLine(id: UUID(), source: source)
+      line.showTranslation("Settings and personal information", language: .init(identifier: "en"))
+      return try #require(OverlayLayoutEngine.placements(for: [line], in: size).first)
+    }
+    var next = initial
+    next.box.origin.y += 0.1
+    next.box.size.height = 39 / size.height
+    next.appearance.background = .black
+    next.appearance.foreground = .white
+    next.replacementPatches = [.init(box: next.box)]
+    let stable = next.stabilized(relativeTo: initial, imageSize: size)
+    #expect(stable.box == next.box)
+    #expect(stable.replacementPatches == next.replacementPatches)
+    #expect(stable.appearance == next.appearance)
+    let baseline = try placement(initial)
+    let scrolled = try placement(stable)
+    #expect(abs(scrolled.fontSize - baseline.fontSize) <= 0.1)
+    #expect(scrolled.placementBounds.minY > baseline.placementBounds.maxY)
+    next.appearance.inkHeightScale = 35 / size.height
+    #expect(next.stabilized(relativeTo: stable, imageSize: size).liveFittingHeight == nil)
+    next = initial
+    next.box.size.height = 28 / size.height
+    #expect(next.stabilized(relativeTo: stable, imageSize: size).liveFittingHeight == nil)
+  }
+
+  @Test
   func `local witness ignores unrelated animation and detects one changed source pixel`() throws {
     let first = try frame(changedX: nil)
     let region = CGRect(x: 0.1, y: 0.1, width: 0.3, height: 0.4)
@@ -66,7 +100,6 @@ struct LiveOverlaySequenceTests {
     state.isLive = true
     state.overlayActive = true
     state.imageSize = original.imageSize
-    state.recognitionFrame = original
     state.lastFrameSignature = original.signature
     state.recognitionSettings = LiveFrame.Settings(state.settings)
     var line = OverlayLine(id: UUID(), source: source(language: "en"))

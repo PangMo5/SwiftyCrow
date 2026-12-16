@@ -71,6 +71,18 @@ enum OCRCandidateReconciler {
     if sameRow, candidate.recognitionConfidence > other.recognitionConfidence + 0.15 {
       return false
     }
+    // A crop can surround the same short upright label with a larger,
+    // rotated envelope. Compare coverage of the smaller box in both
+    // directions so neither the order nor the extra padding creates a
+    // second owner. Punctuation differences still need the stricter test.
+    if sameValue, candidate.text == other.text {
+      if (candidate.recognitionGroupID != nil) != (other.recognitionGroupID != nil) {
+        return other.recognitionGroupID != nil
+      }
+      let candidateArea = a.width * a.height
+      let otherArea = b.width * b.height
+      return abs(candidateArea - otherArea) < 0.000001 ? otherIndex < index : otherArea < candidateArea
+    }
     // A crop may return a prefix or suffix alongside the complete row.
     // Spatial alignment plus the shared edge identifies the same glyphs in
     // Latin, CJK, and RTL scripts; spelling equality alone cannot do this.

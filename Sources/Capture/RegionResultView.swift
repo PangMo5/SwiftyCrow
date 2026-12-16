@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2021-2026 PangMo5 and contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import Accessibility
 import AppKit
 import ComposableArchitecture
 import SwiftUI
@@ -12,9 +13,10 @@ struct RegionResultView: View {
   // MARK: Internal
 
   let store: StoreOf<RegionCaptureFeature>
+  let preview: OverlayPreview
   let owningWindow: () -> NSWindow?
-  let onSaveImage: (Data) -> Void
-  let onCopyImage: (Data) -> Void
+  let chooseSaveURL: () async -> URL?
+  let copyImage: (Data) async -> Bool
   let onClose: () -> Void
 
   var body: some View {
@@ -23,7 +25,7 @@ struct RegionResultView: View {
       Divider().opacity(0.4)
       if store.translationUnavailable {
         TranslationModelHint(message: store.lastError)
-      } else if let error = store.lastError, store.imageData != nil {
+      } else if let error = store.lastError, store.backdrop != nil {
         Label(error, systemImage: "exclamationmark.triangle.fill")
           .font(.caption)
           .foregroundStyle(.red)
@@ -38,7 +40,7 @@ struct RegionResultView: View {
           .padding(.horizontal, 14)
       }
       CaptureStatusNote(lines: store.overlayLines)
-      if store.imageData != nil {
+      if store.backdrop != nil {
         if store.isTakingLong || store.isRestoring {
           PreparingRecognitionNote()
         } else if store.isRecognizing {
@@ -55,7 +57,7 @@ struct RegionResultView: View {
       HStack {
         Spacer(minLength: 0)
         CaptureZoomControls(model: zoomModel)
-          .disabled(store.imageData == nil)
+          .disabled(store.backdrop == nil)
       }
       .padding(.horizontal, 14)
       .padding(.vertical, 6)
@@ -64,7 +66,18 @@ struct RegionResultView: View {
     .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     .onAppear(perform: installMonitor)
-    .onDisappear(perform: removeMonitor)
+    .onDisappear {
+      removeMonitor()
+      exportTask?.cancel()
+    }
+    .onReceive(NotificationCenter.default
+      .publisher(for: AccessibilitySettings.prefersHorizontalTextLayoutDidChangeNotification))
+    { _ in
+      prefersHorizontalTextLayout = AccessibilitySettings.prefersHorizontalTextLayout
+      if let input = renderInput {
+        preview.update(input)
+      }
+    }
     .onChange(of: store.finished) { _, finished in
       if finished {
         onClose()
@@ -74,9 +87,13 @@ struct RegionResultView: View {
 
   // MARK: Private
 
+  private enum Export { case save, copy }
+
   @State private var hoveredHelp: LocalizedStringResource?
   @State private var keyMonitor: Any?
   @State private var exportError: String?
+  @State private var exportTask: Task<Void, Never>?
+  @State private var prefersHorizontalTextLayout = AccessibilitySettings.prefersHorizontalTextLayout
   @State private var zoomModel = CaptureZoomModel()
   @Environment(\.displayScale) private var displayScale
 
@@ -87,7 +104,7 @@ struct RegionResultView: View {
           .font(.headline)
           .foregroundStyle(hoveredHelp == nil ? .primary : .secondary)
           .animation(.easeOut(duration: 0.12), value: hoveredHelp)
-        if store.isTranslating || store.isRecognizing || store.isRestoring {
+        if exportTask != nil || store.isTranslating || store.isRecognizing || store.isRestoring {
           ProgressView().controlSize(.small)
         }
         Spacer(minLength: 0)
@@ -99,9 +116,11 @@ struct RegionResultView: View {
       toolbarButton(
         "square.and.arrow.down",
         help: helpText("Save image", shortcuts.regionSave),
-        action: { exportImage(onSaveImage) },
+        action: { exportImage(.save) },
       )
-      toolbarButton("doc.on.doc", help: helpText("Copy image", shortcuts.regionCopyImage), action: { exportImage(onCopyImage) })
+      .disabled(store.backdrop == nil || exportTask != nil)
+      toolbarButton("doc.on.doc", help: helpText("Copy image", shortcuts.regionCopyImage), action: { exportImage(.copy) })
+        .disabled(store.backdrop == nil || exportTask != nil)
       toolbarButton("text.quote", help: helpText("Copy original text", shortcuts.regionCopyOriginal)) {
         store.send(.copyOriginalRequested)
       }
@@ -118,9 +137,9 @@ struct RegionResultView: View {
 
   @ContentBuilder
   private var content: some View {
-    if store.imageData != nil {
+    if let input = renderInput {
       ZoomableCaptureCanvas(imageSize: store.imageSize, backingScale: displayScale, model: zoomModel) {
-        CaptureResultImage(imageData: store.imageData, imageSize: store.imageSize, lines: store.overlayLines)
+        CaptureResultImage(input: input, preview: preview)
           .equatable()
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -153,19 +172,52 @@ struct RegionResultView: View {
     store.settings.shortcuts
   }
 
-  private func exportImage(_ action: (Data) -> Void) {
-    guard
-      let data = CaptureResultImage.png(
-        imageData: store.imageData,
-        imageSize: store.imageSize,
-        lines: store.overlayLines,
-      )
-    else {
-      exportError = String(localized: "Could not render the capture image. Please try again.")
-      return
-    }
+  private var renderInput: OverlayRasterWorker.Input? {
+    guard let backdrop = store.backdrop else { return nil }
+    return .init(
+      source: backdrop,
+      lines: store.overlayLines,
+      size: backdrop.size,
+      prefersHorizontalTextLayout: prefersHorizontalTextLayout,
+    )
+  }
+
+  /// Freeze the exact source and translations at the time of the command.
+  /// Opening and cancelling a save sheet never compresses a screenshot.
+  private func exportImage(_ action: Export) {
+    guard exportTask == nil, let input = renderInput else { return }
     exportError = nil
-    action(data)
+    exportTask = Task { @MainActor in
+      defer { exportTask = nil }
+      let destination: URL?
+      switch action {
+      case .save:
+        guard let url = await chooseSaveURL() else { return }
+        destination = url
+
+      case .copy:
+        destination = nil
+      }
+      guard !Task.isCancelled else { return }
+      let data = await preview.png(input)
+      guard !Task.isCancelled else { return }
+      guard let data else {
+        exportError = String(localized: "Could not render the capture image. Please try again.")
+        return
+      }
+      do {
+        if let destination {
+          try await SavePanelClient.writePNG(data, to: destination)
+        } else if !(await copyImage(data)) {
+          throw CocoaError(.fileWriteUnknown)
+        }
+        guard !Task.isCancelled else { return }
+        onClose()
+      } catch {
+        guard !Task.isCancelled else { return }
+        exportError = error.localizedDescription
+      }
+    }
   }
 
   private func toolbarButton(_ systemName: String, help: LocalizedStringResource, action: @escaping () -> Void) -> some View {
@@ -220,11 +272,11 @@ struct RegionResultView: View {
           return true
         }
         if matches(keyCode, carbonModifiers, shortcuts.regionSave) {
-          exportImage(onSaveImage)
+          exportImage(.save)
           return true
         }
         if matches(keyCode, carbonModifiers, shortcuts.regionCopyImage) {
-          exportImage(onCopyImage)
+          exportImage(.copy)
           return true
         }
         if matches(keyCode, carbonModifiers, shortcuts.regionCopyOriginal) {
@@ -235,7 +287,7 @@ struct RegionResultView: View {
           store.send(.copyTranslationRequested)
           return true
         }
-        if store.imageData != nil, carbonModifiers == 256 || carbonModifiers == 768 {
+        if store.backdrop != nil, carbonModifiers == 256 || carbonModifiers == 768 {
           switch characters {
           case "+",
                "=": zoomModel.zoomIn()

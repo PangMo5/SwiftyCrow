@@ -11,9 +11,8 @@ import Testing
 @Suite("Quality audit regressions")
 struct QualityRegressionTests {
   @Test(arguments: ["こんにちは�世界", "안녕하세요�세계", "مرحبا�بالعالم", "שלום�עולם", "Bonjour�monde"])
-  @MainActor
-  func `undecodable source text is flagged without an english dictionary`(_ text: String) {
-    let result = OCRQualityAssessment.markingUncertainText(in: .init(lines: [
+  func `undecodable source text is flagged without an english dictionary`(_ text: String) async {
+    let result = await OCRQualityAssessment.markingUncertainText(in: .init(lines: [
       .init(boundingBoxNormalized: CGRect(x: 0.1, y: 0.1, width: 0.7, height: 0.1), text: text)
     ]))
     #expect(result.lines[0].needsReview)
@@ -80,10 +79,9 @@ struct QualityRegressionTests {
   }
 
   @Test
-  @MainActor
-  func `romanized terms in mixed script prose remain translatable`() {
+  func `romanized terms in mixed script prose remain translatable`() async {
     let text = "The tsuchi changes to zuchi as an instance of rendaku （連濁）."
-    let result = OCRQualityAssessment.markingUncertainText(in: .init(lines: [
+    let result = await OCRQualityAssessment.markingUncertainText(in: .init(lines: [
       .init(boundingBoxNormalized: .zero, text: text, recognitionConfidence: 0.42)
     ]), language: Language(code: "en"))
     #expect(result.lines[0].text == text)
@@ -91,10 +89,9 @@ struct QualityRegressionTests {
   }
 
   @Test
-  @MainActor
-  func `spelling uncertainty does not silently suppress prose translation`() {
+  func `spelling uncertainty does not silently suppress prose translation`() async {
     let text = "Chiden under six travel tree. A tickch cannot be exchanged char exparture."
-    let result = OCRQualityAssessment.markingUncertainText(in: OCRResult(lines: [
+    let result = await OCRQualityAssessment.markingUncertainText(in: OCRResult(lines: [
       .init(boundingBoxNormalized: CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.1), text: text, recognitionConfidence: 0.43),
       .init(boundingBoxNormalized: CGRect(x: 0.1, y: 0.3, width: 0.8, height: 0.1), text: text, recognitionConfidence: 0.95),
     ]), language: Language(code: "en"))
@@ -104,9 +101,8 @@ struct QualityRegressionTests {
   }
 
   @Test
-  @MainActor
-  func `uncertain label retains review hint without changing its translation ownership`() {
-    let result = OCRQualityAssessment.markingUncertainText(in: OCRResult(lines: [
+  func `uncertain label retains review hint without changing its translation ownership`() async {
+    let result = await OCRQualityAssessment.markingUncertainText(in: OCRResult(lines: [
       .init(
         boundingBoxNormalized: CGRect(x: 0.1, y: 0.1, width: 0.5, height: 0.1),
         text: "More nolitics coverade",
@@ -544,10 +540,10 @@ struct QualityRegressionTests {
     }
   }
 
-  @Test @MainActor
-  func `questionable OCR is flagged without changing its words`() {
+  @Test
+  func `questionable OCR is flagged without changing its words`() async {
     let text = "The fomerw twory arbe qzxq request cannot be sent."
-    let result = OCRQualityAssessment.markingUncertainText(in: OCRResult(lines: [.init(
+    let result = await OCRQualityAssessment.markingUncertainText(in: OCRResult(lines: [.init(
       boundingBoxNormalized: .zero,
       text: text,
     )]))

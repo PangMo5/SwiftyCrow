@@ -12,6 +12,7 @@ struct TranslationGroupContext: Hashable, Sendable {
   struct Member: Hashable, Sendable {
     var context: TranslationGroupContext
     var index: Int
+    var isRepeatedColumn = false
   }
 
   var topic: String
@@ -43,6 +44,7 @@ struct TranslationGroupContext: Hashable, Sendable {
     for groups in [tableColumnValues(in: sources), alignedLabels(in: sources)] {
       for (index, member) in groups where result[index] == nil { result[index] = member }
     }
+    for (index, member) in repeatedColumns(in: sources) { result[index] = member }
     return result
   }
 
@@ -286,6 +288,97 @@ struct TranslationGroupContext: Hashable, Sendable {
   }
 
   // MARK: Private
+
+  /// Locate the heading before classifying repeated values. A changing first
+  /// value is still a value, even when Vision drops the native table metadata.
+  /// Unruled grids need a visible heading and parallel labels for mixed rows.
+  private static func repeatedColumns(in sources: [OverlayLine.Source]) -> [Int: Member] {
+    let candidates = sources.indices.filter { index in
+      let source = sources[index]
+      return source.layout == .horizontal(rows: 1) && !source.preservesSource && !source.needsReview
+        && source.text.count <= 40 && !source.text.contains(where: { ":：;；؛\n\r".contains($0) })
+        && source.tableCell.map { $0.rowSpan == 1 && $0.columnSpan == 1 } != false
+    }
+    let duplicates = Dictionary(grouping: candidates, by: { sources[$0].text }).values.filter { $0.count > 1 }
+    guard !duplicates.isEmpty else { return [:] }
+    func sameColumn(_ left: OverlayLine.Source, _ right: OverlayLine.Source) -> Bool {
+      guard
+        left.recognitionContextID == right.recognitionContextID,
+        left.language.maximalIdentifier == right.language.maximalIdentifier
+      else { return false }
+      if let a = left.tableCell, let b = right.tableCell {
+        return a.table == b.table && a.column == b.column
+      }
+      let a = left.box
+      let b = right.box
+      let dx = min(abs(a.minX - b.minX), abs(a.midX - b.midX), abs(a.maxX - b.maxX))
+      return dx * left.imageAspectRatio <= min(a.height, b.height) * 0.55
+    }
+    let labels = candidates.filter { isLabel(sources[$0]) && sources[$0].attributedTextForTranslation() == nil }
+      .sorted { sources[$0].box.midY < sources[$1].box.midY }
+    let headings = labels.filter { index in
+      let label = sources[index]
+      return label.tableCell?.row == 0 || label.appearance.fontWeight.rawValue >= OverlayFontWeight.semibold.rawValue
+    }
+    var result = [Int: Member]()
+    for index in headings where result[index] == nil {
+      let heading = sources[index]
+      guard duplicates.contains(where: { copies in
+        copies.contains { sources[$0].box.minY > heading.box.maxY && sameColumn(heading, sources[$0]) }
+      }) else { continue }
+      let native = heading.tableCell?.row == 0
+      let parallel = headings.contains { other in
+        let peer = sources[other]
+        return peer.recognitionContextID == heading.recognitionContextID && !peer.box.intersects(heading.box)
+          && abs(peer.box.midY - heading.box.midY) <= min(heading.box.height, peer.box.height) * 0.5
+      }
+      var members = [Int]()
+      var previous = heading
+      var nativeCell = heading.tableCell
+      for next in labels {
+        let cell = sources[next]
+        guard cell.box.minY > heading.box.maxY, sameColumn(heading, cell) else { continue }
+        guard
+          result[next] == nil,
+          cell.box.minY > previous.box.midY,
+          cell.box.minY - previous.box.maxY <= max(cell.box.height, previous.box.height) * 5,
+          min(cell.box.height, previous.box.height) >= max(cell.box.height, previous.box.height) * 0.5
+        else { break }
+        if let observed = cell.tableCell {
+          if
+            let nativeCell,
+            nativeCell.table != observed.table || nativeCell.column != observed.column
+            || observed.row <= nativeCell.row
+          {
+            break
+          }
+          nativeCell = observed
+        }
+        if
+          !members.isEmpty,
+          cell.appearance.fontWeight.rawValue > previous.appearance.fontWeight.rawValue,
+          cell.appearance.fontWeight.rawValue >= heading.appearance.fontWeight.rawValue
+        {
+          break
+        }
+        members.append(next)
+        previous = cell
+      }
+      let values = members.map { sources[$0].text }
+      let unique = Set(values)
+      guard
+        (2...12).contains(values.count),
+        unique.count < values.count,
+        !unique.contains(heading.text),
+        native || parallel || unique.count == 1
+      else { continue }
+      let context = Self(topic: heading.text, labels: values)
+      for (offset, member) in members.enumerated() {
+        result[member] = Member(context: context, index: offset, isRepeatedColumn: true)
+      }
+    }
+    return result
+  }
 
   private static func isLabel(_ source: OverlayLine.Source) -> Bool {
     guard case .horizontal(rows: 1) = source.layout else { return false }

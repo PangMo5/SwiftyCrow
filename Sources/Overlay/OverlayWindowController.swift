@@ -61,9 +61,6 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
           }
         }
       }
-      if let id = state.sourceWindowID {
-        refreshSourceWindow(id)
-      }
       applyPassThrough()
     } else {
       stopResizeEdgeTracking()
@@ -190,6 +187,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     configureSourceTracking(nil)
     pendingInteractionReset?.cancel()
     pendingInteractionReset = nil
+    model.viewport = nil
     model.isInteracting = false
     if window != nil {
       flushFrameSave()
@@ -240,7 +238,7 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     pendingFrameSaveTask?.cancel()
     pendingFrameSaveTask = Task { @MainActor [weak self] in
       try? await Task.sleep(for: .milliseconds(200))
-      guard !Task.isCancelled, let self else { return }
+      guard !Task.isCancelled, let self, overlayFrame.rect != frame else { return }
       $overlayFrame.withLock { $0.updateGeometry(frame) }
     }
   }
@@ -248,7 +246,9 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
   private func flushFrameSave() {
     pendingFrameSaveTask?.cancel()
     pendingFrameSaveTask = nil
-    guard let window else { return }
+    // Ending a scroll flushes a pending move, but most gestures never move
+    // the overlay. Avoid triggering file storage for unchanged geometry.
+    guard let window, overlayFrame.rect != window.frame else { return }
     $overlayFrame.withLock { $0.updateGeometry(window.frame) }
   }
 
@@ -271,21 +271,29 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
     sourceTrackingTask = Task { @MainActor [weak self] in
       while !Task.isCancelled {
         guard self != nil else { return }
-        self?.refreshSourceWindow(id)
+        let source = await TrackedWindow.read(
+          id,
+          excludingPID: ProcessInfo.processInfo.processIdentifier,
+          flipHeight: coordinateFlipHeight(),
+        )
+        guard !Task.isCancelled else { return }
+        self?.refreshSourceWindow(id, source: source)
         do { try await Task.sleep(for: .milliseconds(100)) }
         catch { return }
       }
     }
   }
 
-  private func refreshSourceWindow(_ id: CGWindowID) {
+  private func refreshSourceWindow(_ id: CGWindowID, source: TrackedWindow?) {
     guard trackedWindowID == id, let window else { return }
-    let source = onScreenWindows(excludingPID: ProcessInfo.processInfo.processIdentifier).first { $0.id == id }
-    let frame = source?.frame
-    if
-      source == nil,
-      windowIsKnownToServer(id) == false
-    {
+    let frame: CGRect?
+    switch source {
+    case .visible(let bounds):
+      frame = bounds
+    case .hidden,
+         nil:
+      frame = nil
+    case .closed:
       model.lines = []
       model.backdrop = nil
       window.orderOut(nil)
@@ -405,12 +413,15 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
       event.type == .scrollWheel || event.type == .leftMouseDragged,
       window?.frame.contains(NSEvent.mouseLocation) == true
     else { return }
+    // Scrolls inside the detached translation window or Settings do not
+    // change the source even when those windows overlap the selected area.
+    guard event.window == nil else { return }
     if let trackedWindowID {
-      // A selected source belongs to another process. Local scroll events
-      // belong to our controls/settings/result window, never that source.
-      guard event.window == nil else { return }
-      let windows = onScreenWindows(excludingPID: ProcessInfo.processInfo.processIdentifier)
-      guard windowUnderCursor(windows, at: NSEvent.mouseLocation)?.id == trackedWindowID else { return }
+      // Only the start of a continuous gesture needs z-order hit testing.
+      if !model.isInteracting {
+        let windows = onScreenWindows(excludingPID: ProcessInfo.processInfo.processIdentifier)
+        guard windowUnderCursor(windows, at: NSEvent.mouseLocation)?.id == trackedWindowID else { return }
+      }
     }
     // Includes trackpad momentum and scrollbar dragging. Coalesce the gesture
     // into one cancellation and one immediate capture after it settles.
@@ -486,7 +497,9 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
       return
     }
     if let resultWindow {
-      resultWindow.orderFront(nil)
+      if !resultWindow.isVisible {
+        resultWindow.orderFront(nil)
+      }
       return
     }
     let panel = NSPanel(
@@ -538,12 +551,27 @@ final class OverlayWindowController: NSObject, NSWindowDelegate {
 
 // MARK: - OverlayWindowModel
 
+@MainActor
 @Observable
 final class OverlayWindowModel {
-  var lines = [OverlayLine]()
+
+  // MARK: Internal
+
+  struct Viewport: Equatable {
+    let size: CGSize
+    let scale: CGFloat
+    let prefersHorizontalTextLayout: Bool
+
+    func input(for lines: [OverlayLine]) -> OverlayRasterWorker.Input {
+      .init(lines: lines, size: size, scale: scale, prefersHorizontalTextLayout: prefersHorizontalTextLayout)
+    }
+  }
+
+  // Line updates can arrive between SwiftUI view transactions. Drive the
+  // renderer directly from the same snapshot that updates the controls.
+  let preview = OverlayPreview()
   var hideOnHover = false
   var tracksSourceWindow = false
-  var isInteracting = false
   /// Whether the cursor is over the overlay — drives the move handle's
   /// hover-visibility (set from the controller's global cursor tracking).
   var cursorInside = false
@@ -556,11 +584,34 @@ final class OverlayWindowModel {
   var isPreparingRecognition = false
   var lastError: String?
 
+  var lines = [OverlayLine]() {
+    didSet { refreshPreview() }
+  }
+
+  @ObservationIgnored var viewport: Viewport? {
+    didSet { refreshPreview() }
+  }
+
+  var isInteracting = false {
+    didSet { refreshPreview() }
+  }
+
   /// In Window mode while live, the overlay is just a thin region frame and the
   /// translation lives in a detached window.
   var isWindowFrame: Bool {
     liveMode == .window && isLive
   }
+
+  // MARK: Private
+
+  private func refreshPreview() {
+    guard let viewport, !isInteracting else {
+      preview.cancel()
+      return
+    }
+    preview.update(viewport.input(for: lines))
+  }
+
 }
 
 // MARK: - OverlayRootView
@@ -575,7 +626,7 @@ private struct OverlayRootView: View {
 
   var body: some View {
     OverlayView(
-      lines: model.isInteracting ? [] : model.lines,
+      model: model,
       isTranslating: model.isTranslating,
       isLive: model.isLive,
       translationUnavailable: model.translationUnavailable,
@@ -647,7 +698,7 @@ private struct LiveResultView: View {
       ZStack {
         LiveBackdropImage(backdrop: backdrop)
           .equatable()
-        TranslationOverlayLayer(lines: model.lines)
+        TranslationOverlayLayer(model: model)
       }
       .aspectRatio(aspectRatio, contentMode: .fit)
       .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))

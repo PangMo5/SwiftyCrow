@@ -6,14 +6,26 @@ import Foundation
 import NaturalLanguage
 
 enum OCRQualityAssessment {
+
+  // MARK: Internal
+
   /// This is a review hint, never a spelling correction. Domain terms and
   /// identifiers must not be silently rewritten to dictionary words.
-  @MainActor
-  static func markingUncertainText(in result: OCRResult, language: Language = .auto) -> OCRResult {
+  @concurrent
+  static func markingUncertainText(in result: OCRResult, language: Language = .auto) async -> OCRResult {
+    guard !result.lines.isEmpty, !Task.isCancelled else { return result }
     var result = result
     let languages = LanguageDetectionClient.liveValue.resolveSources(for: result.lines.map(\.text), configured: language)
-    var dictionary = [String: Bool]()
+    let available = await MainActor.run { NSSpellChecker.shared.availableLanguages }
+    var spellingLanguages = [String: String]()
+    for language in available {
+      if let code = Locale.Language(identifier: language).languageCode?.identifier, spellingLanguages[code] == nil {
+        spellingLanguages[code] = language
+      }
+    }
+    var dictionary = [String: [String: Bool]]()
     for i in result.lines.indices {
+      guard !Task.isCancelled else { break }
       let text = result.lines[i].text
       if text.contains("\u{FFFD}") {
         result.lines[i].needsReview = true
@@ -24,10 +36,9 @@ enum OCRQualityAssessment {
         !OCRTextSemantics.isCode(text),
         !OCRTextSemantics.isIdentifier(text),
         !result.lines[i].preservesSource,
+        !result.lines[i].needsReview,
         let code = languages[i].localeLanguage.languageCode?.identifier,
-        let spellingLanguage = NSSpellChecker.shared.availableLanguages.first(where: {
-          Locale.Language(identifier: $0).languageCode?.identifier == code
-        })
+        let spellingLanguage = spellingLanguages[code]
       else { continue }
       let tokenizer = NLTokenizer(unit: .word)
       tokenizer.string = text
@@ -35,34 +46,50 @@ enum OCRQualityAssessment {
       let words = tokenizer.tokens(for: text.startIndex..<text.endIndex).map { String(text[$0]) }
         .filter { $0.count >= 3 && $0.unicodeScalars.allSatisfy(CharacterSet.letters.contains) }
       guard words.count >= 3 else { continue }
-      func isUnknown(_ word: String) -> Bool {
-        let normalized = (word as NSString).lowercased(with: Locale(identifier: spellingLanguage))
-        let key = spellingLanguage + ":" + normalized
-        if let cached = dictionary[key] {
-          return cached
-        }
-        let unknown = NSSpellChecker.shared.checkSpelling(
-          of: normalized,
-          startingAt: 0,
-          language: spellingLanguage,
-          wrap: false,
-          inSpellDocumentWithTag: 0,
-          wordCount: nil,
-        ).location != NSNotFound
-        dictionary[key] = unknown
-        return unknown
+      let locale = Locale(identifier: spellingLanguage)
+      let normalized = words.map { ($0 as NSString).lowercased(with: locale) }
+      var pending = Set<String>()
+      let missing = normalized.filter { dictionary[spellingLanguage]?[$0] == nil && pending.insert($0).inserted }
+      if !missing.isEmpty {
+        let checked = await checkSpelling(missing, language: spellingLanguage)
+        dictionary[spellingLanguage, default: [:]].merge(checked) { _, value in value }
       }
-      let unknown = words.count(where: isUnknown)
+      let unknown = normalized.indices.filter { dictionary[spellingLanguage]?[normalized[$0]] == true }
       let uncertainShortLabel = words.count <= 5 && result.lines[i].recognitionConfidence < 0.55
-        && words.count(where: { $0.first?.isLowercase == true && isUnknown($0) }) >= 2
-      let damagedTranscript = unknown >= 3 && unknown * 4 >= words.count
-      result.lines[i].needsReview = result.lines[i].needsReview
-        || damagedTranscript || uncertainShortLabel
-      // Spelling dictionaries cannot distinguish bad OCR from names, borrowed
-      // words or romanized terms in multilingual prose. Keep this diagnostic
-      // separate from pixel/translation ownership; otherwise one unfamiliar
-      // clause can silently remain untranslated inside an ordinary paragraph.
+        && unknown.count(where: { words[$0].first?.isLowercase == true }) >= 2
+      let damagedTranscript = unknown.count >= 3 && unknown.count * 4 >= words.count
+      result.lines[i].needsReview = damagedTranscript || uncertainShortLabel
+      // Names and borrowed words may be unfamiliar. Keep this diagnostic
+      // separate from pixel and translation ownership.
     }
     return result
   }
+
+  // MARK: Private
+
+  /// Only AppKit dictionary lookups need the main actor. Give input events a
+  /// chance to run between chunks even when OCR produced one long paragraph.
+  @MainActor
+  private static func checkSpelling(_ words: [String], language: String) async -> [String: Bool] {
+    var checked = [String: Bool]()
+    let checker = NSSpellChecker.shared
+    var started = ContinuousClock.now
+    for word in words {
+      guard !Task.isCancelled else { break }
+      checked[word] = checker.checkSpelling(
+        of: word,
+        startingAt: 0,
+        language: language,
+        wrap: false,
+        inSpellDocumentWithTag: 0,
+        wordCount: nil,
+      ).location != NSNotFound
+      if started.duration(to: .now) >= .milliseconds(4) {
+        await Task.yield()
+        started = .now
+      }
+    }
+    return checked
+  }
+
 }

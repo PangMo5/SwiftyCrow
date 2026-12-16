@@ -29,16 +29,24 @@ struct TranslationLiteralPlan: Sendable {
     var cursor = source.startIndex
     var request = AttributedString()
     var values = [String: AttributedString]()
+    var attached = Set<String>()
     for (index, range) in ranges.enumerated() {
       let token = "\(prefix)\(String(format: "%03d", index))XQZ"
       request += AttributedString(source[cursor..<range.lowerBound])
       request += AttributedString(token)
       values[token] = AttributedString(source[range])
+      if
+        source[cursor..<range.lowerBound].characters.last?.isWhitespace == false,
+        source[range].characters.allSatisfy({ "⁰¹²³⁴⁵⁶⁷⁸⁹".contains($0) })
+      {
+        attached.insert(token)
+      }
       cursor = range.upperBound
     }
     request += AttributedString(source[cursor..<source.endIndex])
     requestAttributedText = request
     literals = values
+    attachedReferences = attached
   }
 
   // MARK: Internal
@@ -76,7 +84,12 @@ struct TranslationLiteralPlan: Sendable {
     for match in matches {
       let token = text.substring(with: match.range)
       guard let literal = literals[token], seen.insert(token).inserted else { return nil }
-      let range = NSRange(location: cursor, length: match.range.location - cursor)
+      var range = NSRange(location: cursor, length: match.range.location - cursor)
+      // A placeholder can acquire a word separator. A superscript that
+      // belonged to the preceding word must stay attached after translation.
+      if attachedReferences.contains(token) {
+        while range.length > 0, text.character(at: NSMaxRange(range) - 1) == 0x20 { range.length -= 1 }
+      }
       guard
         text.substring(with: range).range(of: markerPrefix, options: .caseInsensitive) == nil,
         let prose = slice(range)
@@ -97,5 +110,6 @@ struct TranslationLiteralPlan: Sendable {
 
   private let markerPrefix: String
   private let literals: [String: AttributedString]
+  private let attachedReferences: Set<String>
 
 }

@@ -7,6 +7,18 @@ import Testing
 
 struct TranslationLiteralPlanTests {
   @Test
+  func `restoration keeps a raised reference attached without closing ordinary spaces`() throws {
+    var number = AttributedString("¹")
+    number.inlinePresentationIntent = .code
+    let attached = try #require(TranslationLiteralPlan(AttributedString("Study") + number + AttributedString(" results")))
+    let translated = try #require(attached.restoring("연구 ZXQ000XQZ 결과"))
+    #expect(String(translated.characters) == "연구¹ 결과")
+    let separate = try #require(TranslationLiteralPlan(AttributedString("Study ") + number))
+    let spaced = try #require(separate.restoring("연구 ZXQ000XQZ"))
+    #expect(String(spaced.characters) == "연구 ¹")
+  }
+
+  @Test
   func `attributed round trip retains nonliteral ownership and restores code after reordering`() throws {
     var code = AttributedString("i8")
     code.inlinePresentationIntent = .code

@@ -2,13 +2,17 @@
 
 The independent WebKit fixture covers a file toolbar, navigation, two tables,
 inline code, italic wrapped prose, Arabic paragraphs and Japanese vertical text.
-Generate both widths and both themes into a fresh directory:
+Generate both widths and both themes into a fresh directory. The second
+command generates the original multilingual workspace. The third generates
+the independent reading scenes.
 
 ```sh
-swiftc -parse-as-library -target arm64-apple-macos26.0 \
+mise exec -- swiftc -parse-as-library -target arm64-apple-macos26.0 \
   DemoLab/Quality/GenerateWebFixtures.swift -o /absolute/GenerateWebFixtures
 /absolute/GenerateWebFixtures \
   "$PWD/DemoLab/Quality/Fixtures/reading-workspace.html" /absolute/new-corpus
+/absolute/GenerateWebFixtures \
+  "$PWD/DemoLab/Quality/Fixtures/reading-scenes.html" /absolute/reading-scenes --scenes
 ```
 
 Run the generator in the same macOS environment as the probe when comparing
@@ -16,6 +20,40 @@ results. It waits for fonts and browser layout, rejects clipped pages, and write
 12 authored cases: Korean, Arabic and German targets for four source layouts.
 SVG protection rectangles come from the independent DOM, never from recognition.
 No SwiftyCrow module or generated translation is used to author expectations.
+
+The reading scenes cover 25 layouts including vertical and horizontal comics,
+multi-column newspapers, scientific papers, linked articles, settings, tables,
+charts, mail, subtitles, and developer tools. Each template produces six
+images for a total of 150 cases. Widths of 760 and 1080 CSS pixels use both
+themes and alternate 1× and 2× raster sizes. Widths of 916 and 844 pixels
+exercise additional wrap points. Auto detection and the installed Korean translation
+model are used. The English, Japanese, Simplified Chinese and Traditional
+Chinese inputs require corresponding language support.
+
+Use `data-label` for independently translated controls, `data-uniform` for
+repeated controls with the same meaning and style, and `data-paragraph` to
+test sentence continuity. A short string in `data-translate` selects the
+required part of an observation. `data-protect` checks original pixels.
+`data-fragment` identifies a movable glyph by its source prefix and checks
+that its center is captured and carried into the translated line. Font
+checks use the authored CSS size. Alignment and line-count checks use the
+final Core Text placements.
+
+Run the selected probes locally with a fresh result directory for each run.
+
+```sh
+SWIFTYCROW_QUALITY_ROOT=/absolute/reading-scenes SWIFTYCROW_QUALITY_RUN=candidate \
+  mise exec -- swift test --no-parallel --filter CaptureQualityProbeTests
+SWIFTYCROW_LIVE_QUALITY_ROOT=/absolute/live-en SWIFTYCROW_LIVE_QUALITY_LANGUAGE=en \
+  mise exec -- swift test --no-parallel --filter LiveCaptureQualityProbeTests
+```
+
+The English live run also checks 27 table frames at three label sizes.
+The first or second value changes while the theme, location, neighboring
+text and timestamps vary. Inspect `status-results.json` for each cell's
+source, translation, rendered size and native table membership. The live
+reducer receives generated frames directly. Verify actual screen capture
+and display separately when testing window or compositor changes.
 
 Build the current app with SwiftPM before packaging a probe:
 

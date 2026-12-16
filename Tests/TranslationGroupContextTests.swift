@@ -11,6 +11,30 @@ struct TranslationGroupContextTests {
   // MARK: Internal
 
   @Test
+  func `plain repetitions share one request without confusing context or style ownership`() {
+    let first = TranslationLine(id: UUID(), text: "Ready", trailingContext: "Status")
+    let second = TranslationLine(id: UUID(), text: "Ready", trailingContext: "Status")
+    let otherColumn = TranslationLine(id: UUID(), text: "Ready", trailingContext: "Answer")
+    let plain = TranslationLine(id: UUID(), text: "Ready: Status")
+    let styled = TranslationLine(id: UUID(), text: "Ready", attributedText: AttributedString("Ready"))
+    let group = TranslationGroupContext(topic: "Menu", labels: ["Ready", "Leave"])
+    let grouped = TranslationLine(id: UUID(), text: "Ready", groupContext: .init(context: group, index: 0))
+    let batch = TranslationLine.Batch([first, otherColumn, second, plain, styled, grouped])
+    #expect(batch.requests == [first, otherColumn, plain, styled, grouped])
+    #expect(batch.duplicates == [first.id: [second.id]])
+    let contextualKey = CaptureFeature.TranslationCacheKey(
+      source: "en",
+      strategy: .lowLatency,
+      target: "ko",
+      text: first.text,
+      trailingContext: first.trailingContext,
+    )
+    let plainKey = CaptureFeature.TranslationCacheKey(source: "en", strategy: .lowLatency, target: "ko", text: plain.text)
+    #expect(first.requestText == plain.requestText)
+    #expect(contextualKey != plainKey)
+  }
+
+  @Test
   func `tilted phonetic words use their rhythm without moving their owners`() {
     var sources = ["トン", "カン", "トン", "カン"].enumerated().map { offset, text in
       var source = label(text, x: 0.1 + Double(offset) * 0.012, y: 0.2 + Double(offset) * 0.024, width: 0.04, size: 0.02)
@@ -217,6 +241,69 @@ struct TranslationGroupContextTests {
     #expect(TranslationGroupContext(topic: "Topic", labels: ["one"]).attributedRequest == nil)
     #expect(TranslationGroupContext(topic: "Topic", labels: ["one; two", "three"]).attributedRequest == nil)
     #expect(TranslationGroupContext(topic: "Topic\nOther", labels: ["one", "two"]).attributedRequest == nil)
+  }
+
+  @Test(arguments: [true, false])
+  func `a changed first value cannot become the column heading`(_ native: Bool) {
+    var rows = [
+      label("Status", x: 0.55, y: 0.2, width: 0.07, size: 0.022, weight: .semibold),
+      label("Ready", x: 0.55, y: 0.26, width: 0.06, size: 0.022),
+      label("Ready", x: 0.55, y: 0.32, width: 0.06, size: 0.022),
+      label("Ready", x: 0.55, y: 0.38, width: 0.06, size: 0.022),
+    ]
+    if native {
+      for index in rows.indices {
+        rows[index].tableCell = .init(table: 5, row: index, column: 1, box: rows[index].box)
+      }
+    }
+    rows.append(label("Name", x: 0.15, y: 0.2, width: 0.1, size: 0.022, weight: .semibold))
+    for changed in [1, 2, 3] {
+      var sources = rows
+      sources[changed].text = "Waiting"
+      let groups = TranslationGroupContext.associations(in: sources)
+      for index in 1...3 {
+        let id = UUID()
+        let request = TranslationLine.request(id: id, at: index, in: sources, member: groups[index])
+        #expect(request.requestText == (index == changed ? "Waiting: Status" : "Ready: Status"))
+        #expect(request.id == id)
+        #expect(request.groupContext == nil)
+      }
+      sources[0].text = "Availability"
+      let updated = TranslationGroupContext.associations(in: sources)
+      #expect(updated[changed]?.context.topic == "Availability")
+    }
+  }
+
+  @Test
+  func `independent tables and unheaded lists cannot share status context`() {
+    var rows = ["Market", "Open", "Open", "Door", "Open", "Open"].enumerated().map { index, name in
+      label(name, x: 0.1, y: 0.05 + CGFloat(index) * 0.06, width: 0.08, size: 0.025)
+    }
+    #expect(!TranslationGroupContext.associations(in: rows).values.contains { $0.isRepeatedColumn })
+    for index in rows.indices {
+      rows[index].tableCell = .init(table: index / 3, row: index % 3, column: 1, box: rows[index].box)
+    }
+    let groups = TranslationGroupContext.associations(in: rows)
+    #expect(groups[1]?.context.topic == "Market")
+    #expect(groups[4]?.context.topic == "Door")
+    rows[1].recognitionContextID = 2
+    rows[4].preservesSource = true
+    #expect(!TranslationGroupContext.associations(in: rows).values.contains { $0.isRepeatedColumn })
+  }
+
+  @Test
+  func `a single button uses its setting and never a neighboring document or command`() {
+    var button = label("Enable", x: 0.75, y: 0.3, width: 0.08, size: 0.025)
+    let caption = label("Automatic cleanup", x: 0.1, y: 0.3, width: 0.28, size: 0.025)
+    #expect(OverlayTranslationPolicy.trailingContext(at: 0, in: [button, caption]) == nil)
+    button.surface = .init(box: button.box.insetBy(dx: -0.01, dy: -0.006), confidence: 0.9)
+    #expect(OverlayTranslationPolicy.trailingContext(at: 0, in: [button, caption]) == caption.text)
+    var other = caption
+    other.recognitionContextID = 1
+    #expect(OverlayTranslationPolicy.trailingContext(at: 0, in: [button, other]) == nil)
+    other = caption
+    other.text = "swift build"
+    #expect(OverlayTranslationPolicy.trailingContext(at: 0, in: [button, other]) == nil)
   }
 
   // MARK: Private

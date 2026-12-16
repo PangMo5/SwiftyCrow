@@ -9,7 +9,7 @@ import Testing
 @MainActor
 struct CaptureResultImageTests {
   @Test(arguments: [1, 2, 3])
-  func `an overlapping restoration cannot erase preserved source pixels`(_ duplicates: Int) throws {
+  func `an overlapping restoration cannot erase preserved source pixels`(_ duplicates: Int) async throws {
     let size = CGSize(width: 200, height: 120)
     let context = try #require(CGContext(
       data: nil,
@@ -54,8 +54,14 @@ struct CaptureResultImageTests {
       ),
     )
     neighbor.showTranslation("준비됨", language: .init(identifier: "ko"))
-    let source = try #require(context.makeImage()?.pngData)
-    let output = try #require(CaptureResultImage.png(imageData: source, imageSize: size, lines: [literal, neighbor]))
+    let source = try #require(context.makeImage())
+    let input = OverlayRasterWorker.Input(
+      source: .init(image: source),
+      lines: [literal, neighbor],
+      size: size,
+      prefersHorizontalTextLayout: false,
+    )
+    let output = try #require(await OverlayRasterWorker().png(input))
     let bitmap = try #require(NSBitmapImageRep(data: output))
     let color = try #require(bitmap.colorAt(x: 40, y: 50)?.usingColorSpace(.deviceRGB))
     #expect(color.blueComponent > 0.9)
@@ -63,7 +69,7 @@ struct CaptureResultImageTests {
   }
 
   @Test
-  func `exports all corners at source resolution without A window`() throws {
+  func `exports all corners at source resolution without A window`() async throws {
     let size = CGSize(width: 1800, height: 1200)
     let context = try #require(CGContext(
       data: nil,
@@ -83,9 +89,11 @@ struct CaptureResultImageTests {
       context.setFillColor(color)
       context.fill(rect)
     }
-    let source = try #require(context.makeImage()?.pngData)
-    let output = try #require(CaptureResultImage.png(imageData: source, imageSize: size, lines: []))
-    let original = try #require(NSBitmapImageRep(data: source))
+    let source = try #require(context.makeImage())
+    let input = OverlayRasterWorker.Input(source: .init(image: source), lines: [], size: size, prefersHorizontalTextLayout: false)
+    let output = try #require(await OverlayRasterWorker().png(input))
+    let sourcePNG = try #require(source.pngData)
+    let original = try #require(NSBitmapImageRep(data: sourcePNG))
     let rendered = try #require(NSBitmapImageRep(data: output))
     #expect(rendered.pixelsWide == 1800)
     #expect(rendered.pixelsHigh == 1200)
@@ -99,7 +107,7 @@ struct CaptureResultImageTests {
   }
 
   @Test(arguments: [false, true])
-  func `export includes translated glyphs`(horizontal: Bool) throws {
+  func `export includes translated glyphs`(horizontal: Bool) async throws {
     let size = CGSize(width: 600, height: 400)
     let context = try #require(CGContext(
       data: nil,
@@ -112,7 +120,7 @@ struct CaptureResultImageTests {
     ))
     context.setFillColor(CGColor(gray: 1, alpha: 1))
     context.fill(CGRect(origin: .zero, size: size))
-    let data = try #require(context.makeImage()?.pngData)
+    let data = try #require(context.makeImage())
     var line = OverlayLine(id: UUID(), source: .init(
       recognized: .init(boundingBoxNormalized: CGRect(x: 0.2, y: 0.2, width: 0.6, height: 0.6), text: "Source text"),
       language: Locale.Language(identifier: "en"),
@@ -123,7 +131,13 @@ struct CaptureResultImageTests {
     line.showTranslation(horizontal ? "Complete translated text" : "日本語の翻訳", language: Locale.Language(identifier: horizontal
         ? "en"
         : "ja"))
-    let output = try #require(CaptureResultImage.png(imageData: data, imageSize: size, lines: [line]))
+    let input = OverlayRasterWorker.Input(
+      source: .init(image: data),
+      lines: [line],
+      size: size,
+      prefersHorizontalTextLayout: false,
+    )
+    let output = try #require(await OverlayRasterWorker().png(input))
     let rendered = try #require(NSBitmapImageRep(data: output))
     var darkPixels = 0
     for y in stride(from: 85, to: 315, by: 2) {
@@ -140,7 +154,7 @@ struct CaptureResultImageTests {
   }
 
   @Test(arguments: [0.1, 0.65, 1.0, 1.41])
-  func `scaling the composited preview cannot reveal source pixels`(scale: Double) throws {
+  func `scaling the composited preview cannot reveal source pixels`(scale: Double) async throws {
     let size = CGSize(width: 400, height: 240)
     let context = try #require(CGContext(
       data: nil,
@@ -156,13 +170,19 @@ struct CaptureResultImageTests {
     // Magenta represents original glyph pixels that must be completely erased.
     context.setFillColor(CGColor(red: 1, green: 0, blue: 1, alpha: 1))
     context.fill(CGRect(x: 80, y: 96, width: 240, height: 48))
-    let source = try #require(context.makeImage()?.pngData)
+    let source = try #require(context.makeImage())
     var line = OverlayLine(id: UUID(), source: .init(
       recognized: .init(boundingBoxNormalized: CGRect(x: 0.2, y: 0.4, width: 0.6, height: 0.2), text: "Original text"),
       language: Locale.Language(identifier: "en"),
     ))
     line.showTranslation("번역된 내용", language: Locale.Language(identifier: "ko"))
-    let composite = try #require(CaptureResultImage.render(imageData: source, imageSize: size, lines: [line]))
+    let input = OverlayRasterWorker.Input(
+      source: .init(image: source),
+      lines: [line],
+      size: size,
+      prefersHorizontalTextLayout: false,
+    )
+    let composite = try #require(await OverlayRasterWorker().render(input)?.image)
     let width = Int((size.width * scale).rounded())
     let height = Int((size.height * scale).rounded())
     let scaled = try #require(CGContext(
@@ -190,8 +210,9 @@ struct CaptureResultImageTests {
   }
 
   @Test
-  func `refuses missing or invalid capture`() {
-    #expect(CaptureResultImage.png(imageData: nil, imageSize: .zero, lines: []) == nil)
-    #expect(CaptureResultImage.png(imageData: Data(), imageSize: CGSize(width: 10, height: 10), lines: []) == nil)
+  func `refuses invalid geometry and corrupt bitmap data`() async {
+    let input = OverlayRasterWorker.Input(lines: [], size: .zero, prefersHorizontalTextLayout: false)
+    #expect(await OverlayRasterWorker().png(input) == nil)
+    #expect(OverlayRasterRenderer.image(Data()) == nil)
   }
 }

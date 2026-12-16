@@ -858,7 +858,9 @@ struct OCRResult: Equatable, Sendable {
     if !knownSharedSurface, hasMaterialTypographyBreak(lhs, rhs) {
       return false
     }
-    let gapScale: CGFloat = sameRecognitionGroup || knownSharedSurface ? 0.75 : 0.25
+    let insideBalloon = knownSharedSurface && lhs.surface?.clippingRows.isEmpty == false
+      && rhs.surface?.clippingRows.isEmpty == false
+    let gapScale: CGFloat = insideBalloon ? 1 : sameRecognitionGroup || knownSharedSurface ? 0.75 : 0.25
     guard continuousColumnPitch || horizontalGap <= minimumWidth * gapScale else { return false }
 
     let verticalOverlap = max(0, min(a.maxY, b.maxY) - max(a.minY, b.minY))
@@ -999,12 +1001,25 @@ struct OCRResult: Equatable, Sendable {
     let ink = [lhs.horizontalInkScale, rhs.horizontalInkScale]
     let matchingInk = ink.min()! > 0 && ink.min()! / ink.max()! >= 0.9
     let compatibleSize = calibrated.count < 2 || calibrated.min()! / calibrated.max()! >= 0.8 || matchingInk
+    // Short centered dialogue has few stems from which to infer weight.
+    // Matching ink and a shared enclosing surface establish a continuation
+    // across a native paragraph break even when that estimate jumps.
+    let centeredContinuation = lowerLine.text.first?.isLowercase == true && !upperIsTerminated
+      && matchingInk && calibrated.count == 2 && calibrated.min()! >= calibrated.max()! * 0.9
+      && sharesSourceSurface(lhs, rhs)
+      && [lhs, rhs].allSatisfy { line in
+        guard let surface = line.surface, surface.confidence >= 0.5 else { return false }
+        let box = line.boundingBoxNormalized
+        return abs(surface.box.midX - box.midX) * line.imageAspectRatio <= box.height * 0.4
+          && surface.box.height >= box.height * 2
+      }
     let continuesSentence = (
       hasEarlierSentence || (lowerLine.text.first?.isLowercase == true
         && upperText.split(whereSeparator: \.isWhitespace).count >= 6)
     ) && !upperIsTerminated
       && hasCompatibleAppearance(lhs, rhs) && compatibleSize
       && (hasEarlierSentence || abs(lhs.appearance.fontWeight.rawValue - rhs.appearance.fontWeight.rawValue) <= 1)
+      || (centeredContinuation && hasCompatibleAppearance(lhs, rhs))
     // A list marker is a semantic paragraph boundary even when the neighboring
     // item is multiline, shares the same appearance, and sits at ordinary CSS
     // line spacing. Without this boundary, connected-component coalescing can

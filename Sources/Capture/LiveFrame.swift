@@ -4,6 +4,7 @@
 import CoreGraphics
 import CryptoKit
 import Foundation
+import Synchronization
 
 /// Exact pixel identity schedules OCR even for a small change. OCR determines
 /// whether the source text changed before replacing its displayed translation.
@@ -84,6 +85,12 @@ struct LiveFrame: Equatable, Sendable {
     lhs.signature == rhs.signature
   }
 
+  @concurrent
+  static func analyze(_ image: CGImage) async throws -> Self {
+    try Task.checkCancellation()
+    return try Self(image: image)
+  }
+
   func witness(for source: OverlayLine.Source) -> Witness? {
     var bounds = (source.layoutBounds ?? source.box).union(source.box)
     for patch in source.replacementPatches {
@@ -111,6 +118,9 @@ struct LiveFrame: Equatable, Sendable {
   /// the recognition frame, never to a later frame with coincidentally equal text.
   func witness(for bounds: CGRect) -> Witness? {
     guard signature.bitsPerPixel % 8 == 0 else { return nil }
+    if let existing = witnesses.byBounds.withLock({ $0[bounds] }) {
+      return existing
+    }
     let rect = CGRect(
       x: bounds.minX * imageSize.width,
       y: bounds.minY * imageSize.height,
@@ -129,7 +139,7 @@ struct LiveFrame: Equatable, Sendable {
         hasher.update(bufferPointer: UnsafeRawBufferPointer(rebasing: buffer[start..<end]))
       }
     }
-    return Witness(
+    let witness = Witness(
       bounds: bounds,
       digest: Data(hasher.finalize()),
       width: signature.width,
@@ -137,6 +147,8 @@ struct LiveFrame: Equatable, Sendable {
       bitsPerPixel: signature.bitsPerPixel,
       bitmapInfo: signature.bitmapInfo,
     )
+    witnesses.byBounds.withLock { $0[bounds] = witness }
+    return witness
   }
 
   func matches(_ witness: Witness) -> Bool {
@@ -145,6 +157,13 @@ struct LiveFrame: Equatable, Sendable {
 
   // MARK: Private
 
+  /// Freshness checks, identity matching and new eraser bounds can inspect
+  /// the same immutable pixels three times. Cache only within this frame.
+  private final class WitnessCache: Sendable {
+    let byBounds = Mutex<[CGRect: Witness]>([:])
+  }
+
+  private let witnesses = WitnessCache()
   private let pixelData: Data
 
 }

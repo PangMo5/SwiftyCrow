@@ -515,7 +515,7 @@ struct CoreTextTypesetterTests {
     let background = OverlayColor(red: 0.5, green: 0.5, blue: 0.5, alpha: 1)
     raster.setFillColor(CGColor(gray: 0.5, alpha: 1))
     raster.fill(CGRect(origin: .zero, size: size))
-    let data = try #require(raster.makeImage()?.pngData)
+    let backgroundImage = try #require(raster.makeImage())
     let lines = [("今日は", "오늘", 0.05), ("笑顔", "😀", 0.55)].map { original, target, y in
       let recognized = OCRResult.Line(
         boundingBoxNormalized: CGRect(x: 0.15, y: y, width: 0.7, height: 0.38),
@@ -536,10 +536,10 @@ struct CoreTextTypesetterTests {
       line.showTranslation(target, language: .init(identifier: "ko"))
       return line
     }
-    let image = try #require(CaptureResultImage.render(
-      imageData: data,
-      imageSize: size,
+    let image = try #require(OverlayRasterRenderer.render(
+      source: backgroundImage,
       lines: lines,
+      size: size,
       prefersHorizontalTextLayout: false,
     ))
     let top = try #require(image.cropping(to: CGRect(x: 0, y: 0, width: 200, height: 150)))
@@ -716,7 +716,7 @@ struct CoreTextTypesetterTests {
     ))
     background.setFillColor(CGColor(gray: 1, alpha: 1))
     background.fill(CGRect(origin: .zero, size: size))
-    let data = try #require(background.makeImage()?.pngData)
+    let backgroundImage = try #require(background.makeImage())
     let base = OverlaySourceAppearance(
       background: .white,
       foreground: .black,
@@ -749,10 +749,10 @@ struct CoreTextTypesetterTests {
     attributed[try #require(attributed.range(of: "맑은"))].link = URL(string: "swiftycrow-style://run/0")
     line.showTranslation(target, attributedText: attributed, language: .init(identifier: "ko"))
     #expect(line.displayedStyleRuns.count == 1)
-    let image = try #require(CaptureResultImage.render(
-      imageData: data,
-      imageSize: size,
+    let image = try #require(OverlayRasterRenderer.render(
+      source: backgroundImage,
       lines: [line],
+      size: size,
       prefersHorizontalTextLayout: false,
     ))
     let pixels = try verticalPixels(image)

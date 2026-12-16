@@ -103,6 +103,34 @@ enum OverlayTranslationPolicy {
         && isCompactMetadata(sources[$0].text)
         && sharesVisualRow(source.box, sources[$0].box)
     }
+    // A short action on a distinct button can refer to the adjacent setting.
+    // Supply its caption as context, never as part of the visible label.
+    if
+      peers.count == 1,
+      let peer = peers.first,
+      let surface = source.surface,
+      surface.confidence >= 0.5,
+      surface.box.width < source.box.width * 2.2,
+      surface.box.height < source.box.height * 3,
+      source.layout == .horizontal(rows: 1),
+      source.tableCell == nil,
+      source.text.allSatisfy(\.isLetter)
+    {
+      let caption = sources[peer]
+      if
+        caption.layout == .horizontal(rows: 1),
+        caption.tableCell == nil,
+        caption.surface == nil,
+        caption.language.maximalIdentifier == source.language.maximalIdentifier,
+        !caption.isProtectedLiteral,
+        !caption.needsReview,
+        !caption.box.intersects(surface.box),
+        caption.text.split(whereSeparator: \.isWhitespace).count >= 2,
+        !caption.text.contains(where: { ".:：!?".contains($0) })
+      {
+        return caption.text
+      }
+    }
     if
       peers.count >= 3,
       let context = peers.map({ sources[$0].text }).first(where: { text in
@@ -139,6 +167,18 @@ enum OverlayTranslationPolicy {
       return labels.sorted { sources[$0].box.minX < sources[$1].box.minX }
         .prefix(4).lazy.map { sources[$0].text }.joined(separator: " / ")
     }
+    // Repeated action rows share a companion link. An unrelated heading
+    // above the first row should not give it a different dictionary sense.
+    if
+      labels.count == 1,
+      let index = labels.first,
+      peers.count == 1,
+      source.text.allSatisfy(\.isLetter),
+      source.tableCell == nil,
+      source.isCompanionLink(to: sources[index])
+    {
+      return sources[index].text
+    }
 
     // A lone link/card heading can otherwise be translated as an unrelated
     // dictionary sense. Its enclosing page heading supplies existing context.
@@ -147,13 +187,25 @@ enum OverlayTranslationPolicy {
       source.text.unicodeScalars.allSatisfy(CharacterSet.letters.contains),
       source.appearance.fontSizeScale > 0
     {
+      // A centered document title may not intersect its left-aligned
+      // section label. The full-width body below both supplies that link.
+      let sectionBody = sources.first { body in
+        guard case .horizontal(let rows) = body.layout, rows > 1 else { return false }
+        return body.recognitionContextID == source.recognitionContextID && !body.isProtectedLiteral
+          && body.language.maximalIdentifier == source.language.maximalIdentifier
+          && body.box.minY > source.box.maxY && body.box.minY - source.box.maxY < source.box.height * 2
+          && abs(body.box.minX - source.box.minX) * source.imageAspectRatio < source.box.height * 0.5
+          && body.box.width > source.box.width * 2 && source.appearance.fontSizeScale > body.appearance.fontSizeScale
+      }
       let heading = sources.enumerated().filter { candidate, value in
         candidate != index && value.recognitionContextID == source.recognitionContextID && !value.isProtectedLiteral
           && value.language.usesSameWritingSystem(as: source.language)
           && value.text.count <= 100 && !value.text.contains(":") && !value.text.contains("：")
           && value.box.maxY < source.box.minY
           && source.box.minY - value.box.maxY <= source.box.height * 8
-          && min(source.box.maxX, value.box.maxX) > max(source.box.minX, value.box.minX)
+          && (min(source.box.maxX, value.box.maxX) > max(source.box.minX, value.box.minX)
+            || sectionBody
+            .map { abs($0.box.midX - value.box.midX) < $0.box.width * 0.1 && value.box.width > $0.box.width * 0.5 } == true)
           && value.appearance.fontSizeScale >= source.appearance.fontSizeScale * 1.2
       }.max { $0.element.box.maxY < $1.element.box.maxY }?.element
       if let heading {

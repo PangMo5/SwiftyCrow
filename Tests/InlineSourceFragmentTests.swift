@@ -645,9 +645,9 @@ struct InlineSourceFragmentTests {
     ))
     context.setFillColor(CGColor(red: 0.6, green: 0.2, blue: 0.4, alpha: 1))
     context.fill(CGRect(origin: .zero, size: size))
-    let data = try #require(context.makeImage()?.pngData)
-    let original = try #require(CaptureResultImage.render(imageData: data, imageSize: size, lines: []))
-    let rendered = try #require(CaptureResultImage.render(imageData: data, imageSize: size, lines: [line]))
+    let backgroundImage = try #require(context.makeImage())
+    let original = try #require(OverlayRasterRenderer.render(source: backgroundImage, lines: [], size: size))
+    let rendered = try #require(OverlayRasterRenderer.render(source: backgroundImage, lines: [line], size: size))
     #expect(try pixels(original) == pixels(rendered))
   }
 

@@ -1,0 +1,474 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 PangMo5 and contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<meta charset="utf-8">
+<title>Independent reading scenes</title>
+<style>
+:root { --paper:#fff; --ink:#1e2530; --quiet:#546173; --line:#acb7c3; --link:#176cc2; --tint:#edf3fa; --accent:#007c63 }
+:root[data-theme=dark] { --paper:#121720; --ink:#f0f4fc; --quiet:#b1bac8; --line:#536071; --link:#6bb7ff; --tint:#222f40; --accent:#7ce1b3 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:19px/1.45 -apple-system, sans-serif }
+main { padding:36px }
+h1,h2,h3,p { margin:0 0 17px }
+h1 { font-size:36px; line-height:1.12 }
+h2 { font-size:25px; line-height:1.25 }
+small { font-size:16px; color:var(--quiet) }
+a { color:var(--link) }
+hr { border:0; border-top:1px solid var(--line); margin:21px 0 }
+.row { display:flex; align-items:center; gap:18px }
+.between { justify-content:space-between }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px }
+.card { display:flex; flex-direction:column; border:1.5px solid var(--line); padding:22px; border-radius:13px }
+.card .row { gap:10px }
+.card p { font-size:17px; color:var(--quiet); margin:20px 0 }
+.badge { font-size:15px; color:var(--quiet); border:1.5px solid var(--line); border-radius:20px; padding:1px 10px; font-weight:500 }
+svg.icon { width:21px; height:21px; color:var(--quiet); stroke:currentColor; fill:none; stroke-width:1.8; stroke-linejoin:round }
+.dot { width:16px;height:16px;background:#fc6136;border-radius:100% }
+.metrics { margin-top:auto; color:var(--quiet); font-size:16px }
+.metrics svg { margin-left:15px }
+pre,code { font:17px/1.5 Menlo,monospace }
+pre { background:var(--tint); padding:17px; margin:12px 0 20px }
+nav { display:flex; justify-content:space-between; color:var(--link); font-weight:500; gap:24px }
+.banner { background:var(--tint); padding:24px; border-radius:14px }
+button { color:var(--paper); background:var(--link); padding:12px 22px; font:600 18px -apple-system; border:0; border-radius:9px }
+.serif { font:21px/1.42 Georgia,serif }
+.figure { display:block; width:100%; background:var(--tint); border-radius:6px }
+.folio { font:600 15px -apple-system; letter-spacing:1.4px; text-transform:uppercase; color:var(--accent) }
+table { width:100%; border-collapse:collapse; font-size:18px }
+th,td { padding:12px 16px; border-bottom:1px solid var(--line); text-align:left }
+th { background:var(--tint) }
+.comic { position:relative; height:500px; background:radial-gradient(circle at 72% 80%,#fcc877,transparent 34%),linear-gradient(#52acc6,#fff1c1); border:4px solid var(--ink); overflow:hidden }
+.comic:nth-child(even) { background:linear-gradient(150deg,#302c52,#878bd0 68%,#e2b9ff) }
+.bubble { position:absolute; display:flex; align-items:center; justify-content:center; border:3px solid #151525; border-radius:50%; text-align:center; font:600 21px/1.27 -apple-system; background:white; color:#171526; padding:20px 26px; top:20px; left:7%; width:86%; height:156px }
+.comic > svg { position:absolute; bottom:1%; left:10%; width:80%; height:45% }
+.comic.ja { height:570px }
+.ja .bubble { inset:4% auto auto 6%; height:48%; width:88%; writing-mode:vertical-rl; font:22px/1.65 'Hiragino Sans'; padding:28px 22px; background:#fffefb }
+.cols { columns:3; column-gap:38px; column-rule:1px solid var(--line) }
+.cols article { break-inside:avoid-column; margin-bottom:24px }
+.cols h2 { font:700 26px/1.1 Georgia }
+.cols p { font:18px/1.42 Georgia; text-align:justify }
+@media(max-width:820px) {
+  main { padding:24px }
+  .card { padding:16px }
+  .card .row { gap:7px }
+  .cols { columns:2 }
+  .row { gap:13px }
+  nav { font-size:17px; gap:15px }
+  .comic .bubble { font-size:19px }
+}
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 19V4Q5 2 7 2H19V21H5Q3 17 7 17H19M9 18V23L12 21L15 23V18"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="12" cy="19" r="2.6"/><path d="M6 8V11H18V8M12 11V16"/></symbol>
+  <symbol id="sky" viewBox="0 0 420 202">
+    <rect width="420" height="202" fill="#a0d6df"/><circle cx="285" cy="69" r="44" fill="#ffe597"/>
+    <path d="M0 151L101 50L163 117L230 83L311 160L370 110L420 133V202H0Z" fill="#326770"/>
+    <path d="M0 114L148 163L237 134L365 164L420 139V202H0Z" fill="#144357"/>
+    <path d="M0 180Q168 153 420 192V202H0Z" fill="#619db3"/>
+  </symbol>
+  <symbol id="robot" viewBox="0 0 280 210">
+    <g fill="#ffd75e" stroke="#151525" stroke-width="5" stroke-linejoin="round">
+      <path d="M98 127L56 151L42 118M185 127L218 160L240 126M140 66V27" fill="none"/>
+      <circle cx="140" cy="24" r="10"/><rect x="98" y="111" width="86" height="82" rx="16"/>
+      <rect x="63" y="54" width="154" height="81" rx="28"/><rect x="82" y="72" width="116" height="43" rx="18" fill="#30305b"/>
+      <path d="M112 84V102M162 84V102" stroke="white" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="42" cy="118" r="11"/><circle cx="240" cy="126" r="11"/><path d="M115 193V205M165 193V205"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+<main></main>
+
+<template id="projects">
+  <section class="row between"><h2 data-translate>Featured projects</h2><a data-translate>Manage favorites</a></section>
+  <section class="pair">
+    <div class="card">
+      <div class="row"><svg data-protect class="icon"><use href="#book"/></svg><a data-protect data-literal><b>CloudAtlas</b></a><span data-protect class="badge">Public</span></div>
+      <p data-translate="changes in the weather">Track changes in the weather across the valley.</p>
+      <div data-protect class="row metrics"><i class="dot"></i>Swift<svg class="icon"><use href="#star"/></svg>127<svg class="icon"><use href="#branch"/></svg>14</div>
+    </div>
+    <div class="card">
+      <div class="row"><svg data-protect class="icon"><use href="#book"/></svg><a data-protect data-literal><b>Harbor</b></a><span data-protect class="badge">Public</span></div>
+      <p data-translate="book collection">A quiet place to organize your book collection.</p>
+      <div data-protect class="row metrics"><i class="dot" style="background:#4384bd"></i>Python<svg class="icon"><use href="#star"/></svg>86<svg class="icon"><use href="#branch"/></svg>3</div>
+    </div>
+    <div class="card">
+      <div class="row"><svg data-protect class="icon"><use href="#book"/></svg><a data-protect data-literal>river/<b>Nightfall</b></a><span data-protect class="badge">Private</span></div>
+      <p data-translate="reading mode">A comfortable reading mode for long journeys.</p>
+      <div data-protect class="row metrics"><i class="dot" style="background:#edbf41"></i>JavaScript<svg class="icon"><use href="#star"/></svg>2.1k<svg class="icon"><use href="#branch"/></svg>53</div>
+    </div>
+    <div class="card">
+      <div class="row"><svg data-protect class="icon"><use href="#book"/></svg><a data-protect data-literal><b>Maple</b></a><span data-protect class="badge">Public</span></div>
+      <p data-translate="weekly calendar">Turn handwritten notes into a weekly calendar.</p>
+      <div data-protect class="row metrics"><i class="dot"></i>Swift<svg class="icon"><use href="#star"/></svg>18</div>
+    </div>
+  </section>
+</template>
+
+<template id="documentation">
+  <nav><span data-label>Overview</span><span data-label>Examples</span><span data-label>Downloads</span><span data-label>Reference</span><span data-label>Support</span></nav>
+  <hr>
+  <div style="display:grid;grid-template-columns:23% 1fr;gap:28px">
+    <aside style="line-height:2.26;font-size:17px;color:var(--quiet);border-right:1px solid var(--line)">
+      <div data-label>Quick start</div><div data-label>Installation</div><div data-label>Configuration</div><div data-label>Permissions</div><div data-label>Advanced</div>
+    </aside>
+    <section>
+      <h1 data-translate>Building the index</h1>
+      <p data-paragraph>Open the project folder and choose a language. The first build may take a few minutes.</p>
+      <pre data-protect>swift build -c release</pre>
+      <p data-translate="settings file">Check the settings file before starting the next step.</p>
+      <div class="row between"><code data-protect>config.toml</code><button data-label data-translate>Copy path</button></div>
+    </section>
+  </div>
+</template>
+
+<template id="comic">
+  <p class="folio">The signal · Chapter three</p>
+  <section class="pair">
+    <div class="comic">
+      <div class="bubble" data-paragraph>Can you hear<br>the music from<br>the lighthouse?</div>
+      <svg data-protect><use href="#robot"/></svg>
+    </div>
+    <div class="comic">
+      <div class="bubble" data-paragraph data-translate="the stars">I thought it<br>was the stars!</div>
+      <svg data-protect style="transform:scaleX(-1)"><use href="#robot"/></svg>
+    </div>
+  </section>
+  <p class="serif" style="text-align:center;margin:28px 0 0" data-translate="milestone">It was the first milestone on a very long road.</p>
+</template>
+
+<template id="manga">
+  <section lang="ja" class="pair">
+    <div class="comic ja">
+      <div class="bubble" data-paragraph data-translate="明日">明日こそ<br>一緒に海へ<br>行こうよ。</div>
+      <svg data-protect><use href="#robot"/></svg>
+    </div>
+    <div class="comic ja">
+      <div class="bubble" data-paragraph data-translate="電車">最後の電車に<br>間に合うかな。</div>
+      <svg data-protect><use href="#robot"/></svg>
+    </div>
+  </section>
+  <p style="margin:25px 0 0; text-align:center; font-size:24px" data-translate="小さな">小さな町の長い夏</p>
+</template>
+
+<template id="paper">
+  <article class="serif">
+    <h1 style="text-align:center;font:700 35px Georgia" data-translate="coastal winds">Seasonal patterns in coastal winds</h1>
+    <p style="text-align:center;font-style:italic">Marine Research Institute</p>
+    <hr>
+    <h2 data-translate>Abstract</h2>
+    <p data-paragraph>We compared hourly observations from three islands. Strong winds were most common in the late afternoon.</p>
+    <div class="row between banner" style="font:italic 25px Georgia;margin:22px 0"><span></span><span data-protect>v(t) = A sin(ωt + φ)</span><span data-protect>(1)</span></div>
+    <h2 data-translate>Field observations</h2>
+    <p data-translate="instruments">All instruments<sup data-fragment="All instruments">1</sup> were mounted above the roof. See the first equation for the expected daily cycle.</p>
+    <hr><small>1. The instruments were checked every morning.</small>
+  </article>
+</template>
+
+<template id="wiki">
+  <article>
+    <h1 style="font:38px Georgia" data-translate>Tidal pools</h1>
+    <hr>
+    <section style="display:grid; grid-template-columns:1.9fr 1fr; gap:28px">
+      <div>
+        <p data-paragraph>A tidal pool is a shallow body of water along a rocky shore. Some pools remain full even at low tide.</p>
+        <h2 data-translate>Habitat</h2>
+        <p data-translate="crabs">Small <a>crabs</a> and sea stars often hide under rocks until the waves return.</p>
+        <a data-translate>Further reading</a>
+      </div>
+      <div class="card" style="padding:14px">
+        <b style="text-align:center" data-label>Coastal habitats</b>
+        <svg data-protect class="figure" style="height:130px;margin:14px 0"><use href="#sky"/></svg>
+        <small data-translate="sheltered">A sheltered shore at dawn</small>
+        <hr>
+        <div class="row between" style="font-size:16px"><b data-label>Region</b><span>North coast</span></div>
+        <div class="row between" style="font-size:16px"><b data-label>Depth</b><span data-protect>0.4 m</span></div>
+      </div>
+    </section>
+  </article>
+</template>
+
+<template id="newspaper">
+  <header class="row between"><small>Wednesday, April 8</small><b style="font:700 38px Georgia">The City Herald</b><small>Morning edition</small></header>
+  <hr style="border-width:4px">
+  <div class="cols">
+    <article><h2 data-translate="museum">A new museum by the sea</h2><p data-paragraph>The old station is open again. Visitors can now explore a collection of nautical maps and letters from local sailors.</p></article>
+    <article><h2 data-paragraph data-translate="gardens">Community gardens grow</h2><p data-paragraph>Dozens of residents planted fruit trees on Saturday. The garden will offer free classes for children this summer.</p></article>
+    <article><h2 data-translate="night">More trains at night</h2><p data-paragraph>The last train will leave an hour later from Monday. The change follows a survey of hospital workers.</p></article>
+  </div>
+</template>
+
+<template id="news">
+  <nav><b data-label>Latest</b><span data-label>Local news</span><span data-label>Culture</span><span data-label>Opinion</span><span data-label>Science</span></nav>
+  <hr>
+  <div class="row"><span class="folio">Environment</span><small>Updated 12 minutes ago</small></div>
+  <h1 style="margin-top:12px" data-translate="mountain">A mountain trail opens after a long winter</h1>
+  <section class="pair">
+    <div>
+      <svg data-protect class="figure" style="height:220px"><use href="#sky"/></svg>
+      <small data-translate="valley">The valley seen from the north ridge.</small>
+    </div>
+    <div class="serif">
+      <p data-paragraph>The path was closed for repairs in January. A team of volunteers rebuilt two wooden bridges before the snow melted.</p>
+      <p data-translate="visitors">Park staff ask visitors to stay on marked paths.</p>
+    </div>
+  </section>
+  <hr>
+  <div class="row"><svg data-protect class="icon"><use href="#star"/></svg><a data-label>Save article</a><a data-label>Share story</a></div>
+</template>
+
+<template id="schedule">
+  <h1 data-translate>Evening departures</h1>
+  <p data-paragraph>Check the platform number before boarding. Boarding begins ten minutes before departure.</p>
+  <table>
+    <thead><tr><th data-label>Service</th><th data-label>Destination</th><th data-label>Platform</th><th data-label>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code data-protect>RE-428</code></td><td>North Harbor</td><td>5</td><td><b data-label data-uniform>Ready</b></td></tr>
+      <tr><td><code data-protect>TX-302</code></td><td>Western Avenue</td><td>8</td><td><b data-label>Delayed</b></td></tr>
+      <tr><td><code data-protect>EX-054</code></td><td>City Center</td><td>2</td><td><b data-label data-uniform>Ready</b></td></tr>
+    </tbody>
+  </table>
+  <hr><div class="row between"><small>Local time</small><button data-translate data-label>Show all trains</button></div>
+</template>
+
+<template id="chart">
+  <div class="row between"><h2 data-translate>Monthly visitors</h2><small>Previous twelve months</small></div>
+  <div class="card">
+    <div class="row between" style="font-size:16px;gap:0">
+      <span data-label>Jan</span><span data-label>Feb</span><span data-label>Mar</span><span data-label>Apr</span><span data-label>May</span><span data-label>Jun</span><span data-label>Jul</span><span data-label>Aug</span><span data-label>Sep</span><span data-label>Oct</span><span data-label>Nov</span><span data-label>Dec</span>
+    </div>
+    <svg data-protect style="width:100%;height:195px" viewBox="0 0 600 195" preserveAspectRatio="none">
+      <path d="M0 32H600M0 96H600M0 160H600" stroke="var(--line)" fill="none"/>
+      <path d="M0 135L54 100L108 120L162 83L216 59L270 80L324 39L378 120L432 54L486 68L540 27L600 20" stroke="var(--accent)" stroke-width="5" fill="none"/>
+    </svg>
+    <div class="row between"><a data-translate>View details</a><div class="row"><span data-label>Less</span><div data-protect class="row" style="gap:5px"><i class="dot" style="background:#c4dfab"></i><i class="dot" style="background:#7dd183"></i><i class="dot" style="background:#399a69"></i><i class="dot" style="background:#156744"></i></div><span data-label>More</span></div></div>
+  </div>
+  <p style="margin:26px 0 0" data-translate="season">The busy season starts after the spring holidays.</p>
+</template>
+
+<template id="recipe">
+  <h1 class="serif" style="font-size:38px" data-translate>Roasted pears with honey</h1>
+  <section class="pair">
+    <div class="banner">
+      <h2 data-translate>Ingredients</h2>
+      <p>4 ripe pears</p><p>2 tablespoons of honey</p><p>1 teaspoon of cinnamon</p>
+    </div>
+    <div>
+      <h2 data-translate>Preparation</h2>
+      <p data-paragraph>Cut each pear in half and remove the seeds. Place the fruit in a small baking dish.</p>
+      <p data-translate="cinnamon">Mix the honey and cinnamon. Brush the mixture over the pears and bake until soft.</p>
+    </div>
+  </section>
+  <hr>
+  <div class="row between"><small>Serve warm with yogurt.</small><button data-label data-translate>Print recipe</button></div>
+</template>
+
+<template id="comic-strip">
+  <h2 data-translate="midnight">Five minutes to midnight</h2>
+  <section class="row" style="align-items:stretch;gap:14px">
+    <article class="comic" style="width:33%;height:385px;background:repeating-linear-gradient(135deg,#ddd,#ddd 3px,#eee 4px,#eee 9px)">
+      <div class="bubble" data-paragraph style="height:166px;top:12px;font-size:18px">Did you<br>bring the<br>key?</div>
+      <svg data-protect style="filter:grayscale(1)"><use href="#robot"/></svg>
+    </article>
+    <article class="comic" style="width:34%;height:385px;background:#272733">
+      <div class="bubble" data-paragraph data-translate="left it" style="height:164px;top:12px;font-size:18px">I left it<br>at home!</div>
+      <svg data-protect><use href="#robot"/></svg>
+    </article>
+    <article class="comic" style="width:33%;height:385px;background:#bfc7c9">
+      <div class="bubble" data-paragraph style="height:149px;top:12px;font-size:18px">Then we<br>should hurry.</div>
+      <svg data-protect style="filter:grayscale(1)"><use href="#robot"/></svg>
+    </article>
+  </section>
+</template>
+
+<template id="journal">
+  <article class="serif">
+    <p class="folio">Ecology · Research note</p>
+    <h1 style="font-size:32px" data-translate="city trees">How city trees cool the street</h1>
+    <section class="pair">
+      <div>
+        <h2 data-translate>Methods</h2>
+        <p data-paragraph>We measured the temperature at noon. Every sensor was placed at the same height above the pavement.</p>
+        <p style="text-align:center;font-style:italic"><span data-protect>T(x) = a + bx</span></p>
+      </div>
+      <div>
+        <h2 data-translate>Results</h2>
+        <p data-paragraph>Tree cover reduced the temperature on every street. The difference increased during the afternoon.</p>
+        <p style="font-size:16px">More data are available in the appendix.</p>
+      </div>
+    </section>
+    <hr><small>Correspondence and requests for data</small>
+    <div><code data-protect>data/observations.csv</code></div>
+  </article>
+</template>
+
+<template id="encyclopedia">
+  <section lang="zh-Hant">
+    <h1 data-translate>港口的歷史</h1>
+    <hr>
+    <div class="pair">
+      <div>
+        <h2 data-translate>早期發展</h2>
+        <p data-paragraph>這座城市位於海灣的北岸。早期的居民靠捕魚和造船維生。</p>
+        <h2 data-translate>公共交通</h2>
+        <p data-translate="火車站">火車站就在市場旁邊，從碼頭步行只需十分鐘。</p>
+      </div>
+      <div class="banner">
+        <svg class="figure" style="height:180px" data-protect><use href="#sky"/></svg>
+        <b data-translate>日落時的海灣</b>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template id="interview">
+  <p class="folio">Weekend edition · Interview</p>
+  <h1 class="serif" style="font-size:34px" data-translate="night shift">A conversation with the night shift</h1>
+  <div class="pair">
+    <div class="serif">
+      <p data-paragraph>The city is quiet just before sunrise. At the old bakery, the ovens are already hot.</p>
+      <p data-translate="dream">My dream was to learn a craft that would bring people together.</p>
+    </div>
+    <blockquote style="margin:0;padding:10px 0 0 20px;border-left:5px solid var(--accent);font:italic 27px/1.4 Georgia" data-translate="morning">Every morning is a chance to begin again.</blockquote>
+  </div>
+  <hr>
+  <div class="row between"><a data-label>Previous article</a><a data-label>Next article</a></div>
+</template>
+
+<template id="transit">
+  <section lang="ja">
+    <div style="background:#164f83;color:white;padding:26px">
+      <p>駅のご案内</p><h1 data-translate>乗り換え案内</h1>
+      <p data-paragraph>次の駅で降りてください。反対側のホームから電車が出ます。</p>
+    </div>
+    <hr>
+    <div class="pair">
+      <article class="card"><h2 data-translate>中央改札口</h2><small>階段を上がって左へ</small></article>
+      <article class="card"><h2 data-translate>観光案内所</h2><small>午後六時まで営業</small></article>
+    </div>
+  </section>
+</template>
+
+<template id="terminal">
+  <h2 data-translate>Building a local copy</h2>
+  <pre data-protect style="background:#1e2530;color:#c2ebcc">git clone https://example.org/garden.git
+swift build --configuration release
+swift test --parallel</pre>
+  <p data-paragraph>The archive includes a sample project. Run the tests before changing the settings.</p>
+  <section class="card">
+    <div class="row between"><code data-protect>docs/manual.pdf</code><a data-label>Open document</a></div>
+    <hr>
+    <div class="row between"><code data-protect>notes.md</code><a data-label>Show history</a></div>
+  </section>
+</template>
+
+<template id="mail">
+  <div class="row between"><h1 data-translate>Workshop reminder</h1><button data-label>Reply</button></div>
+  <div class="row"><span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ef8260,#806ac1)" data-protect></span><b data-protect>@northshore</b><small>Yesterday</small></div>
+  <hr>
+  <p data-paragraph>Thank you for joining our workshop. Please bring a notebook and a pencil.</p>
+  <p data-translate="ground floor">We will meet on the ground floor at nine in the morning.</p>
+  <div class="row banner"><svg class="icon" data-protect><use href="#book"/></svg><code data-protect>agenda.pdf</code><a style="margin-left:auto" data-label>Download</a></div>
+</template>
+
+<template id="catalog">
+  <h1 data-translate>Browse the collection</h1>
+  <section class="pair">
+    <article class="card">
+      <svg class="figure" style="height:164px" data-protect><use href="#sky"/></svg>
+      <h2 style="margin-top:17px" data-translate>Coastal walks</h2>
+      <small data-translate="wildlife">A guide to the wildlife of the bay.</small>
+      <div style="margin-top:20px" class="row between"><span data-protect>$18.50</span><button data-label>View book</button></div>
+    </article>
+    <article class="card">
+      <svg class="figure" data-protect style="height:164px;background:#584482"><use href="#robot"/></svg>
+      <h2 style="margin-top:17px" data-translate>Mechanical friends</h2>
+      <small data-translate="machines">A short history of friendly machines.</small>
+      <div style="margin-top:20px" class="row between"><span data-protect>$23.00</span><button data-label>View book</button></div>
+    </article>
+  </section>
+</template>
+
+<template id="workbench">
+  <nav><span data-label>Dashboard</span><span data-label>Library</span><span data-label>Activity</span><span data-label>Settings</span></nav>
+  <hr><h1 data-translate>Notifications</h1>
+  <div class="row between"><span data-label>Email notifications</span><button data-label data-lines="1">Enable</button></div>
+  <hr>
+  <div class="row between"><span data-label>Weekly summary</span><button data-label data-lines="1">Disable</button></div>
+  <hr>
+  <div class="row"><i class="dot" data-protect></i><span data-translate="messages">You have 3 unread messages.</span></div>
+  <section class="banner" style="margin-top:25px"><b data-translate>Keep me informed</b><p data-paragraph>Only important updates are sent by default. Choose your preferences above.</p></section>
+</template>
+
+<template id="receipt">
+  <section class="card" style="max-width:650px;margin:0 auto">
+    <div class="row between"><h2 data-translate>Order summary</h2><code data-protect>TX-58402</code></div>
+    <p data-paragraph>Your order is ready for pickup. Please show this receipt at the counter.</p>
+    <hr>
+    <div class="row between"><span data-label>Garden gloves</span><span data-protect>$12.50</span></div>
+    <div class="row between" style="margin-top:17px"><span data-label>Watering can</span><span data-protect>$25.00</span></div>
+    <hr>
+    <div class="row between"><b data-label>Total</b><b data-protect>$37.50</b></div>
+    <div class="row between" style="margin-top:32px"><a data-label>Contact support</a><button data-label>Print receipt</button></div>
+  </section>
+</template>
+
+<template id="discussion">
+  <div class="row between"><h2 data-translate>Community discussion</h2><a data-label>New topic</a></div>
+  <section class="card">
+    <div class="row"><svg class="icon" data-protect><use href="#star"/></svg><b data-protect>@stargazer</b><small data-translate>Yesterday</small></div>
+    <p data-paragraph>The lights were visible from the hill. Did anyone take a photograph?</p>
+    <div class="row between"><a data-label data-uniform data-alignment="leading">Reply</a><a data-label data-uniform data-alignment="trailing">Share post</a></div>
+  </section>
+  <section class="card" style="margin:24px 0 0 46px">
+    <div class="row"><b data-protect>@bluebird</b><small data-translate>Today</small></div>
+    <p data-paragraph>We were on the beach at sunset. I will send you a picture tonight.</p>
+    <div class="row between"><a data-label data-uniform data-alignment="leading">Reply</a><a data-label data-uniform data-alignment="trailing">Share post</a></div>
+  </section>
+</template>
+
+<template id="exhibit">
+  <section lang="zh-Hans">
+    <h1 data-translate>自然科学博物馆</h1>
+    <div class="pair">
+      <section>
+        <h2 data-translate>常设展览</h2>
+        <p data-paragraph>地球的表面一直在变化。海浪和风把岩石变成细小的沙粒。</p>
+        <small data-translate="免费">儿童可以免费参观。</small>
+      </section>
+      <svg data-protect class="figure" style="height:215px"><use href="#sky"/></svg>
+    </div>
+    <hr>
+    <div class="row between"><h2 data-translate>开放时间</h2><div data-protect>09:00 – 17:30</div></div>
+    <p data-translate="入口">请从北门入口进入展厅。</p>
+  </section>
+</template>
+
+<template id="subtitles">
+  <div style="position:relative;background:linear-gradient(#19395b,#263349);padding:28px 0 38px">
+    <svg class="figure" data-protect style="height:235px;background:none"><use href="#sky"/></svg>
+    <div style="margin:16px auto 0;max-width:540px;text-align:center;font:600 25px/1.4 -apple-system;color:#fff;background:#0b1323;padding:12px 0">
+      <span data-paragraph data-translate="mountains" data-alignment="center" data-font>We crossed the mountains<br>before the sun came up.</span>
+    </div>
+  </div>
+  <div class="row between" style="margin-top:20px">
+    <code data-protect>00:42 / 04:10</code><b data-translate>Along the river</b><a data-label>Captions</a>
+  </div>
+</template>
+
+<template id="preferences">
+  <h1 data-translate>Storage settings</h1>
+  <p data-paragraph>Review the available space on this device. Changes apply to future downloads.</p>
+  <div data-protect style="display:flex;border-radius:8px;overflow:hidden;height:24px;margin:24px 0"><i style="width:23%;background:#ef6b46"></i><i style="width:40%;background:#5e85dd"></i><i style="width:37%;background:#81848a"></i></div>
+  <section class="row between">
+    <div class="row"><i class="dot" data-protect></i><span data-label>Photos</span></div>
+    <div class="row"><i class="dot" data-protect style="background:#5e85dd"></i><span data-label>Documents</span></div>
+    <div class="row"><i class="dot" data-protect style="background:#81848a"></i><span data-label>Free space</span></div>
+  </section>
+  <hr>
+  <div class="row between"><span data-label>Offline downloads</span><button data-label data-lines="1">Disable</button></div>
+  <hr>
+  <div class="row between"><span data-label>Automatic cleanup</span><button data-label data-lines="1">Enable</button></div>
+</template>

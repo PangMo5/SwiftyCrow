@@ -13,82 +13,47 @@ import SwiftUI
 /// is drawn, preserving nearby borders and artwork.
 struct TranslationOverlayLayer: View {
 
-  // MARK: Lifecycle
-
-  init(
-    lines: [OverlayLine],
-    prefersHorizontalTextLayout preferenceOverride: Bool? = nil,
-  ) {
-    self.lines = lines
-    followsSystemHorizontalTextPreference = preferenceOverride == nil
-    _prefersHorizontalTextLayout = State(
-      initialValue: preferenceOverride ?? AccessibilitySettings.prefersHorizontalTextLayout
-    )
-  }
-
   // MARK: Internal
 
-  let lines: [OverlayLine]
+  let model: OverlayWindowModel
 
   var body: some View {
     GeometryReader { proxy in
-      OverlayCanvas(
-        lines: lines,
+      let viewport = OverlayWindowModel.Viewport(
         size: proxy.size,
+        scale: displayScale,
         prefersHorizontalTextLayout: prefersHorizontalTextLayout,
       )
-      .equatable()
+      canvas(viewport)
+        .onChange(of: viewport, initial: true) { _, viewport in model.viewport = viewport }
     }
     .onReceive(
       NotificationCenter.default.publisher(
         for: AccessibilitySettings.prefersHorizontalTextLayoutDidChangeNotification
       )
     ) { _ in
-      guard followsSystemHorizontalTextPreference else { return }
       prefersHorizontalTextLayout = AccessibilitySettings.prefersHorizontalTextLayout
     }
   }
 
   // MARK: Private
 
-  @State private var prefersHorizontalTextLayout: Bool
+  @State private var prefersHorizontalTextLayout = AccessibilitySettings.prefersHorizontalTextLayout
+  @Environment(\.displayScale) private var displayScale
 
-  private let followsSystemHorizontalTextPreference: Bool
-
-}
-
-// MARK: - OverlayCanvas
-
-private struct OverlayCanvas: View, Equatable {
-
-  // MARK: Internal
-
-  let lines: [OverlayLine]
-  let size: CGSize
-  let prefersHorizontalTextLayout: Bool
-
-  var body: some View {
-    let placements = OverlayLayoutEngine.placements(
-      for: lines,
-      in: size,
-      prefersHorizontalTextLayout: prefersHorizontalTextLayout,
-    )
-    ZStack(alignment: .topLeading) {
-      if
-        let image = OverlayRasterRenderer.render(
-          lines: lines,
-          size: size,
-          scale: displayScale,
-          prefersHorizontalTextLayout: prefersHorizontalTextLayout,
-        )
-      {
-        Image(decorative: image, scale: displayScale)
+  private func canvas(_ viewport: OverlayWindowModel.Viewport) -> some View {
+    let size = viewport.size
+    let input = viewport.input(for: model.lines)
+    let visible = model.preview.visibleFrame(for: input)
+    return ZStack(alignment: .topLeading) {
+      if let visible {
+        Image(decorative: visible.image, scale: displayScale)
           .resizable()
           .frame(width: size.width, height: size.height)
-      } else if size.width > 0, size.height > 0 {
+      } else if model.preview.failedInput == input {
         Text("Could not render the capture image. Please try again.")
       }
-      ForEach(placements) { placement in
+      ForEach(visible?.placements ?? []) { placement in
         Color.clear
           .frame(width: placement.frame.width, height: placement.frame.height)
           .rotationEffect(.radians(placement.rotationRadians))
@@ -101,14 +66,5 @@ private struct OverlayCanvas: View, Equatable {
     .frame(width: size.width, height: size.height, alignment: .topLeading)
     .clipped()
   }
-
-  static func ==(lhs: Self, rhs: Self) -> Bool {
-    lhs.lines == rhs.lines && lhs.size == rhs.size
-      && lhs.prefersHorizontalTextLayout == rhs.prefersHorizontalTextLayout
-  }
-
-  // MARK: Private
-
-  @Environment(\.displayScale) private var displayScale
 
 }

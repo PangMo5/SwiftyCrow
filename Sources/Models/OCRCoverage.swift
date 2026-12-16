@@ -7,6 +7,9 @@ import Foundation
 /// Text detection and document understanding have different contracts. A
 /// nonempty document is not proof that every visible text region was recognized.
 enum OCRCoverage {
+
+  // MARK: Internal
+
   /// Bound the model's input while retaining at least twelve pixels of glyph
   /// height. Retina scaling must not select a different long-line failure path.
   static func recognitionSize(crop: CGSize, minimumGlyphHeight: CGFloat) -> CGSize {
@@ -38,6 +41,56 @@ enum OCRCoverage {
     }
   }
 
+  /// Detection can enclose icons and several spaced values as one line.
+  /// Full-height gutters between observations count against area coverage
+  /// but do not require recognition when the actual pixels are blank.
+  static func missingRows(
+    _ detected: [CGRect],
+    by evidence: [CGRect],
+    image: CGImage,
+  ) -> [CGRect] {
+    let scale = CGAffineTransform(scaleX: CGFloat(image.width), y: CGFloat(image.height))
+    return uncovered(detected, by: evidence).filter { box in
+      let row = box.applying(scale)
+      guard row.width >= row.height * 3, (8...180).contains(row.height) else { return true }
+      let observations = evidence.filter { candidate in
+        let height = min(box.height, candidate.height)
+        return height >= max(box.height, candidate.height) * 0.6
+          && candidate.intersection(box).height >= height * 0.7 && candidate.intersects(box)
+      }
+      guard observations.count >= 2, coversHorizontalSpan(box, by: observations) else { return true }
+      let spans = observations.map { $0.applying(scale) }.sorted { $0.minX < $1.minX }
+      let margin = max(2, row.height * 0.12)
+      guard let first = spans.first, first.minX <= row.minX + margin else { return true }
+      var end = first.maxX
+      var gaps = [CGRect]()
+      for span in spans.dropFirst() {
+        let gap = span.minX - end
+        if gap > margin * 2 + 1 {
+          gaps.append(CGRect(x: end + margin, y: row.minY, width: gap - 2 * margin, height: row.height))
+        }
+        end = max(end, span.maxX)
+      }
+      guard end >= row.maxX - margin, !gaps.isEmpty else { return true }
+      return !gaps.allSatisfy { gap in
+        guard let raster = RowRaster(image: image, crop: gap.integral) else { return false }
+        return raster.isUniform
+      }
+    }
+  }
+
+  /// A union crop can cross a fully recognized paragraph between two holes.
+  /// A word fragment from that paragraph has no ownership in this pass.
+  static func fillsGap(_ line: OCRResult.Line, in gaps: [CGRect]) -> Bool {
+    evidenceBoxes(for: line).contains { candidate in
+      gaps.contains { gap in
+        let overlap = gap.intersection(candidate)
+        return !overlap.isEmpty && overlap.width >= min(gap.width, candidate.width) * 0.5
+          && overlap.height >= min(gap.height, candidate.height) * 0.5
+      }
+    }
+  }
+
   /// Some native recognizer inputs contain a visible mixed-direction row but
   /// return no observation. Retry only those still-uncovered long rows, split
   /// at measured background gaps. Never cut through ink or reverse a string.
@@ -48,23 +101,9 @@ enum OCRCoverage {
     recognize: @Sendable (CGRect) async throws -> [OCRResult.Line],
   ) async throws -> [OCRResult.Line] {
     let size = CGSize(width: image.width, height: image.height)
-    let missing = uncovered(detected, by: recognized.flatMap(evidenceBoxes))
+    let missing = missingRows(detected, by: recognized.flatMap(evidenceBoxes), image: image)
       .filter { $0.width * size.width >= $0.height * size.height * 8 }
     guard !missing.isEmpty else { return [] }
-    guard
-      let raster = CGContext(
-        data: nil,
-        width: image.width,
-        height: image.height,
-        bitsPerComponent: 8,
-        bytesPerRow: image.width * 4,
-        space: CGColorSpace(name: CGColorSpace.sRGB)!,
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue,
-      )
-    else { return [] }
-    raster.draw(image, in: CGRect(origin: .zero, size: size))
-    guard let data = raster.data else { return [] }
-    let pixels = Data(bytes: data, count: image.width * image.height * 4)
     var remainingRequests = 12
     var result = [OCRResult.Line]()
     for box in missing.prefix(4) {
@@ -76,7 +115,8 @@ enum OCRCoverage {
         height: box.height * size.height,
       ).insetBy(dx: -max(3, min(9, box.height * size.height * 0.4)), dy: -3)
         .integral.intersection(CGRect(origin: .zero, size: size))
-      let first = whitespaceSplit(of: crop, pixels: pixels, width: image.width, height: image.height)
+      guard let raster = RowRaster(image: image, crop: crop) else { continue }
+      let first = raster.split(crop)
       guard first.count == 2 else { continue }
       var pending = first.map { (crop: $0, depth: 1) }
       var recovered = [OCRResult.Line]()
@@ -104,7 +144,7 @@ enum OCRCoverage {
           continue
         }
         let children = item.depth < 4
-          ? whitespaceSplit(of: item.crop, pixels: pixels, width: image.width, height: image.height)
+          ? raster.split(item.crop)
           : []
         guard children.count == 2 else { incomplete = true
           break
@@ -244,4 +284,61 @@ enum OCRCoverage {
     )
     .insetBy(dx: -3, dy: -3).integral.intersection(CGRect(origin: .zero, size: imageSize))
   }
+
+  // MARK: Private
+
+  /// Keep only the requested strip. Recursive cuts use local pixel offsets,
+  /// but the recognizer and returned observations use the original canvas.
+  private struct RowRaster {
+
+    // MARK: Lifecycle
+
+    init?(image: CGImage, crop: CGRect) {
+      let rect = crop.integral.intersection(CGRect(x: 0, y: 0, width: image.width, height: image.height))
+      guard !rect.isEmpty, let strip = image.cropping(to: rect) else { return nil }
+      let width = strip.width
+      let height = strip.height
+      guard height > 0, width > 0, width <= Int.max / 4 / height else { return nil }
+      var rgba = Data(count: width * height * 4)
+      let rendered = rgba.withUnsafeMutableBytes { bytes -> Bool in
+        guard let base = bytes.baseAddress, let context = CGContext(
+          data: base,
+          width: width,
+          height: height,
+          bitsPerComponent: 8,
+          bytesPerRow: width * 4,
+          space: CGColorSpace(name: CGColorSpace.sRGB)!,
+          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue,
+        ) else { return false }
+        context.draw(strip, in: CGRect(x: 0, y: 0, width: width, height: height))
+        return true
+      }
+      guard rendered else { return nil }
+      bounds = rect
+      pixels = rgba
+    }
+
+    // MARK: Internal
+
+    let bounds: CGRect
+    let pixels: Data
+
+    var isUniform: Bool {
+      pixels.withUnsafeBytes { bytes in
+        let p = bytes.bindMemory(to: UInt8.self)
+        for i in stride(from: 4, to: p.count, by: 4) {
+          for channel in 0..<3 where abs(Int(p[i + channel]) - Int(p[channel])) > 20 { return false }
+        }
+        return true
+      }
+    }
+
+    func split(_ area: CGRect) -> [CGRect] {
+      let local = area.offsetBy(dx: -bounds.minX, dy: -bounds.minY)
+      return OCRCoverage.whitespaceSplit(of: local, pixels: pixels, width: Int(bounds.width), height: Int(bounds.height))
+        .map { $0.offsetBy(dx: bounds.minX, dy: bounds.minY) }
+    }
+
+  }
+
 }

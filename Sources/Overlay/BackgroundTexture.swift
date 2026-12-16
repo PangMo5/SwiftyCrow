@@ -20,7 +20,7 @@ enum BackgroundTexture {
     let directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
     guard width >= side, height >= side else { return }
     var texturedSamples = 0
-    for y in radius..<height - radius {
+    textureCheck: for y in radius..<height - radius {
       for x in radius..<width - radius {
         let i = y * width + x
         guard material[i].w != 0 else { continue }
@@ -35,6 +35,9 @@ enum BackgroundTexture {
             material[i - distance * width] + material[i + distance * width]) / 4
           if magnitude(residual) > 0.75 {
             texturedSamples += 1
+            if texturedSamples == 8 {
+              break textureCheck
+            }
             break
           }
         }

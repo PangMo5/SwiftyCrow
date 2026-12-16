@@ -18,22 +18,11 @@ enum SourceRestorationBuilder {
   /// A literal capture cannot interpret a failed raster allocation as proof
   /// that no protected artwork exists. Expose completion to that caller.
   static func resolvingOwnership(to result: OCRResult, image: CGImage) async -> OCRResult? {
-    guard
-      let context = CGContext(
-        data: nil,
-        width: image.width,
-        height: image.height,
-        bitsPerComponent: 8,
-        bytesPerRow: image.width * 4,
-        space: CGColorSpace(name: CGColorSpace.sRGB)!,
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue,
-      )
-    else { return nil }
-    context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-    guard let data = context.data else { return nil }
-    // Own immutable bytes before parallel work; no child borrows a mutable
-    // CGContext or an escaping pointer. Each worker owns one line's masks.
-    let raster = Data(bytes: data, count: image.width * image.height * 4)
+    guard !Task.isCancelled else { return nil }
+    guard !result.lines.isEmpty else { return result }
+    // Draw directly into the storage the workers read. Keeping a second full
+    // capture in a bitmap context costs another 32 MiB at 4K.
+    guard let raster = sourcePixels(image) else { return nil }
     // Translation may split one observation into language/style fragments.
     // Its internal word gaps remain text, not newly discovered artwork.
     let observedBounds = result.lines.map { line in
@@ -113,6 +102,30 @@ enum SourceRestorationBuilder {
     func contains(_ luminance: Int) -> Bool {
       isLight ? luminance >= threshold : luminance <= threshold
     }
+  }
+
+  private static func sourcePixels(_ image: CGImage) -> Data? {
+    let width = image.width
+    let height = image.height
+    guard width > 0, height > 0, width <= Int.max / 4 / height else { return nil }
+    var data = Data(count: width * height * 4)
+    let rendered = data.withUnsafeMutableBytes { buffer -> Bool in
+      guard
+        let address = buffer.baseAddress,
+        let context = CGContext(
+          data: address,
+          width: width,
+          height: height,
+          bitsPerComponent: 8,
+          bytesPerRow: width * 4,
+          space: CGColorSpace(name: CGColorSpace.sRGB)!,
+          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue,
+        )
+      else { return false }
+      context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+      return true
+    }
+    return rendered ? data : nil
   }
 
   private static func restore(
@@ -198,6 +211,7 @@ enum SourceRestorationBuilder {
       ).integral
     }
     for j in patches.indices {
+      guard !Task.isCancelled else { return line }
       var patch = patches[j]
       guard !patch.erasesDistinctSurface || textured else { continue }
       if textured {

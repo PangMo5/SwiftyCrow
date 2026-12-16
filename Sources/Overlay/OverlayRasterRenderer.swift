@@ -11,13 +11,27 @@ enum OverlayRasterRenderer {
 
   // MARK: Internal
 
-  @MainActor
   static func render(
     source: CGImage? = nil,
     lines: [OverlayLine],
     size: CGSize,
     scale: CGFloat = 1,
-    prefersHorizontalTextLayout: Bool,
+    prefersHorizontalTextLayout: Bool = false,
+  ) -> CGImage? {
+    let placements = OverlayLayoutEngine.placements(
+      for: lines,
+      in: size,
+      prefersHorizontalTextLayout: prefersHorizontalTextLayout,
+    )
+    return render(source: source, lines: lines, size: size, scale: scale, placements: placements)
+  }
+
+  static func render(
+    source: CGImage? = nil,
+    lines: [OverlayLine],
+    size: CGSize,
+    scale: CGFloat = 1,
+    placements: [OverlayPlacement],
   ) -> CGImage? {
     guard
       size.width > 0,
@@ -34,6 +48,7 @@ enum OverlayRasterRenderer {
       pixelHeight < CGFloat(Int.max),
       pixelWidth * pixelHeight < CGFloat(Int.max / 4)
     else { return nil }
+    guard !Task.isCancelled else { return nil }
     let width = Int(pixelWidth)
     let height = Int(pixelHeight)
     guard
@@ -52,11 +67,6 @@ enum OverlayRasterRenderer {
     if let source {
       context.draw(source, in: CGRect(origin: .zero, size: size))
     }
-    let placements = OverlayLayoutEngine.placements(
-      for: lines,
-      in: size,
-      prefersHorizontalTextLayout: prefersHorizontalTextLayout,
-    )
     let frames = OverlayLayoutEngine.protectedSourceFrames(for: lines, placements: placements, in: size, displayScale: scale)
     let allowed = OverlayLayoutEngine.sourceProtectionPath(frames: frames, in: size)
     var flip = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: size.height)
@@ -64,6 +74,7 @@ enum OverlayRasterRenderer {
     context.addPath(clip)
     context.clip()
     for placement in placements {
+      guard !Task.isCancelled else { return nil }
       for patch in placement.line.source.replacementPatches {
         let surface = placement.line.source.surface.flatMap { SourcePatchClipping.surface(for: patch, within: $0) }
         let frame = OverlayLayoutEngine.replacementFrame(
@@ -121,6 +132,7 @@ enum OverlayRasterRenderer {
       }
     }
     for placement in placements {
+      guard !Task.isCancelled else { return nil }
       let glyphs: CGImage?
       switch placement.flow {
       case .horizontal:
