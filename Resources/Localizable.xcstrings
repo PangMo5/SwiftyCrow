@@ -458,41 +458,6 @@
         }
       }
     },
-    "Better recognition, clearer translated layouts, and smoother capture and live translation.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Better text recognition and a closer match to the original layout."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "글자를 더 정확하게 인식하고 번역문을 원래 위치에 맞춰 표시해요. 캡처 번역과 실시간 번역 모두 개선했어요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文字認識の精度が上がり、キャプチャ翻訳でもライブ翻訳でも、元の配置に合わせて訳文を表示できるようになりました。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文字识别更准确了。无论是截图翻译还是实时翻译，译文的排版都更接近原文。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文字辨識更準確了。無論是擷取翻譯或即時翻譯，譯文的版面都更接近原文。"
-          }
-        }
-      }
-    },
     "Built with": {
       "comment": "Section listing open-source libraries used by the app.",
       "extractionState": "manual",
@@ -666,41 +631,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "擷取翻譯"
-          }
-        }
-      }
-    },
-    "Capture, inspect, and reuse": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom in, copy, or save a capture"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "캡처한 이미지 확대·복사·저장"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "キャプチャ画像の拡大・コピー・保存"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放大、复制或保存截图"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "放大、複製或儲存擷取的影像"
           }
         }
       }
@@ -950,6 +880,41 @@
         }
       }
     },
+    "Check what your translation mode needs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check what your translation mode needs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번역 방식에 맞는 안내"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻訳方式に応じた案内"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按翻译模式检查准备情况"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依翻譯模式確認準備狀態"
+          }
+        }
+      }
+    },
     "Checking language downloads…": {
       "extractionState": "manual",
       "localizations": {
@@ -1086,6 +1051,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除快速鍵"
+          }
+        }
+      }
+    },
+    "Clearer captures and steadier live translations.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearer captures and steadier live translations."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면이 바뀌어도 번역문이 제자리에 더 안정적으로 표시돼요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面が変わっても、訳文の位置がずれにくくなりました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使画面发生变化，译文的位置也更稳定了。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使畫面變動，譯文的位置也更穩定了。"
           }
         }
       }
@@ -2072,6 +2072,41 @@
         }
       }
     },
+    "Follow live updates as you scroll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow live updates as you scroll"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤해도 안정적인 실시간 번역"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロール中も読みやすいライブ翻訳"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动时实时翻译更稳定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "捲動時即時翻譯更穩定"
+          }
+        }
+      }
+    },
     "General": {
       "extractionState": "manual",
       "localizations": {
@@ -2138,41 +2173,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "準備翻譯"
-          }
-        }
-      }
-    },
-    "Get started in your language": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set up SwiftyCrow in your language"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "5개 언어로 만나는 SwiftyCrow"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使い慣れた言語で初期設定"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用熟悉的语言设置 SwiftyCrow"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用熟悉的語言設定 SwiftyCrow"
           }
         }
       }
@@ -2457,41 +2457,6 @@
         }
       }
     },
-    "Improved recognition for vertical text, ruby annotations, rotated text, and printed dialogue. Review indicators help you spot uncertain results.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SwiftyCrow reads vertical and rotated text, pronunciation guides, and speech bubbles more accurately. A warning flags possible errors."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "세로쓰기, 후리가나, 기울어진 글자와 말풍선 속 대사를 더 정확하게 읽어요. 잘못 읽었을 수 있는 글자가 있으면 경고가 표시돼요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "縦書きやふりがな、傾いた文字、吹き出しのセリフをより正確に読み取ります。読み間違いの可能性がある場合は、警告が表示されます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "竖排文字、注音小字、倾斜文字和气泡中的对白识别得更准了。识别结果可能有误时会显示提示。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "直排文字、注音小字、傾斜文字和對話框中的文字辨識得更準確了。辨識結果可能有誤時會顯示提示。"
-          }
-        }
-      }
-    },
     "In use": {
       "localizations": {
         "ko": {
@@ -2563,76 +2528,6 @@
         }
       }
     },
-    "Keep paragraphs, lists, labels, text styles, and alignment closer to the source. Vertical text is laid out for the language you read.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Translations preserve paragraphs, lists, labels, formatting, and alignment. Vertical text follows the target language’s writing direction."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "문단과 목록, 항목 이름의 배치와 글자 서식을 원문에 가깝게 유지해요. 세로로 쓴 글은 번역 언어에 맞는 방향으로 표시해요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "段落やリスト、ラベルの配置、書式、文字揃えをできるだけ元のまま保ちます。縦書きの文章は翻訳先の言語に合った向きで表示します。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "译文尽量保留原文的段落、列表、标签、文字样式和对齐方式。竖排文字会按目标语言的阅读方向排列。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "譯文會盡量保留原文的段落、列表、標籤、文字樣式和對齊方式。直排文字會依翻譯語言的閱讀方向排列。"
-          }
-        }
-      }
-    },
-    "Keep reading as the screen changes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read changing text as it appears"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "바뀐 내용도 자동으로 번역"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "画面の変化に合わせて自動翻訳"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动翻译新出现的文字"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動翻譯新出現的文字"
-          }
-        }
-      }
-    },
     "Keep text recognition ready": {
       "extractionState": "manual",
       "localizations": {
@@ -2699,6 +2594,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "即時"
+          }
+        }
+      }
+    },
+    "Labels stay beside their icons. Lines in the same paragraph or speech bubble are translated together, while equations and footnotes keep their place.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels stay beside their icons. Lines in the same paragraph or speech bubble are translated together, while equations and footnotes keep their place."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아이콘 옆의 짧은 글과 본문을 구분해요. 같은 문단이나 말풍선 안에서 줄이 바뀌어도 이어서 번역하고, 수식과 각주는 원래 위치에 남겨 둬요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコン横のラベルと本文を区別します。同じ段落や吹き出しの中で折り返した文をつなげて翻訳し、数式や脚注の位置を保ちます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签仍在对应的图标旁边。同一段落或对话气泡内因换行而分开的句子会连起来翻译，公式和脚注也会保留在原处。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標籤會留在對應的圖像旁。同一段落或對話框中因換行而分開的句子會合併翻譯，公式和註腳也會留在原來的位置。"
           }
         }
       }
@@ -2839,6 +2769,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "法律資訊"
+          }
+        }
+      }
+    },
+    "Less waiting after a break": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less waiting after a break"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오랜만에 번역할 때 대기 시간 줄이기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しばらく使わなかった後の待ち時間を短縮"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩短闲置后首次翻译的等待时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮短再次翻譯時的等候時間"
           }
         }
       }
@@ -3049,41 +3014,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "即時翻譯"
-          }
-        }
-      }
-    },
-    "Live translation follows text updates in the selected area. Hide it when you need to, then return to the same area and reading-window position.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New text is translated as it appears. Hide the translation and resume in the same area and window position."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "선택한 영역에서 바뀐 내용도 자동으로 번역해요. 번역을 숨겼다가 다시 켜도 선택한 영역과 번역 창의 위치는 그대로예요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "選んだ範囲に新しい文字が表示されると、自動で翻訳します。訳文をいったん隠しても、翻訳範囲とウインドウの位置は元のままです。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "所选区域内的新内容会自动翻译。隐藏译文后再显示，翻译区域和窗口位置保持不变。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "選取範圍內的新內容會自動翻譯。隱藏譯文後再顯示，翻譯範圍和視窗位置都會保留。"
           }
         }
       }
@@ -3364,41 +3294,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "移動翻譯區域"
-          }
-        }
-      }
-    },
-    "Move the capture window and zoom or pan to inspect text. Copy or save the complete translated image at its original resolution.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move the window, zoom, or pan. Saving or copying keeps the whole image at its original resolution."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "캡처 창을 옮기거나 이미지를 확대하고 드래그해 작은 글자까지 확인하세요. 복사하거나 저장하면 이미지 전체가 원래 해상도로 유지돼요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "キャプチャウインドウを移動したり、画像を拡大してドラッグしたりして、小さな文字を確認できます。コピーや保存の際は、画像全体が元の解像度で出力されます。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移动截图窗口，或放大后拖动图片，查看细小文字。复制或保存的始终是原始分辨率的完整图片。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移動擷取視窗，或放大後拖移影像，就能看清小字。複製或儲存時，會保留影像全貌和原始解析度。"
           }
         }
       }
@@ -4036,37 +3931,37 @@
         }
       }
     },
-    "Quick Setup helps with screen access, language downloads, and ⇧⌘1 / ⇧⌘2 shortcuts. The app, website, and guides now support five languages.": {
+    "Quick Setup checks your downloaded languages for Low latency. For High fidelity, it checks whether Apple Intelligence is ready.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quick Setup covers screen access, language downloads, and ⇧⌘1 and ⇧⌘2. The app, guides, and website support five languages."
+            "value": "Quick Setup checks your downloaded languages for Low latency. For High fidelity, it checks whether Apple Intelligence is ready."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘빠른 시작’에서 화면 기록을 허용하고 언어를 다운로드한 뒤 ⇧⌘1과 ⇧⌘2 단축키를 설정할 수 있어요. 앱과 웹사이트, 사용 안내는 5개 언어로 제공해요."
+            "value": "‘빠른 시작’에서 필요한 준비를 안내해요. ‘빠르게’는 언어 다운로드 상태를, ‘자연스럽게’는 Apple Intelligence를 사용할 수 있는지 확인해요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「クイック設定」では、画面収録の許可、言語のダウンロード、ショートカット（⇧⌘1、⇧⌘2）の設定を順に案内します。アプリ、Webサイト、ガイドは5言語に対応しています。"
+            "value": "「クイック設定」では、「速度優先」なら言語のダウンロード状況を、「品質優先」ならApple Intelligenceが使えるかどうかを確認し、次の手順を案内します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“快速设置”会引导你允许录制屏幕、下载语言并设置 ⇧⌘1 和 ⇧⌘2 快捷键。应用、网站和指南均支持五种语言。"
+            "value": "“快速设置”会根据当前模式提示你下一步该怎么做。“快速”模式会检查语言下载状态，“高质量”模式会检查 Apple Intelligence 是否已就绪。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "「快速設定」會引導你允許螢幕錄製、下載語言，並設定 ⇧⌘1 和 ⇧⌘2 快速鍵。App、網站和指南都提供五種語言版本。"
+            "value": "「快速設定」會根據目前的模式提示下一步操作。「快速」模式會檢查語言下載狀態，「高品質」模式則會確認 Apple Intelligence 是否已準備就緒。"
           }
         }
       }
@@ -4141,37 +4036,37 @@
         }
       }
     },
-    "Read difficult text more clearly": {
+    "Read dense pages more easily": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Better recognition for complex text"
+            "value": "Read dense pages more easily"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "세로쓰기와 말풍선도 더 정확하게"
+            "value": "복잡한 화면도 읽기 쉽게"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "縦書きや吹き出しも、より正確に"
+            "value": "複雑なページも読みやすく"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更准确地识别竖排文字和对白"
+            "value": "轻松阅读内容密集的页面"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "更準確地辨識直排文字與對白"
+            "value": "輕鬆閱讀內容密集的頁面"
           }
         }
       }
@@ -4382,6 +4277,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新開啟 App 後，「快速設定」會保留你選擇的語言和目前的進度。"
+          }
+        }
+      }
+    },
+    "Repeated values in tables use the column heading for context. Text size and placement stay steadier as rows move or change.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeated values in tables use the column heading for context. Text size and placement stay steadier as rows move or change."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표에서 같은 값이 반복되면 열 제목을 참고해 번역해요. 행이 이동하거나 내용이 바뀔 때 글자 크기와 위치가 덜 흔들려요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表に同じ値が繰り返し出てくるときは、列見出しを参考に翻訳します。行が移動したり内容が変わったりしても、文字の大きさや位置が安定します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻译表格中重复出现的值时会参考列标题。滚动表格或内容更新时，字号和位置也更稳定。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻譯表格中重複出現的值時會參考欄位標題。捲動表格或內容更新時，字級和位置也更穩定。"
           }
         }
       }
@@ -6666,41 +6596,6 @@
         }
       }
     },
-    "Translations that follow the page": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep the original layout"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "원문의 배치를 살린 번역"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原文のレイアウトを保って翻訳"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保留原文排版"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保留原文版面"
-          }
-        }
-      }
-    },
     "Try a capture": {
       "extractionState": "manual",
       "localizations": {
@@ -6732,6 +6627,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "試著擷取"
+          }
+        }
+      }
+    },
+    "Turn on “Keep text recognition ready” in Settings → Translation. It reads sample text without capturing your screen. It’s off by default and may use more power.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on “Keep text recognition ready” in Settings → Translation. It reads sample text without capturing your screen. It’s off by default and may use more power."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 → 번역에서 ‘글자 인식 준비 상태 유지’를 켜 보세요. 화면을 캡처하지 않고 앱에 내장된 예시 문구를 읽어요. 기본적으로 꺼져 있고, 켜면 전력 소모가 늘 수 있어요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「設定」→「翻訳」で「文字認識の待ち時間を短縮」をオンにすると、画面をキャプチャせずにアプリ内のサンプル文字を読み取ります。初期設定ではオフです。オンにすると消費電力が増える場合があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“设置”→“翻译”中开启“保持文字识别就绪”。应用会定期识别内置示例文字，不会截取屏幕。此选项默认关闭，开启后可能增加耗电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「設定」→「翻譯」開啟「讓文字辨識隨時就緒」。App 會定期辨識內建的範例文字，不會擷取螢幕。此選項預設關閉，開啟後可能增加耗電量。"
           }
         }
       }

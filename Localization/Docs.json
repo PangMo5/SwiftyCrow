@@ -139,6 +139,13 @@
     "zh-Hans": "项目使用 {0} 指定的 Xcode 27.2。mise 只为此项目设置 {1}，不会改变系统默认的 Xcode。如果 shell 没有自动启用 mise，请使用 {2}。构建时使用所选 Xcode 附带的 SDK，应用最低支持 macOS 26.0。",
     "zh-Hant": "專案使用 {0} 指定的 Xcode 27.2。mise 只為這個專案設定 {1}，不會更改系統預設的 Xcode。若 shell 未自動啟用 mise，請使用 {2}。建置時使用所選 Xcode 隨附的 SDK，App 最低支援 macOS 26.0。"
   },
+  "0e8b0a4f6cedc2e6": {
+    "en": "2.11.0 (Unreleased)",
+    "ja": "2.11.0（未公開）",
+    "ko": "2.11.0 (출시 예정)",
+    "zh-Hans": "2.11.0（尚未发布）",
+    "zh-Hant": "2.11.0（尚未發佈）"
+  },
   "0eb489b8adad1098": {
     "en": "**If you have to wait for a translation**",
     "ja": "**翻訳に時間がかかるとき**",
@@ -251,6 +258,13 @@
     "zh-Hans": "使用“**快速**”模式时，点按“**打开语言与地区设置**”→“**翻译语言…**”，下载所需语言。",
     "zh-Hant": "使用「**快速**」模式時，點按「**開啟語言與地區設定**」→「**翻譯語言⋯**」，下載所需語言。"
   },
+  "1f57bafc90c94d1a": {
+    "en": "Added an optional link to support development in **Settings → About** and on the website.",
+    "ja": "「**設定**」→「**SwiftyCrowについて**」とウェブサイトに、開発を支援するためのリンクを追加しました。",
+    "ko": "**설정 → 정보**와 웹사이트에 개발을 후원할 수 있는 링크를 추가했어요.",
+    "zh-Hans": "在“**设置**”→“**关于**”和网站上添加了支持项目开发的链接。",
+    "zh-Hant": "在「**設定**」→「**關於**」和網站上新增了贊助開發的連結。"
+  },
   "2014478bf9dcecb2": {
     "en": "**Choose your languages** in Settings and download the models you need. If a screen contains more than one language, choose **Auto (detect)** to identify the source language of each line.",
     "ja": "**言語の選択** macOSが対応している言語から原文と翻訳先の言語を選び、必要なモデルをダウンロードします。原文の言語を「**自動検出**」にすると、複数の言語が混在する画面でも行ごとに言語を判別できます。",
@@ -349,6 +363,13 @@
     "zh-Hans": "在边栏中点按“**通用**”，然后点按“**语言与地区**”。",
     "zh-Hant": "在側邊欄點按「**一般**」，再點按「**語言與地區**」。"
   },
+  "2bc2373356e28ab2": {
+    "en": "Text recognition and setup",
+    "ja": "文字認識と設定",
+    "ko": "글자 인식과 설정",
+    "zh-Hans": "文字识别与设置",
+    "zh-Hant": "文字辨識與設定"
+  },
   "2d0e2f53a35d4838": {
     "en": "Click **Download** for both languages. With **Auto (detect)**, download each language you expect to see.",
     "ja": "原文と翻訳先の両方の言語で「**ダウンロード**」をクリックします。「**自動検出**」を使う場合は、画面に出てくる言語をすべてダウンロードしてください。",
@@ -412,6 +433,13 @@
     "zh-Hans": "对照原文阅读",
     "zh-Hant": "對照原文閱讀"
   },
+  "353071f9ff38856f": {
+    "en": "**Smoother updates.** Captures and live translation reuse unchanged parts of the image and share identical translation requests. SwiftyCrow checks for missing lines without adding duplicates between rows.",
+    "ja": "**表示の更新をスムーズに** キャプチャ翻訳とライブ翻訳で、変化のない画像部分を再利用し、同じ内容の翻訳リクエストをまとめます。読み落とした行を再確認するときに、行間に文字が重複する問題も改善しました。",
+    "ko": "**더 매끄러운 화면 갱신** 캡처 번역과 실시간 번역 모두 화면에서 바뀌지 않은 부분을 거듭 처리하는 일을 줄였어요. 같은 문장의 번역 요청은 하나로 합쳐요. 빠진 줄을 다시 읽을 때 글자가 중복으로 나타나는 문제도 개선했어요.",
+    "zh-Hans": "**画面更新更流畅** 截图翻译和实时翻译会复用图像中未变化的部分，并合并相同的翻译请求。重新识别遗漏的文字行时，也减少了行间重复出现的内容。",
+    "zh-Hant": "**畫面更新更順暢** 擷取翻譯和即時翻譯會沿用影像中沒有變動的部分，並合併相同的翻譯要求。重新辨識遺漏的文字行時，也減少了行間重複出現的內容。"
+  },
   "35f3f4ddadd2d345": {
     "en": "Hide the translation while the pointer is over it so you can read the original.",
     "ja": "訳文にポインタを重ねている間は、原文を読めるように訳文を隠します。",
@@ -432,6 +460,13 @@
     "ko": "**단축키 설정** **설정 → 단축키**에서 영역 캡처, 실시간 번역 켜기와 끄기, 번역문 표시와 숨기기에 쓸 전역 단축키를 지정할 수 있어요. 결과 창의 저장과 복사 단축키도 바꿀 수 있어요.",
     "zh-Hans": "**自定义快捷键** 在“**设置**”→“**快捷键**”中，可设置截取区域、开关实时翻译和显示或隐藏译文的全局快捷键，也能设置结果窗口的保存和复制快捷键。",
     "zh-Hant": "**自訂快速鍵** 在「**設定**」→「**快速鍵**」中，可為擷取範圍、開關即時翻譯、顯示或隱藏譯文指定全域快速鍵，也能設定結果視窗的儲存和複製快速鍵。"
+  },
+  "36b320eb24766103": {
+    "en": "**Less waiting after a break.** Turn on **Keep text recognition ready** in Settings → Translation to let SwiftyCrow periodically read built-in sample text. This can shorten the wait before your next capture. It never captures your screen for this task. The option is off by default and may use more power.",
+    "ja": "**しばらく使わなかった後の待ち時間を短縮** 「設定」→「翻訳」で「**文字認識の待ち時間を短縮**」をオンにすると、アプリ内のサンプル文字を定期的に読み取ります。次回のキャプチャで文字認識が早く始まることがあります。この準備で画面をキャプチャすることはありません。初期設定ではオフです。オンにすると消費電力が増える場合があります。",
+    "ko": "**오랜만에 번역할 때 대기 시간 줄이기** 설정 → 번역에서 **글자 인식 준비 상태 유지**를 켜면 앱에 내장된 예시 문구를 주기적으로 읽어요. 다음 캡처에서 글자를 더 빨리 인식할 수 있어요. 준비할 때 화면을 캡처하지 않아요. 기본적으로 꺼져 있으며 켜면 전력 소모가 늘 수 있어요.",
+    "zh-Hans": "**缩短闲置后首次翻译的等待时间** 在“设置”→“翻译”中开启“**保持文字识别就绪**”后，SwiftyCrow 会定期识别内置示例文字，可能让下次截图时的等待时间更短。准备过程中不会截取屏幕。此选项默认关闭，开启后可能增加耗电量。",
+    "zh-Hant": "**縮短再次翻譯時的等候時間** 在「設定」→「翻譯」開啟「**讓文字辨識隨時就緒**」後，SwiftyCrow 會定期辨識內建的範例文字，有助於縮短下次擷取時的等候時間。準備過程不會擷取螢幕。此選項預設關閉，開啟後可能增加耗電量。"
   },
   "38777c72d315a9a3": {
     "en": "Choose **General** → **Language & Region**.",
@@ -768,6 +803,13 @@
     "ko": "수정",
     "zh-Hans": "修复",
     "zh-Hant": "修正"
+  },
+  "5a888d1542fef2d0": {
+    "en": "**Read crowded pages.** Menu items, badges and chart labels stay separate from nearby text. Sentences that wrap across lines in articles and speech bubbles are translated together. Equations, footnotes and icons keep their place.",
+    "ja": "**複雑なページも読みやすく** メニュー項目、バッジ、グラフのラベルと周囲の文章を区別します。記事や吹き出しで複数行にまたがる文をつなげて翻訳し、数式、脚注、アイコンの位置を保ちます。",
+    "ko": "**복잡한 화면도 읽기 쉽게** 메뉴 항목, 배지, 차트의 짧은 글을 주변 문장과 구분해요. 기사나 말풍선에서 여러 줄에 걸친 문장은 이어서 번역하고 수식, 각주, 아이콘은 원래 위치에 남겨 둬요.",
+    "zh-Hans": "**更轻松地阅读复杂页面** 菜单项、标记和图表标签会与周围的文字分开处理。文章和对话气泡中因换行而分开的句子会合并翻译，公式、脚注和图标保留在原处。",
+    "zh-Hant": "**更輕鬆地閱讀複雜頁面** 選單項目、標記和圖表標籤會與周圍的文字分開處理。文章和對話框中因換行而分開的句子會合併翻譯，公式、註腳和圖像保留在原來的位置。"
   },
   "5ac43ef3b4669710": {
     "en": "If you see **Translation unavailable**, check the details. For **Low latency**, you may need to download one or both languages. For **High fidelity**, check that Apple Intelligence is ready.",
@@ -1119,6 +1161,13 @@
     "zh-Hans": "使用“**高质量**”模式时，请在“系统设置”中确认已开启 Apple Intelligence，等模型准备好后再试。",
     "zh-Hant": "使用「**高品質**」模式時，請在「系統設定」中確認已開啟 Apple Intelligence，等模型準備好後再試。"
   },
+  "86e865171a6e169f": {
+    "en": "Capture and live translation",
+    "ja": "キャプチャ翻訳とライブ翻訳",
+    "ko": "캡처 번역과 실시간 번역",
+    "zh-Hans": "截图翻译和实时翻译",
+    "zh-Hant": "擷取翻譯和即時翻譯"
+  },
   "873666871b112e15": {
     "en": "SwiftyCrow keeps the mode you chose. You can change it in **Settings → Translation**.",
     "ja": "選択した方式は自動では切り替わりません。「**設定**」→「**翻訳**」で変更できます。",
@@ -1132,6 +1181,13 @@
     "ko": "‘원문 위에 표시’와 ‘별도 창’ 사이에서 전환해요.",
     "zh-Hans": "在“在原文上显示”和“独立窗口”之间切换。",
     "zh-Hant": "在「顯示在原文上」和「獨立視窗」之間切換。"
+  },
+  "88ed4921045ebe65": {
+    "en": "**Help for your translation mode.** Quick Setup checks language downloads for Low latency and Apple Intelligence availability for High fidelity. If a model is unavailable, the app explains what to check and helps you open the relevant settings.",
+    "ja": "**翻訳方式に応じた案内** 「クイック設定」では、「速度優先」なら言語のダウンロード状況を、「品質優先」ならApple Intelligenceが使えるかどうかを確認します。必要なモデルが使えないときは、理由を確認して、案内から関連する設定を開けます。",
+    "ko": "**번역 방식에 맞는 안내** ‘빠른 시작’에서 ‘빠르게’에 필요한 언어를 다운로드했는지, ‘자연스럽게’에 필요한 Apple Intelligence가 준비됐는지 확인해요. 필요한 모델을 쓸 수 없다면 이유를 알려드리고 관련 설정을 열 수 있는 버튼을 표시해요.",
+    "zh-Hans": "**按翻译模式提供帮助** 在“快速设置”中，“快速”模式会检查语言下载状态，“高质量”模式会检查 Apple Intelligence 是否已就绪。如果所需模型不可用，应用会说明需要检查的项目，并提供打开相关设置的按钮。",
+    "zh-Hant": "**依翻譯模式提供指引** 在「快速設定」中，「快速」模式會檢查語言下載狀態，「高品質」模式會確認 Apple Intelligence 是否已準備就緒。如果無法使用所需的模型，App 會說明要確認的項目，並提供開啟相關設定的按鈕。"
   },
   "89b0a957f7fd008a": {
     "en": "Shortcut syntax",
@@ -1504,6 +1560,13 @@
     "zh-Hans": "**仅显示一次的空闲提示** 启用时显示一次提示，之后隐藏。切换实时状态时不会再次显示提示，只保留透明区域。",
     "zh-Hant": "**僅顯示一次的閒置提示** 啟用時顯示一次提示，之後隱藏。切換即時狀態時不會再次顯示提示，只保留透明區域。"
   },
+  "af1ddbbb591cdbaa": {
+    "en": "Fixed a crash that could occur when restoring the background behind translated text.",
+    "ja": "訳文の背景を復元するときにアプリが異常終了することがある問題を修正しました。",
+    "ko": "번역문 뒤의 배경을 복원할 때 앱이 갑자기 종료되던 문제를 해결했어요.",
+    "zh-Hans": "修复了还原译文背景时应用可能意外退出的问题。",
+    "zh-Hant": "修正了還原譯文背景時 App 可能意外結束的問題。"
+  },
   "afd232f3f79f9dd3": {
     "en": "The manual {0} setting is no longer used; live translation adjusts its capture timing automatically.",
     "ja": "ライブ翻訳のキャプチャ間隔を自動で調整するようになり、手動設定の{0}は使われなくなりました。",
@@ -1791,6 +1854,13 @@
     "zh-Hans": "改进",
     "zh-Hant": "改善"
   },
+  "c4024ec8a993df00": {
+    "en": "**Follow changing tables.** SwiftyCrow uses column headings to translate repeated values consistently. Text size and position stay steadier as you scroll, switch themes or receive new data.",
+    "ja": "**変化する表も読みやすく** 列見出しを参考に、繰り返し出てくる値の訳語をそろえます。スクロールしたときや、テーマやデータが変わったときも、文字の大きさや位置が安定します。",
+    "ko": "**표의 문맥을 반영한 번역** 같은 값이 반복되면 열 제목을 참고해 번역해요. 화면을 스크롤할 때나 테마와 데이터가 바뀔 때도 번역문의 크기와 위치가 덜 흔들려요.",
+    "zh-Hans": "**表格更新时译文更稳定** 参考列标题，让重复出现的值译法一致。滚动、切换主题或收到新数据时，译文的字号和位置更稳定。",
+    "zh-Hant": "**表格更新時譯文更穩定** 參考欄位標題，讓重複出現的值有一致的譯法。捲動、切換主題或收到新資料時，譯文的字級和位置更穩定。"
+  },
   "c45adf15f69d4a1f": {
     "en": "**Capture window shortcuts** work only when the capture window is active. The table lists the defaults.",
     "ja": "**キャプチャウインドウのショートカット**は、キャプチャウインドウがアクティブなときだけ使えます。初期設定は次の表のとおりです。",
@@ -1902,6 +1972,13 @@
     "ko": "**원래 해상도로 저장과 복사** 창에 맞춰 축소한 긴 캡처 이미지가 낮은 해상도로 저장되던 문제를 해결했어요. 저장하거나 복사할 때만 잠시 창을 원본 이미지와 픽셀이 일대일로 맞는 크기로 조절했다가 되돌려요.",
     "zh-Hans": "**按原始分辨率保存和复制** 过去，较长的截图缩小到窗口大小后，保存的图片分辨率也会降低。现在保存或复制时，窗口会暂时按原图的 1:1 比例显示，随后恢复原来的大小。",
     "zh-Hant": "**以原始解析度儲存與複製** 以往，長截圖縮小到視窗大小後，儲存的圖片解析度也會降低。現在儲存或複製時，視窗會暫時以原圖的 1:1 比例顯示，之後再恢復原來的大小。"
+  },
+  "d762957f73aa05a0": {
+    "en": "Revised app labels, help, demo captions and the website in all five languages. Live translation now reports empty or incomplete results in your app language.",
+    "ja": "5言語すべてで、アプリの表示、ガイド、動画の字幕、ウェブサイトの表現を見直しました。ライブ翻訳の結果が空の場合や一部が欠けている場合も、アプリの言語で案内します。",
+    "ko": "앱의 버튼과 안내 문구, 문서, 데모 자막, 웹사이트를 다섯 언어로 다듬었어요. 실시간 번역 결과가 비어 있거나 일부 줄이 빠졌을 때도 앱 언어로 알려드려요.",
+    "zh-Hans": "调整了五种语言的应用界面、帮助文档、演示字幕和网站文案。实时翻译没有返回译文或只返回部分译文时，也会用应用当前的语言提示。",
+    "zh-Hant": "更新了五種語言的 App 介面、使用說明、示範影片字幕和網站文字。即時翻譯沒有回傳譯文或只回傳部分譯文時，也會以 App 目前的語言提示。"
   },
   "d7b06a536027a320": {
     "en": "After selecting an area, use the {0} shortcut or the **Show translation** switch to hide or show the translation. Hiding it stops capture and translation. Showing it again resumes both in the same area. Until you select an area, the switch is disabled and the shortcut has no effect.",
@@ -2035,6 +2112,13 @@
     "ko": "메뉴 막대에서 **실시간 번역**을 선택하거나 {0} 단축키를 누른 뒤 영역이나 창을 선택하세요. 같은 버튼을 다시 누르면 다른 영역을 고를 수 있어요. 번역문 위를 클릭하면 원래 앱을 조작할 수 있어요. 제어 버튼이나 크기를 조절하는 가장자리, 열려 있는 안내 창을 누르면 SwiftyCrow가 반응해요. **실시간** 버튼을 누르면 번역을 일시 정지하거나 다시 시작해요. 종료하려면 닫기 버튼(×)을 누르세요.",
     "zh-Hans": "在菜单栏中点按“**实时翻译**”或使用 {0} 快捷键，选择区域或窗口。再次点按该按钮即可重新选择。点按译文时可以操作原应用。点按控制按钮、可调整大小的边缘或已打开的提示框时，操作的是 SwiftyCrow。点按“**实时**”暂停或继续翻译，点按 **×** 关闭。",
     "zh-Hant": "在選單列點按「**即時翻譯**」或使用 {0} 快速鍵，選取範圍或視窗。再點按一次即可重新選取。點按譯文時可以操作原來的 App。點按控制按鈕、可調整大小的邊緣或已開啟的提示視窗時，則會操作 SwiftyCrow。點按「**即時**」暫停或繼續翻譯，點按 **×** 關閉。"
+  },
+  "e88e19be7fea1745": {
+    "en": "Language and documentation updates",
+    "ja": "アプリとガイドの表現を改善",
+    "ko": "앱과 사용 안내",
+    "zh-Hans": "界面与文档更新",
+    "zh-Hant": "介面與文件更新"
   },
   "e9f4dcff02af5aca": {
     "en": "Building from source",
