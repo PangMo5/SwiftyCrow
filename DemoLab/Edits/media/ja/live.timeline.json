@@ -1,40 +1,43 @@
 {
-  "captureEpochUptimeNanoseconds" : 2669038814375,
-  "durationSeconds" : 20.833333332999999,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "live",
+  "style": "story",
+  "uiLanguage": "ja",
+  "durationSeconds": 14.466666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 3581384453750,
+  "events": [
     {
-      "end" : 20.833333332999999,
-      "id" : "live.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "live.chapter",
+      "start": 0,
+      "end": 14.466666666
     },
     {
-      "end" : 2.4062187909999011,
-      "id" : "live.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 8.1172040829997059,
-      "id" : "live.select",
-      "start" : 2.4062187909999011,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.517812,
+      "end": 2.802577
     },
     {
-      "end" : 17.772291207999842,
-      "id" : "live.play",
-      "start" : 8.1172040829997059,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.select",
+      "start": 2.9,
+      "end": 5.819768,
+      "highlight": "字幕の範囲"
     },
     {
-      "end" : 20.833333332999999,
-      "id" : "live.second",
-      "start" : 17.772291207999842,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.next",
+      "start": 6.059768,
+      "end": 10.579636,
+      "highlight": "止めずに"
     }
-  ],
-  "film" : "live",
-  "scenariosSHA256" : "598e8f2cc3ad963a91f03a86a82cf41d10912c1661ebcbed9659a0e28d651257",
-  "schemaVersion" : 1,
-  "uiLanguage" : "ja"
+  ]
 }

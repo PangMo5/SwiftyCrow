@@ -1,52 +1,56 @@
 {
-  "captureEpochUptimeNanoseconds" : 25534180142250,
-  "durationSeconds" : 29.066666666,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "compare",
+  "style": "story",
+  "uiLanguage": "ko",
+  "durationSeconds": 13,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 2533541073666,
+  "events": [
     {
-      "end" : 29.066666666,
-      "id" : "compare.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "compare.chapter",
+      "start": 0,
+      "end": 13
     },
     {
-      "end" : 2.4520179159990221,
-      "id" : "compare.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 9.5417254580024746,
-      "id" : "compare.select",
-      "start" : 2.4520179159990221,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.55175,
+      "end": 2.626227
     },
     {
-      "end" : 15.318816791001154,
-      "id" : "compare.separate",
-      "start" : 9.5417254580024746,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.separate",
+      "start": 2.9,
+      "end": 5.606709,
+      "highlight": "별도 창"
     },
     {
-      "end" : 19.350360666001507,
-      "id" : "compare.next",
-      "start" : 15.318816791001154,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "ctrl + alt - m",
+      "start": 4.56172,
+      "end": 6.39172
     },
     {
-      "end" : 23.681331666000915,
-      "id" : "compare.hide",
-      "start" : 19.350360666001507,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.clue",
+      "start": 5.676709,
+      "end": 8.398203,
+      "highlight": "망원경 옆"
     },
     {
-      "end" : 29.066666666,
-      "id" : "compare.recall",
-      "start" : 23.681331666000915,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.next",
+      "start": 9.95067,
+      "end": 12.92,
+      "highlight": "같은 창"
     }
-  ],
-  "film" : "compare",
-  "scenariosSHA256" : "3a04472031dc9e23bf75c9e217a53f88702304ad5550e8ac3d16701d5de5a7df",
-  "schemaVersion" : 1,
-  "uiLanguage" : "ko"
+  ]
 }

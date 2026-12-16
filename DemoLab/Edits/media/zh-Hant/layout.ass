@@ -15,19 +15,11 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:23.20,Chapter,,0,0,0,,{\fad(100,100)}橫排與直排文字
-Dialogue: 0,0:00:00.00,0:00:02.44,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.44,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}直排日文也能翻譯。
-Dialogue: 0,0:00:02.44,0:00:12.12,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:02.44,0:00:12.12,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}一起擷取橫排標題和直排內文。
-Dialogue: 0,0:00:12.12,0:00:15.44,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:12.12,0:00:15.44,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}內文和圖片說明都會翻譯。
-Dialogue: 0,0:00:15.44,0:00:17.84,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:15.44,0:00:17.84,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}複製原文。
-Dialogue: 0,0:00:17.84,0:00:23.20,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:17.84,0:00:23.20,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}將原文貼到筆記裡。
-Dialogue: 1,0:00:17.84,0:00:23.20,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}直排文字會依閱讀順序排列。
-Dialogue: 1,0:00:02.44,0:00:04.44,Keys,,0,0,0,,{\fad(100,100)}⇧⌘1
-Dialogue: 1,0:00:11.58,0:00:13.58,Keys,,0,0,0,,{\fad(100,100)}⌘0
-Dialogue: 1,0:00:15.44,0:00:17.44,Keys,,0,0,0,,{\fad(100,100)}⌘O
-Dialogue: 1,0:00:18.35,0:00:20.35,Keys,,0,0,0,,{\fad(100,100)}⌘V
+Dialogue: 1,0:00:00.00,0:00:14.27,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   直排文字
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}直排日文，怎麼記下來？
+Dialogue: 1,0:00:00.51,0:00:02.76,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘1
+Dialogue: 1,0:00:04.61,0:00:07.38,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}用{\1c&H82D1FF&}中文{\1c&HF8FEFE&}閱讀這段日文。
+Dialogue: 1,0:00:07.46,0:00:10.23,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}複製{\1c&H82D1FF&}日文原文{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:07.46,0:00:09.29,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⌘O
+Dialogue: 1,0:00:10.30,0:00:12.13,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⌘V
+Dialogue: 1,0:00:10.42,0:00:14.19,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}依{\1c&H82D1FF&}由右至左的閱讀順序{\1c&HF8FEFE&}貼上。

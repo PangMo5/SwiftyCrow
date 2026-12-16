@@ -15,16 +15,10 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:20.67,Chapter,,0,0,0,,{\fad(100,100)}画面の文字を翻訳
-Dialogue: 0,0:00:00.00,0:00:02.42,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.42,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}画像の文字をコピーするには？
-Dialogue: 0,0:00:02.42,0:00:11.42,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:02.42,0:00:11.42,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}読みたい部分をドラッグします。
-Dialogue: 1,0:00:02.42,0:00:11.42,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}画像の文字を日本語で読めます。
-Dialogue: 0,0:00:11.42,0:00:13.82,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:11.42,0:00:13.82,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}訳文だけをコピーします。
-Dialogue: 0,0:00:13.82,0:00:20.67,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:13.82,0:00:20.67,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}旅程のメモに貼り付けます。
-Dialogue: 1,0:00:08.57,0:00:10.57,Keys,,0,0,0,,{\fad(100,100)}⌘0
-Dialogue: 1,0:00:11.42,0:00:13.42,Keys,,0,0,0,,{\fad(100,100)}⌘T
-Dialogue: 1,0:00:14.33,0:00:16.33,Keys,,0,0,0,,{\fad(100,100)}⌘V
+Dialogue: 1,0:00:00.00,0:00:16.43,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   ライブ翻訳
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}最終便の乗り場はどこ？
+Dialogue: 1,0:00:00.54,0:00:02.89,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘2
+Dialogue: 1,0:00:02.90,0:00:06.33,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}案内の範囲を{\1c&H82D1FF&}一度だけ{\1c&HF8FEFE&}選びます。
+Dialogue: 1,0:00:06.41,0:00:09.68,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}変更のお知らせも{\1c&H82D1FF&}自動で翻訳{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:09.75,0:00:12.55,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}翻訳したまま、{\1c&H82D1FF&}「西埠頭」{\1c&HF8FEFE&}をクリック。
+Dialogue: 1,0:00:12.71,0:00:16.35,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}文字認識も翻訳も{\1c&H82D1FF&}このMac上で{\1c&HF8FEFE&}行います。

@@ -19,9 +19,9 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a id="see-swiftycrow-in-action"></a>
 ## SwiftyCrow 使用示例
 
-[![观看如何翻译图片中的文字并将译文粘贴到笔记里](../../DemoLab/Edits/media/zh-Hans/tour.jpg)](https://swiftycrow.pangmo5.dev/zh-Hans/#demo-tour)
+[![观看实时翻译如何显示码头变更通知](../../DemoLab/Edits/media/zh-Hans/tour.jpg)](https://swiftycrow.pangmo5.dev/zh-Hans/#demo-tour)
 
-观看如何截取旅行指南中的文字并将译文粘贴到笔记里。下方的视频还演示了如何复制翻译后的图片、实时翻译字幕、在独立窗口中阅读游戏对白，以及翻译竖排文字。
+末班渡轮换了码头。选取一次通知区域，读完更新后的通知，直接点按翻译后的按钮查看步行路线。下方视频还展示了如何翻译相机说明书、会议中共享的表格、视频字幕、游戏对白和竖排杂志。
 
 <a id="why-swiftycrow"></a>
 ## 为什么选择 SwiftyCrow？
@@ -47,6 +47,15 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 <br clear="right" />
 
+<a id="read-a-shared-screen"></a>
+### 阅读共享屏幕上的表格
+
+<a href="https://swiftycrow.pangmo5.dev/zh-Hans/#demo-work"><img align="right" src="../../DemoLab/Edits/media/zh-Hans/work.jpg" width="160" alt="" /></a>
+
+- **截取表格** 会议中即使不能选中共享文档的文字，也可以截取表格。在同一行查看任务、负责团队和进度。
+
+<br clear="right" />
+
 <a id="follow-changing-content"></a>
 ### 实时翻译
 
@@ -65,7 +74,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a href="https://swiftycrow.pangmo5.dev/zh-Hans/#demo-compare"><img align="right" src="../../DemoLab/Edits/media/zh-Hans/compare.jpg" width="160" alt="" /></a>
 
 - **选择显示位置** 可以在原文上显示译文，也可以在独立窗口中阅读。
-- **对照原文阅读** 将翻译窗口放在原应用旁边，就不会遮挡原文。新译文也会出现在同一窗口。
+- **在游戏旁边阅读对白** 译文会在独立窗口中更新，不会挡住游戏画面。演示使用了在“设置”→“快捷键”中自定义的快捷键 ⌃⌥M。
 
 <br clear="right" />
 
@@ -76,7 +85,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 - **阅读顺序：** 按阅读顺序识别竖排日文、中文和多栏文字。
 - **页面结构** 区分标题、正文、图片说明和边栏文字。
-- **复制原文** 将识别出的文字直接复制到笔记里，无需手动输入。
+- **复制原文** 把杂志中的段落粘贴到笔记中。竖排文字也会按原来的阅读顺序复制。
 
 <br clear="right" />
 

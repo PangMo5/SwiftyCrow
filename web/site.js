@@ -1,6 +1,19 @@
 // SPDX-FileCopyrightText: 2026 PangMo5 and contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 (() => {
+  const menu = document.querySelector('#nav-toggle');
+  if (menu) {
+    const navigation = menu.closest('nav');
+    navigation.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.checked = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.checked) return;
+      menu.checked = false;
+      menu.focus({preventScroll: true});
+    });
+  }
+
   document.querySelectorAll('[data-language-picker]').forEach(picker => {
     picker.addEventListener('change', () => {
       const target = new URL(picker.value, location.href);

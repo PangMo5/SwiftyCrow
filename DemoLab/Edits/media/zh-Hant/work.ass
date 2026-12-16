@@ -1,0 +1,22 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1200
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Heiti TC,38,&H00F7F5F5,&H00F7F5F5,&H40141414,&H40141414,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: CaptionDetail,Heiti TC,26,&H00F7F5F5,&H00F7F5F5,&H40141414,&H40141414,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: CaptionPanel,Heiti TC,10,&H00141414,&H00141414,&H40141414,&H40141414,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Chapter,Heiti TC,26,&H00FF9729,&H00FF9729,&H40141414,&H40141414,-1,0,0,0,100,100,0,0,3,10,0,7,32,700,54,1
+Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100,0,0,3,10,0,9,1300,32,54,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:10.93,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   共享畫面
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}共享畫面上的表格無法複製嗎？
+Dialogue: 1,0:00:00.52,0:00:02.74,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘1
+Dialogue: 1,0:00:02.90,0:00:05.71,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}一起擷取{\1c&H82D1FF&}標題和表格{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:05.85,0:00:10.75,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}對照每項工作，查看{\1c&H82D1FF&}以顏色區分的狀態{\1c&HF8FEFE&}。

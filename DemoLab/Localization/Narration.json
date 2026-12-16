@@ -1,229 +1,215 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "capture.answer": {
+      "en": "Hold the power button for two seconds.",
+      "ko": "전원 버튼을 2초 동안 누르면 돼요.",
+      "ja": "電源ボタンを2秒間長押しします。",
+      "zh-Hans": "按住电源键两秒钟。",
+      "zh-Hant": "按住電源鍵兩秒鐘。"
+    },
     "capture.chapter": {
-      "en": "Translate a camera manual",
-      "ja": "カメラの説明書を翻訳",
-      "ko": "카메라 설명서 번역",
-      "zh-Hans": "翻译相机说明书",
-      "zh-Hant": "翻譯相機說明書"
+      "en": "Capture",
+      "ko": "캡처 번역",
+      "ja": "キャプチャ翻訳",
+      "zh-Hans": "截图翻译",
+      "zh-Hant": "擷取翻譯"
     },
     "capture.copy": {
-      "en": "Copy the image with the translation.",
-      "ja": "翻訳した画像をコピーします。",
+      "en": "Copy the translated image.",
       "ko": "번역된 이미지를 복사하세요.",
+      "ja": "翻訳した画像をコピーします。",
       "zh-Hans": "复制翻译后的图片。",
-      "zh-Hant": "複製翻譯後的影像。"
+      "zh-Hant": "複製翻譯後的圖片。"
     },
     "capture.intro": {
-      "en": "Need help with a new camera?",
-      "ja": "カメラの使い方を知りたいときは？",
-      "ko": "카메라 사용법이 궁금한가요?",
-      "zh-Hans": "新相机怎么用？",
-      "zh-Hant": "新相機怎麼用？"
+      "en": "How long do I hold this button?",
+      "ko": "이 버튼, 몇 초나 눌러야 하지?",
+      "ja": "このボタンは何秒押す？",
+      "zh-Hans": "这个按钮要按多久？",
+      "zh-Hant": "這個按鈕要按多久？"
     },
     "capture.pasted": {
-      "en": "Keep the diagram and instructions together. | Save or share them as one image.",
-      "ja": "図と説明が1枚の画像に。 | そのまま保存したり共有したりできます。",
-      "ko": "그림과 설명이 한 장에 담겨요. | 이미지로 저장하거나 공유하세요.",
-      "zh-Hans": "图示和说明都在一张图片里。 | 可以直接保存或分享。",
-      "zh-Hant": "圖示和說明都在同一張圖片裡。 | 可以直接儲存或分享。"
-    },
-    "capture.select": {
-      "en": "Capture the page you want to read.",
-      "ja": "説明書の読みたい部分をキャプチャします。",
-      "ko": "설명서에서 읽고 싶은 부분을 캡처하세요.",
-      "zh-Hans": "截取说明书中想看的部分。",
-      "zh-Hant": "擷取說明書中想看的部分。"
-    },
-    "capture.translated": {
-      "en": "Read the instructions next to the diagram. | The button labels are translated, too.",
-      "ja": "図を見ながら使い方を確認。 | ボタンの名前も日本語で読めます。",
-      "ko": "그림과 사용법을 함께 확인하세요. | 버튼 이름도 한국어로 보여요.",
-      "zh-Hans": "对照图示查看操作步骤。 | 按钮名称也翻译成了中文。",
-      "zh-Hant": "對照圖示查看操作步驟。 | 按鈕名稱也翻成了中文。"
+      "en": "Keep the diagram and instructions together in your notes.",
+      "ko": "그림과 설명을 메모에 함께 담아 두세요.",
+      "ja": "図と説明を一緒にメモに残せます。",
+      "zh-Hans": "把图示和说明一起存到备忘录。",
+      "zh-Hant": "把圖示和說明一起存到備忘錄。"
     },
     "compare.chapter": {
-      "en": "Game dialogue in a separate window",
-      "ja": "ゲームのセリフを別のウインドウで読む",
-      "ko": "별도 창에서 게임 대사 읽기",
-      "zh-Hans": "在独立窗口中阅读游戏对白",
-      "zh-Hant": "在獨立視窗閱讀遊戲對白"
+      "en": "Side by side",
+      "ko": "별도 창",
+      "ja": "別のウインドウ",
+      "zh-Hans": "独立窗口",
+      "zh-Hant": "獨立視窗"
     },
-    "compare.hide": {
-      "en": "Hide the translation to see just the game.",
-      "ja": "ゲームに集中したいときは訳文を隠せます。",
-      "ko": "게임에 집중할 때는 번역 창을 잠시 숨기세요.",
-      "zh-Hans": "想专心玩游戏时，先隐藏译文。",
-      "zh-Hant": "想專心玩遊戲時，先隱藏譯文。"
+    "compare.clue": {
+      "en": "The clue points to the telescope.",
+      "ko": "열쇠는 망원경 옆에 있어요.",
+      "ja": "鍵は望遠鏡のそばにあるようです。",
+      "zh-Hans": "线索指向望远镜旁边。",
+      "zh-Hant": "線索就在望遠鏡旁邊。"
     },
     "compare.intro": {
-      "en": "Want to see the whole scene?",
-      "ja": "ゲーム画面を隠したくないときは？",
-      "ko": "게임 화면을 가리지 않으려면?",
-      "zh-Hans": "不想让译文挡住游戏画面？",
-      "zh-Hant": "不想讓譯文擋住遊戲畫面嗎？"
+      "en": "How do I keep the game in view?",
+      "ko": "게임 화면을 가리지 않고 대사를 보려면?",
+      "ja": "ゲーム画面を隠さずにセリフを読むには？",
+      "zh-Hans": "看对白时，怎样不挡住画面？",
+      "zh-Hant": "看對白時，怎麼不擋住畫面？"
     },
     "compare.next": {
       "en": "The next line appears in the same window.",
-      "ja": "次のセリフも同じウインドウに表示されます。",
       "ko": "다음 대사도 같은 창에서 읽을 수 있어요.",
-      "zh-Hans": "下一句的译文也会出现在同一窗口。",
-      "zh-Hant": "下一句的譯文也會出現在同一個視窗。"
-    },
-    "compare.recall": {
-      "en": "Show the translation again in the same spot. | There’s no need to select the area again.",
-      "ja": "もう一度表示すると、元の位置に戻ります。 | 範囲を選び直す必要はありません。",
-      "ko": "번역 창을 다시 켜면 같은 자리에 열려요. | 영역을 다시 선택할 필요가 없어요.",
-      "zh-Hans": "重新显示译文时，窗口会回到原来的位置。 | 无需再次选择区域。",
-      "zh-Hant": "再次顯示譯文時，視窗會回到原來的位置。 | 不必重新選取範圍。"
-    },
-    "compare.select": {
-      "en": "Select the dialogue area.",
-      "ja": "セリフが表示される範囲を選びます。",
-      "ko": "대사가 나오는 부분을 선택하세요.",
-      "zh-Hans": "选择显示对白的区域。",
-      "zh-Hant": "選取顯示對白的範圍。"
+      "ja": "次のセリフも同じウインドウに表示されます。",
+      "zh-Hans": "下一句译文会出现在同一窗口。",
+      "zh-Hant": "下一句譯文會出現在同一個視窗。"
     },
     "compare.separate": {
-      "en": "Open the translation in a window beside the game.",
-      "ja": "ゲームの横に訳文を別のウインドウで表示します。",
-      "ko": "게임 옆에 별도 창을 열어 번역문을 보세요.",
-      "zh-Hans": "在游戏旁的独立窗口中显示译文。",
-      "zh-Hant": "在遊戲旁的獨立視窗中顯示譯文。"
+      "en": "Read the translation in a separate window.",
+      "ko": "번역문을 별도 창에 띄워 보세요.",
+      "ja": "訳文を別のウインドウに表示します。",
+      "zh-Hans": "把译文放到独立窗口里。",
+      "zh-Hant": "將譯文顯示在獨立視窗中。"
     },
     "layout.chapter": {
-      "en": "Horizontal and vertical text",
-      "ja": "横書きと縦書き",
-      "ko": "가로쓰기와 세로쓰기",
-      "zh-Hans": "横排与竖排文字",
-      "zh-Hant": "橫排與直排文字"
+      "en": "Vertical text",
+      "ko": "세로쓰기",
+      "ja": "縦書き",
+      "zh-Hans": "竖排文字",
+      "zh-Hant": "直排文字"
     },
     "layout.copy": {
-      "en": "Copy the original text.",
-      "ja": "原文をコピーします。",
-      "ko": "원문을 복사하세요.",
-      "zh-Hans": "复制原文。",
-      "zh-Hant": "複製原文。"
+      "en": "Copy the original Japanese.",
+      "ko": "일본어 원문을 복사하세요.",
+      "ja": "中国語の原文をコピーします。",
+      "zh-Hans": "复制日文原文。",
+      "zh-Hant": "複製日文原文。"
     },
     "layout.intro": {
-      "en": "Reading vertical Japanese?",
-      "ja": "中国語の縦書きも読めます。",
-      "ko": "세로로 쓴 일본어도 읽어 볼까요?",
-      "zh-Hans": "竖排日文也能翻译。",
-      "zh-Hant": "直排日文也能翻譯。"
+      "en": "How do I save a vertical passage?",
+      "ko": "세로로 쓴 문장, 어떻게 옮겨 적지?",
+      "ja": "中国語の縦書きをメモするには？",
+      "zh-Hans": "竖排日文，怎样记下来？",
+      "zh-Hant": "直排日文，怎麼記下來？"
     },
-    "layout.order": {
-      "en": "Paste the text into your notes. | The columns appear in reading order.",
-      "ja": "メモに貼り付けてみましょう。 | 縦書きの文章も読む順に並びます。",
-      "ko": "메모에 붙여 넣어 보세요. | 세로로 쓴 글도 읽는 순서대로 이어져요.",
-      "zh-Hans": "将原文粘贴到笔记里。 | 竖排文字会按阅读顺序排列。",
-      "zh-Hant": "將原文貼到筆記裡。 | 直排文字會依閱讀順序排列。"
+    "layout.paste": {
+      "en": "Paste the columns in reading order.",
+      "ko": "오른쪽 열부터 읽는 순서대로 붙여 넣어요.",
+      "ja": "縦書きも読み順どおりに貼り付けられます。",
+      "zh-Hans": "按从右到左的阅读顺序粘贴。",
+      "zh-Hant": "依由右至左的閱讀順序貼上。"
+    },
+    "layout.read": {
+      "en": "Read the passage in English.",
+      "ko": "잡지 속 글을 한국어로 읽어 보세요.",
+      "ja": "中国語の本文を日本語で読みます。",
+      "zh-Hans": "用中文阅读这段日文。",
+      "zh-Hant": "用中文閱讀這段日文。"
     },
     "layout.select": {
-      "en": "Capture the heading and the vertical columns together.",
-      "ja": "横書きの見出しと縦書きの本文をまとめてキャプチャします。",
-      "ko": "가로 제목과 세로 본문을 함께 캡처하세요.",
+      "en": "Capture the heading and vertical text together.",
+      "ko": "가로 제목과 세로 본문을 함께 선택하세요.",
+      "ja": "横書きの見出しと縦書きの本文をまとめて選びます。",
       "zh-Hans": "一起截取横排标题和竖排正文。",
       "zh-Hant": "一起擷取橫排標題和直排內文。"
     },
-    "layout.translated": {
-      "en": "Read the article and photo captions together.",
-      "ja": "本文も写真の説明も翻訳されます。",
-      "ko": "본문과 사진 설명이 함께 번역돼요.",
-      "zh-Hans": "正文和图片说明都会翻译。",
-      "zh-Hant": "內文和圖片說明都會翻譯。"
-    },
     "live.chapter": {
       "en": "Live subtitles",
-      "ja": "動画の字幕をライブ翻訳",
-      "ko": "영상 자막 실시간 번역",
-      "zh-Hans": "实时翻译视频字幕",
-      "zh-Hant": "即時翻譯影片字幕"
+      "ko": "실시간 자막",
+      "ja": "動画の字幕",
+      "zh-Hans": "视频字幕",
+      "zh-Hant": "影片字幕"
     },
     "live.intro": {
-      "en": "No subtitles in your language?",
-      "ja": "日本語の字幕がないときは？",
-      "ko": "한국어 자막이 없다면?",
-      "zh-Hans": "没有中文字幕？",
-      "zh-Hant": "沒有中文字幕嗎？"
+      "en": "Do I need to rewind?",
+      "ko": "자막을 놓치면 다시 돌려 봐야 할까?",
+      "ja": "字幕を読むたびに巻き戻すの？",
+      "zh-Hans": "刚才的字幕，要倒回去看吗？",
+      "zh-Hant": "剛才的字幕，要倒回去看嗎？"
     },
-    "live.play": {
-      "en": "Keep watching as SwiftyCrow translates the subtitles.",
-      "ja": "動画を止めずに日本語で字幕を読めます。",
-      "ko": "영상을 멈추지 않고 한국어로 자막을 읽을 수 있어요.",
-      "zh-Hans": "不用暂停视频，就能读到翻译后的字幕。",
-      "zh-Hant": "不必暫停影片，就能讀到翻譯後的字幕。"
-    },
-    "live.second": {
-      "en": "New subtitles are translated automatically. | No need to select them again.",
-      "ja": "次の字幕も自動で翻訳。 | 選び直す必要はありません。",
-      "ko": "새 자막도 자동으로 번역돼요. | 다시 선택할 필요가 없어요.",
-      "zh-Hans": "新字幕也会自动翻译。 | 无需重新选择区域。",
-      "zh-Hant": "新字幕也會自動翻譯。 | 不必重新選取範圍。"
+    "live.next": {
+      "en": "Read the next line without pausing.",
+      "ko": "영상을 멈추지 않아도 다음 자막이 번역돼요.",
+      "ja": "動画を止めずに次の字幕も読めます。",
+      "zh-Hans": "无需暂停，下一句字幕也会自动翻译。",
+      "zh-Hant": "不必暫停，下一句字幕也會自動翻譯。"
     },
     "live.select": {
       "en": "Select the subtitle area once.",
-      "ja": "字幕が表示される範囲を一度だけ選びます。",
-      "ko": "자막이 나오는 부분을 한 번만 선택하세요.",
-      "zh-Hans": "只需选一次字幕区域。",
+      "ko": "자막 영역을 한 번만 선택하세요.",
+      "ja": "字幕の範囲を一度だけ選びます。",
+      "zh-Hans": "只需选取一次字幕区域。",
       "zh-Hant": "只要選取一次字幕範圍。"
     },
-    "live.third": {
-      "en": "Keep watching. | SwiftyCrow translates the next caption, too.",
-      "ja": "そのまま動画を楽しめます。 | 次の字幕も同じ場所で読めます。",
-      "ko": "영상을 계속 보세요. | 다음 자막도 같은 자리에서 읽을 수 있어요.",
-      "zh-Hans": "继续观看视频。 | 下一句字幕也会在原处翻译。",
-      "zh-Hant": "繼續看影片。 | 下一句字幕也會在原處翻譯。"
-    },
-    "tour.capture": {
-      "en": "Drag to select the text. | Read the English translation in the image.",
-      "ja": "読みたい部分をドラッグします。 | 画像の文字を日本語で読めます。",
-      "ko": "읽고 싶은 부분을 드래그하세요. | 이미지 속 글을 한국어로 읽을 수 있어요.",
-      "zh-Hans": "拖动选择想看的部分。 | 图片里的文字会翻译成中文。",
-      "zh-Hant": "拖移選取想看的部分。 | 圖片中的文字會翻成中文。"
-    },
     "tour.changed": {
-      "en": "The new boarding notice is translated automatically. | There’s no need to select the area again.",
-      "ja": "乗り場変更のお知らせも自動で翻訳。 | 範囲を選び直す必要はありません。",
-      "ko": "바뀐 승선 안내도 자동으로 번역돼요. | 영역을 다시 선택할 필요가 없어요.",
-      "zh-Hans": "新的登船通知也会自动翻译。 | 无需重新选择区域。",
-      "zh-Hant": "新的登船通知也會自動翻譯。 | 不必重新選取範圍。"
+      "en": "New text is translated automatically.",
+      "ko": "바뀐 내용도 자동으로 번역돼요.",
+      "ja": "変更のお知らせも自動で翻訳。",
+      "zh-Hans": "新通知也会自动翻译。",
+      "zh-Hant": "新公告也會自動翻譯。"
     },
     "tour.chapter": {
-      "en": "Translate text on your screen",
-      "ja": "画面の文字を翻訳",
-      "ko": "화면 속 글자 번역하기",
-      "zh-Hans": "翻译屏幕上的文字",
-      "zh-Hant": "翻譯螢幕上的文字"
+      "en": "Live translation",
+      "ko": "실시간 번역",
+      "ja": "ライブ翻訳",
+      "zh-Hans": "实时翻译",
+      "zh-Hant": "即時翻譯"
     },
-    "tour.copy": {
-      "en": "Copy the translation.",
-      "ja": "訳文だけをコピーします。",
-      "ko": "번역문만 복사하세요.",
-      "zh-Hans": "只复制译文。",
-      "zh-Hant": "只複製譯文。"
+    "tour.click": {
+      "en": "Click West pier without closing the translation.",
+      "ko": "번역을 켠 채로 ‘서쪽 부두’를 눌러 보세요.",
+      "ja": "翻訳したまま、「西埠頭」をクリック。",
+      "zh-Hans": "不用关闭翻译，直接点击“西码头”。",
+      "zh-Hant": "不必關閉翻譯，直接點按「西碼頭」。"
     },
     "tour.intro": {
-      "en": "Can’t copy text from an image?",
-      "ja": "画像の文字をコピーするには？",
-      "ko": "이미지 속 글을 복사하고 싶다면?",
-      "zh-Hans": "图片里的文字无法复制？",
-      "zh-Hant": "圖片裡的文字無法複製嗎？"
+      "en": "Where do I catch the last ferry?",
+      "ko": "마지막 배, 어디서 타지?",
+      "ja": "最終便の乗り場はどこ？",
+      "zh-Hans": "末班渡轮在哪儿上船？",
+      "zh-Hant": "最後一班渡輪在哪裡搭？"
     },
-    "tour.live": {
-      "en": "Turn on live translation. | Select the departure notice once.",
-      "ja": "ライブ翻訳を開始します。 | 出発案内の範囲を一度だけ選びます。",
-      "ko": "실시간 번역을 켜세요. | 출발 안내가 나오는 부분을 한 번만 선택하세요.",
-      "zh-Hans": "开启实时翻译。 | 只需选一次出发通知区域。",
-      "zh-Hant": "開啟即時翻譯。 | 只要選取一次出發通知的範圍。"
+    "tour.private": {
+      "en": "Text recognition and translation run on your Mac.",
+      "ko": "글자 인식부터 번역까지 내 Mac에서 처리해요.",
+      "ja": "文字認識も翻訳もこのMac上で行います。",
+      "zh-Hans": "文字识别和翻译都在这台 Mac 上完成。",
+      "zh-Hant": "文字辨識與翻譯都在這部 Mac 上完成。"
     },
-    "tour.paste": {
-      "en": "Paste it into your itinerary.",
-      "ja": "旅程のメモに貼り付けます。",
-      "ko": "여행 메모에 붙여 넣으면 끝이에요.",
-      "zh-Hans": "将译文粘贴到行程笔记里。",
-      "zh-Hant": "將譯文貼到行程筆記裡。"
+    "tour.select": {
+      "en": "Select the notice once.",
+      "ko": "번역할 부분을 한 번만 선택하세요.",
+      "ja": "案内の範囲を一度だけ選びます。",
+      "zh-Hans": "只需选一次通知区域。",
+      "zh-Hant": "公告範圍只要選一次。"
+    },
+    "work.chapter": {
+      "en": "Shared screen",
+      "ko": "공유 화면",
+      "ja": "画面共有",
+      "zh-Hans": "共享屏幕",
+      "zh-Hant": "共享畫面"
+    },
+    "work.intro": {
+      "en": "Can’t copy a table in a meeting?",
+      "ko": "공유 화면 속 표를 복사할 수 없다면?",
+      "ja": "共有画面の表をコピーできないときは？",
+      "zh-Hans": "共享屏幕上的表格没法复制？",
+      "zh-Hant": "共享畫面上的表格無法複製嗎？"
+    },
+    "work.read": {
+      "en": "Check each task and its color-coded status.",
+      "ko": "색깔을 보면 진행 상태를 한눈에 알 수 있어요.",
+      "ja": "タスクごとに色分けされた進捗状況を確認できます。",
+      "zh-Hans": "对照每项任务，查看用颜色区分的状态。",
+      "zh-Hant": "對照每項工作，查看以顏色區分的狀態。"
+    },
+    "work.select": {
+      "en": "Capture just the table and its heading.",
+      "ko": "제목과 표가 보이도록 캡처하세요.",
+      "ja": "見出しと表をまとめてキャプチャします。",
+      "zh-Hans": "一起截取标题和表格。",
+      "zh-Hant": "一起擷取標題和表格。"
     }
   }
 }

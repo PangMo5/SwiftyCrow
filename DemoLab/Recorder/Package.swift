@@ -8,6 +8,7 @@ let package = Package(name: "SwiftyCrowVMQA", platforms: [.macOS(.v14)], product
   .executable(name: "HostMouseRelay", targets: ["HostMouseRelay"]),
   .executable(name: "demokey", targets: ["demokey"]),
   .executable(name: "ui-probe", targets: ["QAControl"]),
+  .executable(name: "StoryWindow", targets: ["StoryWindow"]),
   .executable(name: "demoqa", targets: ["DemoQA"]),
 ], targets: [
   .target(name: "DemoRecorderKit"),
@@ -18,6 +19,7 @@ let package = Package(name: "SwiftyCrowVMQA", platforms: [.macOS(.v14)], product
   .executableTarget(name: "HostMouseRelay", dependencies: ["DemoDriverKit"]),
   .executableTarget(name: "demokey", dependencies: ["DemoDriverKit"]),
   .executableTarget(name: "QAControl", dependencies: ["DemoDriverKit"]),
+  .executableTarget(name: "StoryWindow"),
   .executableTarget(name: "DemoQA", dependencies: ["DemoDriverKit"]),
   .testTarget(name: "RecorderTests", dependencies: ["DemoRecorderKit"]),
 ])

@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/ja/tour-final-01/capture-demo.mov",
-  "cameraSHA256": "fbda1b0949a4b95a7e62b734c671f593b210a5f0079d1165a1c467266750395d",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.666016",
-    "height": 1200,
-    "nb_read_frames": "620",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "tour",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/ja/tour.mp4",
-  "movieSHA256": "cabb10c73d89bed3bb6ec34b168935f93a8fb69ef4a8ffd320ab8299475cdcd5",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.666667",
-    "height": 1200,
-    "nb_read_frames": "620",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/ja/tour.jpg",
-  "posterSHA256": "4b3644288080e2155e8341a65ce4961545c25a99f54a2225b7e9f5730750d674",
-  "posterSeconds": 10,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/ja/tour.timeline.json",
-  "presentationTimelineSHA256": "f376fae5d36973490ffda479d0055473c137a71794564485496eb26f190bd3c7",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.666666666,
-    "error": null,
-    "frames": 620,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 620,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/ja/tour-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/ja/tour.ass",
-  "subtitlesSHA256": "dbec44c9d63e4123533380c08470c290a09970c7ede2e8f1ed74dd129769e849",
-  "translationLanguage": "ja-JP",
-  "uiLanguage": "ja",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "ja",
-    "film": "tour",
-    "source": "en-US",
-    "target": "ja-JP",
-    "actualTranslationText": "ご訪問の計画を立ててください\n灯台は正午に開きます。\n東桟橋からフェリーに乗ってください。\n最後の帰還船は6時に出発します。",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/ja/tour-final-01/capture-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=英語",
       "       AXPopUpButton AXValue=日本語"
-    ]
-  }
+    ],
+    "actualTranslationText" : "最後のフェリー\nフェリーは東埠頭から出発します。\n西埠頭\n東桟橋",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-tour-02/capture-translated-ax.txt",
+    "evidenceSHA256" : "1c342bfe0a7945e979f5738c88ef9173fd696651005809e4e6f17939a164516c",
+    "film" : "tour",
+    "locale" : "ja",
+    "source" : "en-US",
+    "target" : "ja-JP",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/ja-tour-02/capture-demo.mov",
+  "cameraSHA256" : "6f210aa90d5fa2ade5527787ed998cd98dee0e146363e3aec8c3ef84c8361b17",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "16.433333",
+    "height" : 1200,
+    "nb_read_frames" : "493",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "tour",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/ja/tour.mp4",
+  "movieSHA256" : "331615c739a1c241c11dccce56f9e2acaaa4df48176967126ef9021c20f6c1a6",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "16.433333",
+    "height" : 1200,
+    "nb_read_frames" : "493",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/ja/tour.jpg",
+  "posterSHA256" : "8809c0bf7ef1711b7154ac794e51af3fde97c263cd4c619fdf46ac18abb856ee",
+  "posterSeconds" : 9.0012,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/ja/tour.timeline.json",
+  "presentationTimelineSHA256" : "6218a818bf238651998c378a3444f517c33b1cf61bf2b93185a9f5de407cacc5",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 16.433333333,
+    "error" : null,
+    "frames" : 493,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 493,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/ja-tour-02/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英語",
+        "       AXPopUpButton AXValue=日本語"
+      ],
+      "actualTranslationText" : "最後のフェリー\nフェリーは東埠頭から出発します。\n西埠頭\n東桟橋",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-tour-02/capture-translated-ax.txt",
+      "evidenceSHA256" : "1c342bfe0a7945e979f5738c88ef9173fd696651005809e4e6f17939a164516c",
+      "film" : "tour",
+      "locale" : "ja",
+      "source" : "en-US",
+      "target" : "ja-JP",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-tour-02",
+    "film" : "tour",
+    "hashes" : {
+      "capture-demo.json" : "dc50978f591dfb54aeb5dc2a70109696b7b9dead7ba9c5928c2dcfd713a01e73",
+      "capture-demo.mov" : "6f210aa90d5fa2ade5527787ed998cd98dee0e146363e3aec8c3ef84c8361b17",
+      "capture-demo.ready.json" : "2d5af759748b544e3bf69731abfc6d83c0ab781af3f357d50508e5c778f7886f",
+      "capture-translated-ax.txt" : "1c342bfe0a7945e979f5738c88ef9173fd696651005809e4e6f17939a164516c",
+      "presentation.json" : "6218a818bf238651998c378a3444f517c33b1cf61bf2b93185a9f5de407cacc5",
+      "scene.json" : "52a7e67f5383ea9ab8ed456485c0df30cfff006f4307fed40ea953410f69e66d"
+    },
+    "locale" : "ja",
+    "posterSeconds" : 9.0012,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/ja/tour.ass",
+  "subtitlesSHA256" : "8f3c843df619188956c7fb09f90c8e7d1324bad5abff4ad200a3e8020b40915c",
+  "translationLanguage" : "ja-JP",
+  "uiLanguage" : "ja",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

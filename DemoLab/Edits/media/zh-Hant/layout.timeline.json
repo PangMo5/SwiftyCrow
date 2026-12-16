@@ -1,70 +1,62 @@
 {
-  "captureEpochUptimeNanoseconds" : 3830402569125,
-  "durationSeconds" : 23.199999999999999,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "layout",
+  "style": "story",
+  "uiLanguage": "zh-Hant",
+  "durationSeconds": 14.266666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 5106964078458,
+  "events": [
     {
-      "end" : 23.199999999999999,
-      "id" : "layout.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "layout.chapter",
+      "start": 0,
+      "end": 14.266666666
     },
     {
-      "end" : 2.4429589159999523,
-      "id" : "layout.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "layout.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 12.121088500000042,
-      "id" : "layout.select",
-      "start" : 2.4429589159999523,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 1",
+      "start": 0.513301,
+      "end": 2.756967
     },
     {
-      "end" : 15.441243083000245,
-      "id" : "layout.translated",
-      "start" : 12.121088500000042,
-      "track" : "caption"
+      "track": "caption",
+      "id": "layout.read",
+      "start": 4.613149,
+      "end": 7.375049,
+      "highlight": "中文"
     },
     {
-      "end" : 17.841997916000309,
-      "id" : "layout.copy",
-      "start" : 15.441243083000245,
-      "track" : "caption"
+      "track": "caption",
+      "id": "layout.copy",
+      "start": 7.455049,
+      "end": 10.229685,
+      "highlight": "日文原文"
     },
     {
-      "end" : 23.199999999999999,
-      "id" : "layout.order",
-      "start" : 17.841997916000309,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "cmd - o",
+      "start": 7.455049,
+      "end": 9.285049
     },
     {
-      "chord" : "shift + cmd - 1",
-      "end" : 4.4430152499999167,
-      "start" : 2.4430152499999167,
-      "track" : "keys"
+      "track": "keys",
+      "chord": "cmd - v",
+      "start": 10.299685,
+      "end": 12.129685
     },
     {
-      "chord" : "cmd - 0",
-      "end" : 13.583259875000294,
-      "start" : 11.583259875000294,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - o",
-      "end" : 17.441847999999936,
-      "start" : 15.441847999999936,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - v",
-      "end" : 20.351625166000304,
-      "start" : 18.351625166000304,
-      "track" : "keys"
+      "track": "caption",
+      "id": "layout.paste",
+      "start": 10.41678,
+      "end": 14.186667,
+      "highlight": "由右至左的閱讀順序"
     }
-  ],
-  "film" : "layout",
-  "scenariosSHA256" : "300914fb0b52de6cf328190b48a8aee6daf6cd73833d38fc10c7bcbe5146148f",
-  "schemaVersion" : 1,
-  "uiLanguage" : "zh-Hant"
+  ]
 }

@@ -1,70 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/korean-retake-20260915/ko/capture-final-01/capture-demo.mov",
-  "cameraSHA256": "ebbb68df09a546603ae25413d12434105b20f757e215f27c3582e5a6414023d8",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.400000",
-    "height": 1200,
-    "nb_read_frames": "612",
-    "pix_fmt": "yuv420p",
-    "width": 1920
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
+      "       AXPopUpButton AXValue=영어",
+      "       AXPopUpButton AXValue=한국어"
+    ],
+    "actualTranslationText" : "시작하기\n01 / 08\n•\n카메라를 켜세요.\n전원 버튼\n전원 버튼을 2초 동안 눌러 주세요.\n•\n사진을 찍으세요.\n셔터 버튼을 눌러 사진을 찍으세요.",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-capture-02/capture-translated-ax.txt",
+    "evidenceSHA256" : "6c004f5fdb4ac2dd99af869a90452306ec492bb55cefb5e55c02b7751ee5084b",
+    "film" : "capture",
+    "locale" : "ko",
+    "source" : "en-US",
+    "target" : "ko-KR",
+    "targetMatchesUI" : true
   },
-  "film": "capture",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/ko/capture.mp4",
-  "movieSHA256": "f032164bd60262b7838ceb1242cf7f00adb341d1e4ca8207c46cdbe8328321e2",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.400000",
-    "height": 1200,
-    "nb_read_frames": "612",
-    "pix_fmt": "yuv420p",
-    "width": 1920
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/ko-capture-02/capture-demo.mov",
+  "cameraSHA256" : "df5760edb88d836cca46085a8c1e57cae296ba46a3076feb3be6d27377818de1",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "13.066667",
+    "height" : 1200,
+    "nb_read_frames" : "392",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
   },
-  "poster": "DemoLab/Edits/media/ko/capture.jpg",
-  "posterSHA256": "c7cd80c022900fcdedbe415243ed38dea757548aa146798faf73c5f0a0ec7394",
-  "posterSeconds": 18,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/ko/capture.timeline.json",
-  "presentationTimelineSHA256": "be87ea6946a31c543a90e83024232138a13e9512479a1672ef409d77d01d6a5d",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.4,
-    "error": null,
-    "frames": 612,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 612,
-        "height": 1200,
-        "width": 1920
+  "film" : "capture",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/ko/capture.mp4",
+  "movieSHA256" : "6b02fceafb7a5c2e08384d8440dfa7bc546666b043b03ca422fc422e7ac891f3",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "13.066667",
+    "height" : 1200,
+    "nb_read_frames" : "392",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/ko/capture.jpg",
+  "posterSHA256" : "c0352446c4188d51b1a3e12c937bb50b1e63566ab586f38a33df9896cc21afb8",
+  "posterSeconds" : 4.9677,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/ko/capture.timeline.json",
+  "presentationTimelineSHA256" : "c89037aa4a3724572dc521d77d4394722d1a9fe5ff46098e9d107df3ada8d070",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 13.066666666,
+    "error" : null,
+    "frames" : 392,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 392,
+        "height" : 1200,
+        "width" : 1920
       }
     },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/korean-retake-20260915/ko/capture-final-01/capture-demo.mov"
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/ko-capture-02/capture-demo.mov"
     ],
-    "status": "ok",
-    "stopReason": "SIGINT"
+    "status" : "ok",
+    "stopReason" : "SIGINT"
   },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/ko/capture.ass",
-  "subtitlesSHA256": "7ebbb80446d517115e15ecfeec5300a419b3b6912f8e692cc90e15ce053309ea",
-  "translationLanguage": "ko-KR",
-  "uiLanguage": "ko",
-  "visualReviewEvidence": "DemoLab/Edits/korean-2.10-review.md",
-  "locale": "ko",
-  "originalFrames": 612,
-  "sourceFrameRange": [
-    0,
-    612
-  ],
-  "editing": "Complete fresh camera original at original speed; only Korean editorial overlays added. No cuts, replacement application pixels or removed processing waits.",
-  "frames": 612,
-  "duration": 20.4,
-  "timelineSHA256": "be87ea6946a31c543a90e83024232138a13e9512479a1672ef409d77d01d6a5d"
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=영어",
+        "       AXPopUpButton AXValue=한국어"
+      ],
+      "actualTranslationText" : "시작하기\n01 / 08\n•\n카메라를 켜세요.\n전원 버튼\n전원 버튼을 2초 동안 눌러 주세요.\n•\n사진을 찍으세요.\n셔터 버튼을 눌러 사진을 찍으세요.",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-capture-02/capture-translated-ax.txt",
+      "evidenceSHA256" : "6c004f5fdb4ac2dd99af869a90452306ec492bb55cefb5e55c02b7751ee5084b",
+      "film" : "capture",
+      "locale" : "ko",
+      "source" : "en-US",
+      "target" : "ko-KR",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-capture-02",
+    "film" : "capture",
+    "hashes" : {
+      "capture-demo.json" : "f2ca2addb7b396ae49377c8ca44877eb7930c8e8f7a64cbfac4479923c440f1d",
+      "capture-demo.mov" : "df5760edb88d836cca46085a8c1e57cae296ba46a3076feb3be6d27377818de1",
+      "capture-demo.ready.json" : "cebaa126dc27e0a508b6ec60cf5af57a5ee851123dfdbe6cf7e154557334ae2a",
+      "capture-translated-ax.txt" : "6c004f5fdb4ac2dd99af869a90452306ec492bb55cefb5e55c02b7751ee5084b",
+      "presentation.json" : "c89037aa4a3724572dc521d77d4394722d1a9fe5ff46098e9d107df3ada8d070",
+      "scene.json" : "b5c7e1e77f718eb7f9c144ac7c5bfb9bf16b8d64dfb69bfc1909967f8f8ffb8f"
+    },
+    "locale" : "ko",
+    "posterSeconds" : 4.9677,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/ko/capture.ass",
+  "subtitlesSHA256" : "2236602414be315f698412210f8bf5f60a2e41bdfe8058235c54174ff3391faf",
+  "translationLanguage" : "ko-KR",
+  "uiLanguage" : "ko",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

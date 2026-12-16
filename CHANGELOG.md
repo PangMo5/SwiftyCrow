@@ -15,6 +15,7 @@ appends an Install / Update section when publishing).
 - **Read crowded pages.** Menu items, badges and chart labels stay separate from nearby text. Sentences that wrap across lines in articles and speech bubbles are translated together. Equations, footnotes and icons keep their place.
 - **Follow changing tables.** SwiftyCrow uses column headings to translate repeated values consistently. Text size and position stay steadier as you scroll, switch themes or receive new data.
 - **Smoother updates.** Captures and live translation reuse unchanged parts of the image and share identical translation requests. SwiftyCrow checks for missing lines without adding duplicates between rows.
+- Fixed the order of copied text when a vertical passage is recognized as separate columns. The original and its translation now follow the reading order of the source.
 - Fixed a crash that could occur when restoring the background behind translated text.
 
 ### Text recognition and setup
@@ -24,6 +25,7 @@ appends an Install / Update section when publishing).
 
 ### Language and documentation updates
 
+- Replaced the website demos in all five languages. See a ferry notice change, copy an illustrated manual, read a shared table, follow video subtitles, solve a puzzle and save a passage written vertically.
 - Revised app labels, help, demo captions and the website in all five languages. Live translation now reports empty or incomplete results in your app language.
 - Added an optional link to support development in **Settings → About** and on the website.
 

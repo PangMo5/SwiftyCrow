@@ -19,9 +19,9 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a id="see-swiftycrow-in-action"></a>
 ## SwiftyCrow 사용 예시
 
-[![이미지 속 글을 번역해 메모에 붙여 넣는 방법 보기](../../DemoLab/Edits/media/ko/tour.jpg)](https://swiftycrow.pangmo5.dev/ko/#demo-tour)
+[![출발 부두가 바뀌면 실시간 번역이 어떻게 달라지는지 보기](../../DemoLab/Edits/media/ko/tour.jpg)](https://swiftycrow.pangmo5.dev/ko/#demo-tour)
 
-여행 안내 이미지에서 필요한 부분을 캡처해 번역문을 메모에 붙여 넣는 방법을 영상으로 확인하세요. 아래 기능별 영상에서는 번역된 이미지 복사, 실시간 자막 번역, 별도 창에서 게임 대사 읽기, 세로쓰기 번역을 볼 수 있어요.
+마지막 배가 출발하는 부두가 바뀌었어요. 안내판을 한 번만 선택하면 변경된 내용도 자동으로 번역돼요. 번역된 ‘서쪽 부두’ 버튼을 눌러 걸어가는 길을 확인해 보세요.
 
 <a id="why-swiftycrow"></a>
 ## SwiftyCrow를 언제 쓰면 좋을까요?
@@ -47,6 +47,15 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 <br clear="right" />
 
+<a id="read-a-shared-screen"></a>
+### 공유 화면 속 표 읽기
+
+<a href="https://swiftycrow.pangmo5.dev/ko/#demo-work"><img align="right" src="../../DemoLab/Edits/media/ko/work.jpg" width="160" alt="" /></a>
+
+- **표 캡처** 회의 중 공유된 화면에서 글자를 선택할 수 없어도 표가 보이는 영역을 캡처하면 돼요. 한 행에서 작업과 담당 팀, 진행 상태를 함께 확인하세요.
+
+<br clear="right" />
+
 <a id="follow-changing-content"></a>
 ### 실시간 번역
 
@@ -65,7 +74,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a href="https://swiftycrow.pangmo5.dev/ko/#demo-compare"><img align="right" src="../../DemoLab/Edits/media/ko/compare.jpg" width="160" alt="" /></a>
 
 - **표시 위치 선택** 원문 위에 번역문을 표시하거나 별도 창에서 읽을 수 있어요.
-- **원문과 나란히 보기** 원래 앱 옆에 별도 창을 띄우면 화면을 가리지 않고 읽을 수 있어요. 새 번역문도 같은 창에 표시돼요.
+- **게임 대사를 별도 창에서 읽기** 게임 화면을 가리지 않고 옆에 띄운 창에서 새 대사를 바로 읽을 수 있어요. 영상에서는 설정 → 단축키에서 직접 지정한 ⌃⌥M으로 표시 방식을 바꿨어요.
 
 <br clear="right" />
 
@@ -76,7 +85,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 - **읽는 순서** 세로로 쓴 일본어와 중국어, 여러 단으로 나뉜 글을 읽는 순서대로 인식해요.
 - **문서 구조** 제목과 본문, 사진 설명, 별도 상자 안의 글을 구분해요.
-- **원문 복사** 직접 옮겨 적지 않아도 인식한 글자를 복사해 메모에 붙여 넣을 수 있어요.
+- **원문 복사** 잡지에서 마음에 드는 구절을 복사해 메모에 붙여 넣으세요. 세로로 쓴 일본어도 오른쪽 열부터 읽는 순서대로 옮겨져요.
 
 <br clear="right" />
 

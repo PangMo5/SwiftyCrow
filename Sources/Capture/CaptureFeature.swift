@@ -401,6 +401,7 @@ struct CaptureFeature {
       case .copyTranslationRequested:
         let text = state.overlayLines
           .filter(\.sourcePixelsAreCurrent)
+          .inSourceReadingOrder
           .map(\.displayedText)
           .filter { !$0.isEmpty }
           .joined(separator: "\n")

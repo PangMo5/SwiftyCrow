@@ -15,21 +15,11 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:14.13,Chapter,,0,0,0,,{\fad(100,100)}翻譯相機說明書
-Dialogue: 0,0:00:17.49,0:00:20.77,Chapter,,0,0,0,,{\fad(100,100)}翻譯相機說明書
-Dialogue: 0,0:00:00.00,0:00:02.46,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.46,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}新相機怎麼用？
-Dialogue: 0,0:00:02.46,0:00:08.72,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:02.46,0:00:08.72,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}擷取說明書中想看的部分。
-Dialogue: 0,0:00:08.72,0:00:12.03,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:08.72,0:00:12.03,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}對照圖示查看操作步驟。
-Dialogue: 1,0:00:08.72,0:00:12.03,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}按鈕名稱也翻成了中文。
-Dialogue: 0,0:00:12.03,0:00:17.49,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:12.03,0:00:17.49,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}複製翻譯後的影像。
-Dialogue: 0,0:00:17.49,0:00:20.77,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:17.49,0:00:20.77,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}圖示和說明都在同一張圖片裡。
-Dialogue: 1,0:00:17.49,0:00:20.77,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}可以直接儲存或分享。
-Dialogue: 1,0:00:02.46,0:00:04.46,Keys,,0,0,0,,{\fad(100,100)}⇧⌘1
-Dialogue: 1,0:00:08.18,0:00:10.18,Keys,,0,0,0,,{\fad(100,100)}⌘0
-Dialogue: 1,0:00:12.03,0:00:14.03,Keys,,0,0,0,,{\fad(100,100)}⌘C
-Dialogue: 1,0:00:14.13,0:00:16.13,Keys,,0,0,0,,{\fad(100,100)}⌘N
+Dialogue: 1,0:00:00.00,0:00:13.37,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   擷取翻譯
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}這個按鈕要按多久？
+Dialogue: 1,0:00:00.51,0:00:02.76,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘1
+Dialogue: 1,0:00:03.82,0:00:06.60,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}按住電源鍵{\1c&H82D1FF&}兩秒鐘{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:06.66,0:00:09.39,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}複製{\1c&H82D1FF&}翻譯後的圖片{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:06.66,0:00:08.49,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⌘C
+Dialogue: 1,0:00:09.47,0:00:11.30,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⌘V
+Dialogue: 1,0:00:09.56,0:00:13.29,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}把{\1c&H82D1FF&}圖示和說明{\1c&HF8FEFE&}一起存到備忘錄。

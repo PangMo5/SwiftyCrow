@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/en/capture-final-01/capture-demo.mov",
-  "cameraSHA256": "fe51407334e4d59d799da9622337f674a185e7d7896f0dc9607702e27ddf1b94",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.066016",
-    "height": 1200,
-    "nb_read_frames": "602",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "capture",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/en/capture.mp4",
-  "movieSHA256": "39b6eb4c148b13db393e2f8b2384f3392ea3d8538af73464ae537f2ad60a6701",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.066667",
-    "height": 1200,
-    "nb_read_frames": "602",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/en/capture.jpg",
-  "posterSHA256": "117179e7475fb27e26ce0089d10ff0c7eb66603595f733e04c7cc53747a8b2fe",
-  "posterSeconds": 18,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/en/capture.timeline.json",
-  "presentationTimelineSHA256": "2648044bb226d0a035de102b9796f6874ebc1181af47717ccc7497124e591b3f",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.066666666,
-    "error": null,
-    "frames": 602,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 602,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/en/capture-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "ko-KR",
-  "subtitles": "DemoLab/Edits/media/en/capture.ass",
-  "subtitlesSHA256": "70502b0a46eb2567fde30006cc52fcef574d35e57bd85ee06f62ff6c2ca8cd14",
-  "translationLanguage": "en-US",
-  "uiLanguage": "en",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "en",
-    "film": "capture",
-    "source": "ko-KR",
-    "target": "en-US",
-    "actualTranslationText": "On-site camera\nQuick start / 03\nPower button\n01 Put in the battery\nOpen the bottom cover.\nInsert the battery until it clicks.\n02 Turn on the camera\nPress and hold the power button for 2 seconds.\nThe battery\nPeel off the lens cover when shooting.\nPrinciple\nDon't remove the battery when the indicator light flashes.",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/en/capture-final-01/capture-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=Korean",
       "       AXPopUpButton AXValue=English"
-    ]
-  }
+    ],
+    "actualTranslationText" : "How to use the camera\n01 / 08\n•\nPower button\nTurn on the camera\nPress the power button for 2 seconds.\n•\nPhoto shoot\nPress the shutter button to take a picture.",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-capture-02/capture-translated-ax.txt",
+    "evidenceSHA256" : "ecf95a800947e0b36fddc198ee500893e77963c102bf6d92d8cb4a4dcbba8170",
+    "film" : "capture",
+    "locale" : "en",
+    "source" : "ko-KR",
+    "target" : "en-US",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/en-capture-02/capture-demo.mov",
+  "cameraSHA256" : "474c39eab93ba29f1cece5d144b5c151106e69c006d2190d2bd118c3ad115610",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "13.633333",
+    "height" : 1200,
+    "nb_read_frames" : "409",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "capture",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/en/capture.mp4",
+  "movieSHA256" : "35b6ebab8aaf7cdf1fe9e4e53537176a05cdf5a0c4fd34737732759c08c58fde",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "13.633333",
+    "height" : 1200,
+    "nb_read_frames" : "409",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/en/capture.jpg",
+  "posterSHA256" : "d80271f6b296f127d32de1ca604d7e772de594143b16f5a07fe3fdb8d2b44937",
+  "posterSeconds" : 5.5023,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/en/capture.timeline.json",
+  "presentationTimelineSHA256" : "4bbe6142582a3086427ad04290e3afefd24a6cf1ad0daf75ab0b4cdd4d2e81a8",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 13.633333333,
+    "error" : null,
+    "frames" : 409,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 409,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/en-capture-02/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=Korean",
+        "       AXPopUpButton AXValue=English"
+      ],
+      "actualTranslationText" : "How to use the camera\n01 / 08\n•\nPower button\nTurn on the camera\nPress the power button for 2 seconds.\n•\nPhoto shoot\nPress the shutter button to take a picture.",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-capture-02/capture-translated-ax.txt",
+      "evidenceSHA256" : "ecf95a800947e0b36fddc198ee500893e77963c102bf6d92d8cb4a4dcbba8170",
+      "film" : "capture",
+      "locale" : "en",
+      "source" : "ko-KR",
+      "target" : "en-US",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/en-capture-02",
+    "film" : "capture",
+    "hashes" : {
+      "capture-demo.json" : "d36dabf091e6f069e544c379a74960b9f7de88f6288f0be6727e1a2d8896f395",
+      "capture-demo.mov" : "474c39eab93ba29f1cece5d144b5c151106e69c006d2190d2bd118c3ad115610",
+      "capture-demo.ready.json" : "09c95db95a2ca98686425c24302348fae1247d5666dbb14efb90665e40109df9",
+      "capture-translated-ax.txt" : "ecf95a800947e0b36fddc198ee500893e77963c102bf6d92d8cb4a4dcbba8170",
+      "presentation.json" : "4bbe6142582a3086427ad04290e3afefd24a6cf1ad0daf75ab0b4cdd4d2e81a8",
+      "scene.json" : "97a9f8303d3705336192404d915a738b605118177bff202d2bafa7d0d85962d1"
+    },
+    "locale" : "en",
+    "posterSeconds" : 5.5023,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "ko-KR",
+  "subtitles" : "DemoLab/Edits/media/en/capture.ass",
+  "subtitlesSHA256" : "edf5dcd028c3bc6e2041e44d52b91ccaf8fb2089b8b95bf84a15238d684aeb0a",
+  "translationLanguage" : "en-US",
+  "uiLanguage" : "en",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

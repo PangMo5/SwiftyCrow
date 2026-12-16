@@ -1,58 +1,57 @@
 {
-  "captureEpochUptimeNanoseconds" : 3700768417166,
-  "durationSeconds" : 21.166666666000001,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "tour",
+  "style": "story",
+  "uiLanguage": "zh-Hant",
+  "durationSeconds": 16.466666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 745990942291,
+  "events": [
     {
-      "end" : 21.166666666000001,
-      "id" : "tour.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "tour.chapter",
+      "start": 0,
+      "end": 16.466666666
     },
     {
-      "end" : 2.424701584000104,
-      "id" : "tour.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 11.917136584000218,
-      "id" : "tour.capture",
-      "start" : 2.424701584000104,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.58563,
+      "end": 2.951323
     },
     {
-      "end" : 14.322324375000335,
-      "id" : "tour.copy",
-      "start" : 11.917136584000218,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.select",
+      "start": 2.9,
+      "end": 6.227266,
+      "highlight": "只要選一次"
     },
     {
-      "end" : 21.166666666000001,
-      "id" : "tour.paste",
-      "start" : 14.322324375000335,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.changed",
+      "start": 6.307266,
+      "end": 9.771709,
+      "highlight": "自動翻譯"
     },
     {
-      "chord" : "cmd - 0",
-      "end" : 11.071459292000327,
-      "start" : 9.071459292000327,
-      "track" : "keys"
+      "track": "caption",
+      "id": "tour.click",
+      "start": 9.846709,
+      "end": 12.653638,
+      "highlight": "「西碼頭」"
     },
     {
-      "chord" : "cmd - t",
-      "end" : 13.917854583999997,
-      "start" : 11.917854583999997,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - v",
-      "end" : 16.82715433400017,
-      "start" : 14.82715433400017,
-      "track" : "keys"
+      "track": "caption",
+      "id": "tour.private",
+      "start": 12.813638,
+      "end": 16.386667,
+      "highlight": "這部 Mac 上"
     }
-  ],
-  "film" : "tour",
-  "scenariosSHA256" : "300914fb0b52de6cf328190b48a8aee6daf6cd73833d38fc10c7bcbe5146148f",
-  "schemaVersion" : 1,
-  "uiLanguage" : "zh-Hant"
+  ]
 }

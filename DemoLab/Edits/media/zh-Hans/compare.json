@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/compare-final-01/capture-demo.mov",
-  "cameraSHA256": "f31d5971753b78da515f5ac89fa6ada8bbe431a2309e7b65b157b9d9c1553863",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "29.300000",
-    "height": 1200,
-    "nb_read_frames": "879",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "compare",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/zh-Hans/compare.mp4",
-  "movieSHA256": "4422beee097d635a0f1227b3b64edd85f4854cf21c3e0fde656de62f482f3da2",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "29.300000",
-    "height": 1200,
-    "nb_read_frames": "879",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/zh-Hans/compare.jpg",
-  "posterSHA256": "66c10a09937aa2ccc7b4c85ff0849d229677e015fe5637bce3444bdabaca9eec",
-  "posterSeconds": 27.3,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/zh-Hans/compare.timeline.json",
-  "presentationTimelineSHA256": "f20bcf0c9b36e2ce3e1f9b04ca56c51222c7b7a8aa9f340f3365ac2b2f44f0a2",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 29.3,
-    "error": null,
-    "frames": 879,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 879,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/zh-Hans/compare-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/zh-Hans/compare.ass",
-  "subtitlesSHA256": "a25f7fb50d28f74d5f05105d864ddae2ab5d5c8f2bf14c926c5fbf8020c9a415",
-  "translationLanguage": "zh-Hans",
-  "uiLanguage": "zh-Hans",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "zh-Hans",
-    "film": "compare",
-    "source": "en-US",
-    "target": "zh-Hans",
-    "actualTranslationText": "天文学家\n你将需要黄铜钥匙。\n在旧望远镜旁边找它。",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/compare-final-01/compare-restored-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=英语",
       "       AXPopUpButton AXValue=中文"
-    ]
-  }
+    ],
+    "actualTranslationText" : "你找到了钥匙！ 门开着。",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-compare-03/compare-restored-ax.txt",
+    "evidenceSHA256" : "27b4aa4308ef32532a4277138fc9bd21185d405f7599e6102d383412c0b28c7c",
+    "film" : "compare",
+    "locale" : "zh-Hans",
+    "source" : "en-US",
+    "target" : "zh-Hans",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-compare-03/capture-demo.mov",
+  "cameraSHA256" : "62c35a2d8002f595662620fe269abf551296a248bff5092fe47e25f46f4eadc7",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "13.000000",
+    "height" : 1200,
+    "nb_read_frames" : "390",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "compare",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/zh-Hans/compare.mp4",
+  "movieSHA256" : "d26237b5b70b5aa476730c23f1af6479ccb448f2ef135054d53e482ded33c042",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "13.000000",
+    "height" : 1200,
+    "nb_read_frames" : "390",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/zh-Hans/compare.jpg",
+  "posterSHA256" : "ea52dea74339f268db07336747a6b40ebc1984412e1443310a46df0abfae30c8",
+  "posterSeconds" : 6.7449,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/zh-Hans/compare.timeline.json",
+  "presentationTimelineSHA256" : "5b767d3a66c37b17ce5a6b41a776994faeae78aee9174dd07576e8fd700df3fa",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 13,
+    "error" : null,
+    "frames" : 390,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 390,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/zh-Hans-compare-03/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英语",
+        "       AXPopUpButton AXValue=中文"
+      ],
+      "actualTranslationText" : "你找到了钥匙！ 门开着。",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-compare-03/compare-restored-ax.txt",
+      "evidenceSHA256" : "27b4aa4308ef32532a4277138fc9bd21185d405f7599e6102d383412c0b28c7c",
+      "film" : "compare",
+      "locale" : "zh-Hans",
+      "source" : "en-US",
+      "target" : "zh-Hans",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-compare-03",
+    "film" : "compare",
+    "hashes" : {
+      "capture-demo.json" : "54fddd438677a016d2df4f47832da47bfb4df2cd07349e393a9d796cfc932922",
+      "capture-demo.mov" : "62c35a2d8002f595662620fe269abf551296a248bff5092fe47e25f46f4eadc7",
+      "capture-demo.ready.json" : "31373243ded67117a0bf7ca589ffe8749763a650f49de162bb093a0b612429f4",
+      "compare-restored-ax.txt" : "27b4aa4308ef32532a4277138fc9bd21185d405f7599e6102d383412c0b28c7c",
+      "presentation.json" : "5b767d3a66c37b17ce5a6b41a776994faeae78aee9174dd07576e8fd700df3fa",
+      "scene.json" : "27ca99cae2a64a54cfbdb9a2b34cf829740bd8c09586dfee392058ceedf7a2b1"
+    },
+    "locale" : "zh-Hans",
+    "posterSeconds" : 6.7449,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/zh-Hans/compare.ass",
+  "subtitlesSHA256" : "567b7bc07f89d52fbc3bb247361f6fa30a567685b01bbffde14ecdd54551be13",
+  "translationLanguage" : "zh-Hans",
+  "uiLanguage" : "zh-Hans",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

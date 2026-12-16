@@ -20,9 +20,9 @@ Select an area or window to translate the text on your screen. Capture it once t
 
 ## See SwiftyCrow in action
 
-[![Watch how to translate text in an image and paste it into a note](DemoLab/Edits/media/en/tour.jpg)](https://swiftycrow.pangmo5.dev/#demo-tour)
+[![Watch live translation update when a ferry changes piers](DemoLab/Edits/media/en/tour.jpg)](https://swiftycrow.pangmo5.dev/#demo-tour)
 
-Watch how to capture text in a travel guide and paste the translation into your notes. The videos below show how to copy a translated image, follow subtitles, read dialogue in a separate window, and translate vertical text.
+The last ferry has changed piers. Select the notice once, read the update and click the translated button to see the walking route. The demos below show a camera manual, a shared project table, video subtitles, game dialogue and a magazine with vertical text.
 
 ## Why SwiftyCrow?
 
@@ -45,6 +45,14 @@ Some text is hard to select, especially in images, videos, and app windows. Swif
 
 <br clear="right" />
 
+### Read a shared screen
+
+<a href="https://swiftycrow.pangmo5.dev/#demo-work"><img align="right" src="DemoLab/Edits/media/en/work.jpg" width="160" alt="" /></a>
+
+- **Capture the table.** In a meeting, select the shared document even if you can’t select its text. Check each task, team and status in the same row.
+
+<br clear="right" />
+
 ### Follow changing content
 
 <a href="https://swiftycrow.pangmo5.dev/#demo-live"><img align="right" src="DemoLab/Edits/media/en/live.jpg" width="160" alt="" /></a>
@@ -61,7 +69,7 @@ Some text is hard to select, especially in images, videos, and app windows. Swif
 <a href="https://swiftycrow.pangmo5.dev/#demo-compare"><img align="right" src="DemoLab/Edits/media/en/compare.jpg" width="160" alt="" /></a>
 
 - **Choose where to read.** Show the translation over the original text or in a separate window.
-- **Compare side by side.** Keep the original visible and read each new translation in the same window beside it.
+- **Read game dialogue side by side.** Keep the game visible while the translation updates in a separate window. The demo uses a custom shortcut (⌃⌥M) set in Settings → Shortcuts.
 
 <br clear="right" />
 
@@ -71,7 +79,7 @@ Some text is hard to select, especially in images, videos, and app windows. Swif
 
 - **Reading order.** SwiftyCrow reads vertical Japanese and Chinese text and multi-column pages in sequence.
 - **Page structure.** SwiftyCrow distinguishes headings, paragraphs, captions, and sidebars.
-- **Copy the original.** Paste recognized text into your notes without typing it out.
+- **Copy the original.** Paste a passage from the magazine into your notes. Vertical columns are copied in their original reading order.
 
 <br clear="right" />
 

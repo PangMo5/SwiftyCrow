@@ -1,58 +1,57 @@
 {
-  "captureEpochUptimeNanoseconds" : 25353334885083,
-  "durationSeconds" : 20.899999999999999,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "tour",
+  "style": "story",
+  "uiLanguage": "ko",
+  "durationSeconds": 15.933333333,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 863687318041,
+  "events": [
     {
-      "end" : 20.899999999999999,
-      "id" : "tour.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "tour.chapter",
+      "start": 0,
+      "end": 15.933333
     },
     {
-      "end" : 2.4191877080011182,
-      "id" : "tour.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 11.660605541997938,
-      "id" : "tour.capture",
-      "start" : 2.4191877080011182,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.523476,
+      "end": 2.832986
     },
     {
-      "end" : 14.066125041998021,
-      "id" : "tour.copy",
-      "start" : 11.660605541997938,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.select",
+      "start": 2.9,
+      "end": 5.796517,
+      "highlight": "한 번만"
     },
     {
-      "end" : 20.899999999999999,
-      "id" : "tour.paste",
-      "start" : 14.066125041998021,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.changed",
+      "start": 5.876517,
+      "end": 9.177363,
+      "highlight": "자동으로"
     },
     {
-      "chord" : "cmd - 0",
-      "end" : 10.819933916998707,
-      "start" : 8.819933916998707,
-      "track" : "keys"
+      "track": "caption",
+      "id": "tour.click",
+      "start": 9.252363,
+      "end": 12.078577,
+      "highlight": "‘서쪽 부두’"
     },
     {
-      "chord" : "cmd - t",
-      "end" : 13.661386249998031,
-      "start" : 11.661386249998031,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - v",
-      "end" : 16.577899916999741,
-      "start" : 14.577899916999741,
-      "track" : "keys"
+      "track": "caption",
+      "id": "tour.private",
+      "start": 12.238577,
+      "end": 15.853333,
+      "highlight": "내 Mac에서"
     }
-  ],
-  "film" : "tour",
-  "scenariosSHA256" : "3a04472031dc9e23bf75c9e217a53f88702304ad5550e8ac3d16701d5de5a7df",
-  "schemaVersion" : 1,
-  "uiLanguage" : "ko"
+  ]
 }

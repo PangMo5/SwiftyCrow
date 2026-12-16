@@ -1,52 +1,56 @@
 {
-  "captureEpochUptimeNanoseconds" : 2534515493250,
-  "durationSeconds" : 28.866666666,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "compare",
+  "style": "story",
+  "uiLanguage": "en",
+  "durationSeconds": 13.1,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 4108658688916,
+  "events": [
     {
-      "end" : 28.866666666,
-      "id" : "compare.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "compare.chapter",
+      "start": 0,
+      "end": 13.1
     },
     {
-      "end" : 2.4326032079998186,
-      "id" : "compare.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 9.4405387910001082,
-      "id" : "compare.select",
-      "start" : 2.4326032079998186,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.542852,
+      "end": 2.685271
     },
     {
-      "end" : 15.247938666000209,
-      "id" : "compare.separate",
-      "start" : 9.4405387910001082,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.separate",
+      "start": 2.9,
+      "end": 5.810134,
+      "highlight": "separate window"
     },
     {
-      "end" : 19.075213458000235,
-      "id" : "compare.next",
-      "start" : 15.247938666000209,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "ctrl + alt - m",
+      "start": 4.576039,
+      "end": 6.406039
     },
     {
-      "end" : 23.417500583000219,
-      "id" : "compare.hide",
-      "start" : 19.075213458000235,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.clue",
+      "start": 5.880134,
+      "end": 8.589448,
+      "highlight": "telescope"
     },
     {
-      "end" : 28.866666666,
-      "id" : "compare.recall",
-      "start" : 23.417500583000219,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.next",
+      "start": 10.088467,
+      "end": 13.02,
+      "highlight": "same window"
     }
-  ],
-  "film" : "compare",
-  "scenariosSHA256" : "598e8f2cc3ad963a91f03a86a82cf41d10912c1661ebcbed9659a0e28d651257",
-  "schemaVersion" : 1,
-  "uiLanguage" : "en"
+  ]
 }

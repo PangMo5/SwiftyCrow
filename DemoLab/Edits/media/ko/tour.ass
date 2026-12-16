@@ -15,16 +15,10 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:20.90,Chapter,,0,0,0,,{\fad(100,100)}화면 속 글자 번역하기
-Dialogue: 0,0:00:00.00,0:00:02.42,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.42,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}이미지 속 글을 복사하고 싶다면?
-Dialogue: 0,0:00:02.42,0:00:11.66,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:02.42,0:00:11.66,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}읽고 싶은 부분을 드래그하세요.
-Dialogue: 1,0:00:02.42,0:00:11.66,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}이미지 속 글을 한국어로 읽을 수 있어요.
-Dialogue: 0,0:00:11.66,0:00:14.07,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:11.66,0:00:14.07,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}번역문만 복사하세요.
-Dialogue: 0,0:00:14.07,0:00:20.90,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:14.07,0:00:20.90,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}여행 메모에 붙여 넣으면 끝이에요.
-Dialogue: 1,0:00:08.82,0:00:10.82,Keys,,0,0,0,,{\fad(100,100)}⌘0
-Dialogue: 1,0:00:11.66,0:00:13.66,Keys,,0,0,0,,{\fad(100,100)}⌘T
-Dialogue: 1,0:00:14.58,0:00:16.58,Keys,,0,0,0,,{\fad(100,100)}⌘V
+Dialogue: 1,0:00:00.00,0:00:15.93,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   실시간 번역
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}마지막 배, 어디서 타지?
+Dialogue: 1,0:00:00.52,0:00:02.83,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘2
+Dialogue: 1,0:00:02.90,0:00:05.80,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}번역할 부분을 {\1c&H82D1FF&}한 번만{\1c&HF8FEFE&} 선택하세요.
+Dialogue: 1,0:00:05.88,0:00:09.18,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}바뀐 내용도 {\1c&H82D1FF&}자동으로{\1c&HF8FEFE&} 번역돼요.
+Dialogue: 1,0:00:09.25,0:00:12.08,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}번역을 켠 채로 {\1c&H82D1FF&}‘서쪽 부두’{\1c&HF8FEFE&}를 눌러 보세요.
+Dialogue: 1,0:00:12.24,0:00:15.85,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}글자 인식부터 번역까지 {\1c&H82D1FF&}내 Mac에서{\1c&HF8FEFE&} 처리해요.

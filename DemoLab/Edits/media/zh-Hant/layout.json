@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/layout-final-01/capture-demo.mov",
-  "cameraSHA256": "274fd2d3b89f3aa0a182b1cc4d56c2147256cd50f997850788602924c52a2357",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "23.200000",
-    "height": 1200,
-    "nb_read_frames": "696",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "layout",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/zh-Hant/layout.mp4",
-  "movieSHA256": "145c61aa4f291de4283cfae329f7814c29cb553272423881c8a8b0b6927bf9ac",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "23.200000",
-    "height": 1200,
-    "nb_read_frames": "696",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/zh-Hant/layout.jpg",
-  "posterSHA256": "b1b41fd2a4a0f6954ad3cda52a3c48a4436fccd72ef15ae1188c2d29376f1b11",
-  "posterSeconds": 14,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/zh-Hant/layout.timeline.json",
-  "presentationTimelineSHA256": "e0a95d8590d02e1e25742535af9f7c8a16e6ceeda90aca7dc8a011c1cd398fbb",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 23.2,
-    "error": null,
-    "frames": 696,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 696,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/zh-Hant/layout-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "ja-JP",
-  "subtitles": "DemoLab/Edits/media/zh-Hant/layout.ass",
-  "subtitlesSHA256": "19d3b2f2eedb525adafc7ed14b025959e7b72ca591b4c0be22bb08e8f3054a9c",
-  "translationLanguage": "zh-Hant",
-  "uiLanguage": "zh-Hant",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "zh-Hant",
-    "film": "layout",
-    "source": "ja-JP",
-    "target": "zh-Hant",
-    "actualTranslationText": "在街上散步\n週末的小旅行\n河邊殘留著的舊書店的風景。\n散步的備忘錄\n從車站到河邊，悠閒地15分鐘。\n走在雨後的街道上，老書店的窗戶裡看到了燈光。 店主準備了熱茶，聽了旅行的故事。 回去的路上過了河邊的橋。 安靜的水面映照著傍晚的天空。 橋的對面有一家小咖啡店。 在靠窗的座位上展開地圖，決定接下來要走的路。 不著急走的話，平常的小鎮也有新的發現。\n文章和照片：編輯部",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/layout-final-01/layout-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=日文",
       "       AXPopUpButton AXValue=中文（台灣）"
-    ]
-  }
+    ],
+    "actualTranslationText" : "河邊的書店\n我進了書店。\n舊書店的窗戶亮起了燈。\n在雨後的河邊散步。",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-layout-02/layout-translated-ax.txt",
+    "evidenceSHA256" : "5700462662cd82d6a1b90909c53611b910d987cd7ab347cbaf3b7a6e5001653e",
+    "film" : "layout",
+    "locale" : "zh-Hant",
+    "source" : "ja-JP",
+    "target" : "zh-Hant",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-layout-02/capture-demo.mov",
+  "cameraSHA256" : "1bd0b45b3b334e06059a9db84d232a74941dc4d2819e981c3b3ed2d509f55c05",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "14.266667",
+    "height" : 1200,
+    "nb_read_frames" : "428",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "layout",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/zh-Hant/layout.mp4",
+  "movieSHA256" : "7d50912bb6514e076ed6b3134d54d97cb1d7d30c9d3f14e0a748646f4a7d2854",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "14.266667",
+    "height" : 1200,
+    "nb_read_frames" : "428",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/zh-Hant/layout.jpg",
+  "posterSHA256" : "1063489df3dd3ee17b17753edd05eeb8b1c95fa2a8a251a69b4270283b90e4ff",
+  "posterSeconds" : 5.9131,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/zh-Hant/layout.timeline.json",
+  "presentationTimelineSHA256" : "6758e392a9d45c7d5a0000be0480b3cff64b176445d836ba0e5a53bcf1360f19",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 14.266666666,
+    "error" : null,
+    "frames" : 428,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 428,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/zh-Hant-layout-02/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=日文",
+        "       AXPopUpButton AXValue=中文（台灣）"
+      ],
+      "actualTranslationText" : "河邊的書店\n我進了書店。\n舊書店的窗戶亮起了燈。\n在雨後的河邊散步。",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-layout-02/layout-translated-ax.txt",
+      "evidenceSHA256" : "5700462662cd82d6a1b90909c53611b910d987cd7ab347cbaf3b7a6e5001653e",
+      "film" : "layout",
+      "locale" : "zh-Hant",
+      "source" : "ja-JP",
+      "target" : "zh-Hant",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-layout-02",
+    "film" : "layout",
+    "hashes" : {
+      "capture-demo.json" : "3c04546e76fbd337443fc8b830f2adb308e5c0727d8927651ec06b4d193f8cd8",
+      "capture-demo.mov" : "1bd0b45b3b334e06059a9db84d232a74941dc4d2819e981c3b3ed2d509f55c05",
+      "capture-demo.ready.json" : "4b6f4d5d5ec11f81c7920a914cdfb5e33920e62ddc98c3991cedb2b4adc09032",
+      "layout-translated-ax.txt" : "5700462662cd82d6a1b90909c53611b910d987cd7ab347cbaf3b7a6e5001653e",
+      "presentation.json" : "6758e392a9d45c7d5a0000be0480b3cff64b176445d836ba0e5a53bcf1360f19",
+      "scene.json" : "2ae7abf172ab5c4f01cf986db5f5b87ed706a72ec5793cbf4cccc2c30075cf48"
+    },
+    "locale" : "zh-Hant",
+    "posterSeconds" : 5.9131,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "ja-JP",
+  "subtitles" : "DemoLab/Edits/media/zh-Hant/layout.ass",
+  "subtitlesSHA256" : "d98ff4f62709884165fb728650451801a5fb11e74a8a05c950f01eab52f89389",
+  "translationLanguage" : "zh-Hant",
+  "uiLanguage" : "zh-Hant",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

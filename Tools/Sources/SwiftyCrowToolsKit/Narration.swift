@@ -215,6 +215,13 @@ struct FilmNarration {
       "[Events]",
       "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    if timeline["style"].str == "story" {
+      try require(width == 1920 && height == 1200, "Expected a full-size story frame")
+      for event in events {
+        output.append(try StoryTitles.Card(event: event, locale: locale, strings: strings).dialogue)
+      }
+      return output.joined(separator: "\n") + "\n"
+    }
     for event in events {
       let track = event["track"].str
       if track == "caption" {

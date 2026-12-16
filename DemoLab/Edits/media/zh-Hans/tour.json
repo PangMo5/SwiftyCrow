@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/tour-final-01/capture-demo.mov",
-  "cameraSHA256": "7666ec39185bbf1d0a1f5c22f52a7ab39f2fac4607fad16ef719d71b62c70e4a",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.800000",
-    "height": 1200,
-    "nb_read_frames": "624",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "tour",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/zh-Hans/tour.mp4",
-  "movieSHA256": "d4d47cbdd2b2c4cb7b63d738d7fae1f5e9b9bec5401e6eb3234a2518e1fa60be",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.800000",
-    "height": 1200,
-    "nb_read_frames": "624",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/zh-Hans/tour.jpg",
-  "posterSHA256": "2ce768159a60f37c61e7d417b5c048d2cb58817ad1609d6e4eae21e39f6e44b0",
-  "posterSeconds": 10,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/zh-Hans/tour.timeline.json",
-  "presentationTimelineSHA256": "801d2acfa049ade5c0d0548fc9db70f438fad245dcf26872c93ec80d410a0607",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.8,
-    "error": null,
-    "frames": 624,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 624,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/zh-Hans/tour-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/zh-Hans/tour.ass",
-  "subtitlesSHA256": "9fb566f66f0fa3fbb6524feb466ac4f3166c009473704fad0bf5122818966b1d",
-  "translationLanguage": "zh-Hans",
-  "uiLanguage": "zh-Hans",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "zh-Hans",
-    "film": "tour",
-    "source": "en-US",
-    "target": "zh-Hans",
-    "actualTranslationText": "计划你的访问\n灯塔在中午开放。\n从东码头乘坐渡轮。\n最后一艘回程船六点出发。",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/tour-final-01/capture-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=英语",
       "       AXPopUpButton AXValue=中文"
-    ]
-  }
+    ],
+    "actualTranslationText" : "最后一艘渡轮\n渡船从东码头出发。\n西码头\n东码头",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-tour-01/capture-translated-ax.txt",
+    "evidenceSHA256" : "a95372672c749acebb5b9effee521206d3971627d1b6af4a17964de81cc1d689",
+    "film" : "tour",
+    "locale" : "zh-Hans",
+    "source" : "en-US",
+    "target" : "zh-Hans",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-tour-01/capture-demo.mov",
+  "cameraSHA256" : "3320821a77ca8428f49ee78c10f5f1b5521d8d27893546625f693a33326b80a1",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "16.266667",
+    "height" : 1200,
+    "nb_read_frames" : "488",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "tour",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/zh-Hans/tour.mp4",
+  "movieSHA256" : "cd49b34ac0f75f1b7c02ba5a834b359bd1c513a1fbe8a28c1b56d2296fdae0f0",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "16.266667",
+    "height" : 1200,
+    "nb_read_frames" : "488",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/zh-Hans/tour.jpg",
+  "posterSHA256" : "c8e3318b72d9c433f1a01f994b1ec929bb853cdc51239db3db007e2d98a9c33e",
+  "posterSeconds" : 8.8945,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/zh-Hans/tour.timeline.json",
+  "presentationTimelineSHA256" : "58a5958bf2bd8b44a403331a822ecc199b65c5cf6fe0ed71c231a75adf556643",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 16.266666666,
+    "error" : null,
+    "frames" : 488,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 488,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/zh-Hans-tour-01/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英语",
+        "       AXPopUpButton AXValue=中文"
+      ],
+      "actualTranslationText" : "最后一艘渡轮\n渡船从东码头出发。\n西码头\n东码头",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-tour-01/capture-translated-ax.txt",
+      "evidenceSHA256" : "a95372672c749acebb5b9effee521206d3971627d1b6af4a17964de81cc1d689",
+      "film" : "tour",
+      "locale" : "zh-Hans",
+      "source" : "en-US",
+      "target" : "zh-Hans",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-tour-01",
+    "film" : "tour",
+    "hashes" : {
+      "capture-demo.json" : "ec57a47912a9490ba87674f2468e53b95fad5de73164fe35f248ccccaf05335a",
+      "capture-demo.mov" : "3320821a77ca8428f49ee78c10f5f1b5521d8d27893546625f693a33326b80a1",
+      "capture-demo.ready.json" : "ecb8e64ea4cf158dff8a09234bb04cd61a04824caffe6f645bf071fd1c476072",
+      "capture-translated-ax.txt" : "a95372672c749acebb5b9effee521206d3971627d1b6af4a17964de81cc1d689",
+      "presentation.json" : "58a5958bf2bd8b44a403331a822ecc199b65c5cf6fe0ed71c231a75adf556643",
+      "scene.json" : "220216bef92e006a74019e71dc237b69d173b7b564b65f440d6dc5828253367b"
+    },
+    "locale" : "zh-Hans",
+    "posterSeconds" : 8.8945,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/zh-Hans/tour.ass",
+  "subtitlesSHA256" : "5867a2b2f6a4b965b2866af6d1c74b6b8adf8817f76ad1f37892f743536bb5d6",
+  "translationLanguage" : "zh-Hans",
+  "uiLanguage" : "zh-Hans",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

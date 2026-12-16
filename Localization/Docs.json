@@ -13,13 +13,6 @@
     "zh-Hans": "**按需选择** 翻译当前画面时用截图翻译。要阅读不断更新的内容，就用实时翻译。",
     "zh-Hant": "**依需求選擇** 翻譯目前的畫面時用擷取翻譯。想閱讀不斷更新的內容，就用即時翻譯。"
   },
-  "01e5cf9fc09a016d": {
-    "en": "[![Watch how to translate text in an image and paste it into a note]({0})]({1})",
-    "ja": "[![画像内の文字を翻訳してメモに貼り付ける手順を見る]({0})]({1})",
-    "ko": "[![이미지 속 글을 번역해 메모에 붙여 넣는 방법 보기]({0})]({1})",
-    "zh-Hans": "[![观看如何翻译图片中的文字并将译文粘贴到笔记里]({0})]({1})",
-    "zh-Hant": "[![觀看如何翻譯圖片中的文字並將譯文貼到筆記裡]({0})]({1})"
-  },
   "02f4856547ab6495": {
     "en": "Check the status next to each language you need.",
     "ja": "使いたい言語の横にあるボタンや進行状況を確認します。",
@@ -138,6 +131,13 @@
     "ko": "{0}에 지정된 Xcode 27.2를 사용해요. mise는 시스템 전체의 Xcode 설정을 바꾸지 않고 이 프로젝트에만 {1}를 설정해요. 셸에서 mise가 자동으로 실행되지 않으면 {2} 형식으로 명령을 실행하세요. 선택한 Xcode의 SDK로 빌드하며 최소 지원 버전은 macOS 26.0이에요.",
     "zh-Hans": "项目使用 {0} 指定的 Xcode 27.2。mise 只为此项目设置 {1}，不会改变系统默认的 Xcode。如果 shell 没有自动启用 mise，请使用 {2}。构建时使用所选 Xcode 附带的 SDK，应用最低支持 macOS 26.0。",
     "zh-Hant": "專案使用 {0} 指定的 Xcode 27.2。mise 只為這個專案設定 {1}，不會更改系統預設的 Xcode。若 shell 未自動啟用 mise，請使用 {2}。建置時使用所選 Xcode 隨附的 SDK，App 最低支援 macOS 26.0。"
+  },
+  "0da47961f07e7f13": {
+    "en": "Fixed the order of copied text when a vertical passage is recognized as separate columns. The original and its translation now follow the reading order of the source.",
+    "ja": "縦書きの本文が複数の列に分かれて認識されたときに、コピーする順番が入れ替わる問題を修正しました。原文も訳文も、原文の読み順でコピーされます。",
+    "ko": "세로쓰기 본문을 여러 열로 나누어 인식했을 때 복사 순서가 뒤바뀌던 문제를 해결했어요. 원문과 번역문 모두 원문을 읽는 순서대로 복사돼요.",
+    "zh-Hans": "修复了竖排文字被识别为多个独立列时复制顺序错乱的问题。原文和译文都会按原文的阅读顺序复制。",
+    "zh-Hant": "修正了直排文字分欄辨識時，複製順序可能錯亂的問題。原文和譯文都會依照原文的閱讀順序複製。"
   },
   "0e8b0a4f6cedc2e6": {
     "en": "2.11.0 (Unreleased)",
@@ -580,6 +580,13 @@
     "zh-Hans": "性能",
     "zh-Hant": "效能"
   },
+  "446d9fba2c5942b8": {
+    "en": "Replaced the website demos in all five languages. See a ferry notice change, copy an illustrated manual, read a shared table, follow video subtitles, solve a puzzle and save a passage written vertically.",
+    "ja": "ウェブサイトのデモを5言語ですべて撮り直しました。フェリーの乗り場変更、図解入りの説明書、共有画面の表、動画の字幕、ゲームのセリフ、雑誌の縦書きなど、6つの場面で使い方を紹介します。",
+    "ko": "웹사이트의 데모 영상을 다섯 언어로 새로 찍었어요. 배 타는 곳이 바뀌었다는 안내부터 카메라 설명서, 회의 중 공유된 표, 영상 자막, 게임 대사, 세로로 쓴 잡지 본문까지 여섯 가지 예를 볼 수 있어요.",
+    "zh-Hans": "重新录制了网站上全部五种语言的演示视频。看看如何翻译渡轮登船码头变更通知、图文说明书、共享屏幕上的表格、视频字幕、游戏对白和杂志里的竖排文字。",
+    "zh-Hant": "以五種語言重新錄製了網站上的所有示範影片。看看如何翻譯渡輪乘船處變更公告、圖文說明書、共享畫面中的表格、影片字幕、遊戲對白和雜誌裡的直排文字。"
+  },
   "44d5069e17943ae5": {
     "en": "**Single TOML config:** The config is stored at {0} and stays two-way synced with the in-app Settings.",
     "ja": "**1つのTOML設定** 設定は{0}に保存され、アプリ内の設定と相互に同期します。",
@@ -649,6 +656,13 @@
     "ko": "SwiftyCrow는 Mac에서 글자를 인식하고 번역해요. **설정 → 번역**에서 고른 번역 방식에 따라 준비할 모델이 달라요.",
     "zh-Hans": "SwiftyCrow 在 Mac 上识别和翻译文字。需要哪些模型，取决于你在“**设置**”→“**翻译**”中选择的翻译模式。",
     "zh-Hant": "SwiftyCrow 會在 Mac 上辨識並翻譯文字。需要哪些模型，取決於你在「**設定**」→「**翻譯**」中選擇的翻譯模式。"
+  },
+  "4a5c7151796cd8fc": {
+    "en": "Read a shared screen",
+    "ja": "共有画面の表を読む",
+    "ko": "공유 화면 속 표 읽기",
+    "zh-Hans": "阅读共享屏幕上的表格",
+    "zh-Hant": "閱讀共享畫面上的表格"
   },
   "4a61f43dce275696": {
     "en": "**Automatic updates:** Sparkle now starts correctly because the public key is included in the build.",
@@ -1217,6 +1231,13 @@
     "zh-Hans": "重新启动 SwiftyCrow 后再试。",
     "zh-Hant": "重新啟動 SwiftyCrow 後再試。"
   },
+  "8bcb2e4b1f511a2e": {
+    "en": "**Copy the original.** Paste a passage from the magazine into your notes. Vertical columns are copied in their original reading order.",
+    "ja": "**原文をコピー** 雑誌で気になった一節をメモに貼り付けられます。縦書きの文章も、読み順どおりにコピーできます。",
+    "ko": "**원문 복사** 잡지에서 마음에 드는 구절을 복사해 메모에 붙여 넣으세요. 세로로 쓴 일본어도 오른쪽 열부터 읽는 순서대로 옮겨져요.",
+    "zh-Hans": "**复制原文** 把杂志中的段落粘贴到笔记中。竖排文字也会按原来的阅读顺序复制。",
+    "zh-Hant": "**複製原文** 將雜誌中的段落貼到筆記。直排文字也會依照原來的閱讀順序複製。"
+  },
   "8d59829c1e15afe1": {
     "en": "Usage",
     "ja": "使い方",
@@ -1272,13 +1293,6 @@
     "ko": "**자동 실행과 업데이트** 로그인할 때 앱을 실행할지, 얼마나 자주 업데이트를 확인할지 정할 수 있어요.",
     "zh-Hans": "**启动和更新** 可以设置是否在登录时启动，并选择自动检查更新的频率。",
     "zh-Hant": "**啟動與更新** 可以設定是否在登入時啟動，並選擇自動檢查更新的頻率。"
-  },
-  "948ecb10f0d0b54c": {
-    "en": "**Copy the original.** Paste recognized text into your notes without typing it out.",
-    "ja": "**原文をコピー** 読み取った文字をそのままメモに貼り付けられるので、書き写す手間が省けます。",
-    "ko": "**원문 복사** 직접 옮겨 적지 않아도 인식한 글자를 복사해 메모에 붙여 넣을 수 있어요.",
-    "zh-Hans": "**复制原文** 将识别出的文字直接复制到笔记里，无需手动输入。",
-    "zh-Hant": "**複製原文** 將辨識出的文字直接複製到筆記裡，不必逐字輸入。"
   },
   "955602605d1000a2": {
     "en": "Copy the original text",
@@ -1399,13 +1413,6 @@
     "zh-Hans": "**SwiftyCrow 改用 AGPL-3.0-only** 本版本将当前项目代码从 MPL-2.0 转为 GNU Affero General Public License v3。此前 README 和语言模型指南的贡献仍保留所标注的双许可证，发布包现已包含确切的第三方许可证和源码修订信息。",
     "zh-Hant": "**SwiftyCrow 改用 AGPL-3.0-only** 此版本將目前專案程式碼從 MPL-2.0 改為 GNU Affero General Public License v3。先前 README 與語言模型指南的貢獻仍保留標示的雙重授權，發布套件現已包含確切的第三方授權條款與原始碼修訂資訊。"
   },
-  "9edb921049628069": {
-    "en": "**Compare side by side.** Keep the original visible and read each new translation in the same window beside it.",
-    "ja": "**原文と見比べる** 元のアプリの横に翻訳ウインドウを置くと、原文を隠さずに読めます。新しい訳文も同じウインドウに表示されます。",
-    "ko": "**원문과 나란히 보기** 원래 앱 옆에 별도 창을 띄우면 화면을 가리지 않고 읽을 수 있어요. 새 번역문도 같은 창에 표시돼요.",
-    "zh-Hans": "**对照原文阅读** 将翻译窗口放在原应用旁边，就不会遮挡原文。新译文也会出现在同一窗口。",
-    "zh-Hant": "**對照原文閱讀** 把翻譯視窗放在原來的 App 旁邊，就不會遮住原文。新的譯文也會出現在同一個視窗。"
-  },
   "a055be73cd9e0eb2": {
     "en": "The languages you can translate depend on the selected mode and which models are ready.",
     "ja": "翻訳方式によって、対応する言語の組み合わせは異なります。必要なモデルがまだダウンロードされていない場合もあります。",
@@ -1413,12 +1420,26 @@
     "zh-Hans": "不同模式支持的语言组合可能不同，也可能是还没下载所需的模型。",
     "zh-Hant": "各種翻譯模式支援的語言組合可能不同，也可能是還沒下載所需的模型。"
   },
+  "a13c92ff98a8bb6e": {
+    "en": "The last ferry has changed piers. Select the notice once, read the update and click the translated button to see the walking route. The demos below show a camera manual, a shared project table, video subtitles, game dialogue and a magazine with vertical text.",
+    "ja": "最終便の乗り場が変わりました。案内板の範囲を一度選んで変更内容を読み、翻訳されたボタンをクリックして徒歩ルートを確認します。下の動画では、カメラの説明書、会議の共有画面にある表、動画の字幕、ゲームのセリフ、縦書きの雑誌を翻訳します。",
+    "ko": "마지막 배가 출발하는 부두가 바뀌었어요. 안내판을 한 번만 선택하면 변경된 내용도 자동으로 번역돼요. 번역된 ‘서쪽 부두’ 버튼을 눌러 걸어가는 길을 확인해 보세요.",
+    "zh-Hans": "末班渡轮换了码头。选取一次通知区域，读完更新后的通知，直接点按翻译后的按钮查看步行路线。下方视频还展示了如何翻译相机说明书、会议中共享的表格、视频字幕、游戏对白和竖排杂志。",
+    "zh-Hant": "最後一班渡輪改在另一個碼頭登船。選取一次公告範圍，讀完更新後的公告，直接點按翻譯後的按鈕查看步行路線。下方影片還示範如何翻譯相機說明書、會議中共享的表格、影片字幕、遊戲對白和直排雜誌。"
+  },
   "a1e38614e00bb6f5": {
     "en": "This guide describes the {0} branch. For an earlier release, open this file under the corresponding [release tag]({1}).",
     "ja": "このガイドは{0}ブランチの内容に基づいています。お使いのバージョンの設定を確認するには、対応する[リリースタグ]({1})からこのファイルを開いてください。",
     "ko": "이 문서는 {0} 브랜치를 기준으로 작성했어요. 설치한 버전의 설정을 확인하려면 [릴리스 태그 목록]({1})에서 해당 버전을 선택한 뒤 이 파일을 여세요.",
     "zh-Hans": "本指南以 {0} 分支为准。要查看已发布版本的配置，请在[版本标签列表]({1})中选取对应版本，再打开此文件。",
     "zh-Hant": "這份指南以 {0} 分支為準。若要查看已發布版本的設定，請從[版本標籤清單]({1})選擇對應版本，再開啟這份檔案。"
+  },
+  "a2e74539e8766f8c": {
+    "en": "**Read game dialogue side by side.** Keep the game visible while the translation updates in a separate window. The demo uses a custom shortcut (⌃⌥M) set in Settings → Shortcuts.",
+    "ja": "**ゲーム画面の横でセリフを読む** ゲームを隠さずに、隣のウインドウで新しい訳文を読めます。動画では「設定」→「ショートカット」で割り当てた⌃⌥Mで表示を切り替えています。",
+    "ko": "**게임 대사를 별도 창에서 읽기** 게임 화면을 가리지 않고 옆에 띄운 창에서 새 대사를 바로 읽을 수 있어요. 영상에서는 설정 → 단축키에서 직접 지정한 ⌃⌥M으로 표시 방식을 바꿨어요.",
+    "zh-Hans": "**在游戏旁边阅读对白** 译文会在独立窗口中更新，不会挡住游戏画面。演示使用了在“设置”→“快捷键”中自定义的快捷键 ⌃⌥M。",
+    "zh-Hant": "**在遊戲旁閱讀對白** 譯文會在獨立視窗中更新，不會擋住遊戲畫面。示範使用了在「設定」→「快速鍵」中自訂的快速鍵 ⌃⌥M。"
   },
   "a3a78956be5ec4af": {
     "en": "Choose **Live translation** and select an area or window. Click the same button to change the selection. Click **LIVE** to pause or resume, press {0} to copy the full translation, or click **×** to close.",
@@ -1531,13 +1552,6 @@
     "ko": "의견 보내기",
     "zh-Hans": "反馈",
     "zh-Hant": "意見回饋"
-  },
-  "ab2353638261aa75": {
-    "en": "Watch how to capture text in a travel guide and paste the translation into your notes. The videos below show how to copy a translated image, follow subtitles, read dialogue in a separate window, and translate vertical text.",
-    "ja": "旅行案内の画像をキャプチャし、訳文をメモに貼り付ける手順を動画で紹介します。以下の動画では、翻訳した画像のコピー、字幕のライブ翻訳、ゲームのセリフを別のウインドウで読む方法、縦書きの翻訳を確認できます。",
-    "ko": "여행 안내 이미지에서 필요한 부분을 캡처해 번역문을 메모에 붙여 넣는 방법을 영상으로 확인하세요. 아래 기능별 영상에서는 번역된 이미지 복사, 실시간 자막 번역, 별도 창에서 게임 대사 읽기, 세로쓰기 번역을 볼 수 있어요.",
-    "zh-Hans": "观看如何截取旅行指南中的文字并将译文粘贴到笔记里。下方的视频还演示了如何复制翻译后的图片、实时翻译字幕、在独立窗口中阅读游戏对白，以及翻译竖排文字。",
-    "zh-Hant": "看看如何擷取旅遊指南中的文字，再將譯文貼到筆記裡。下方影片也會示範如何複製翻譯後的影像、即時翻譯字幕、在獨立視窗閱讀遊戲對白，以及翻譯直排文字。"
   },
   "ab5aead50a062b41": {
     "en": "If SwiftyCrow is unsure about several words or a line that mixes writing systems, it suggests comparing the translation with the original. It doesn’t correct spelling. Small, blurry, or compressed text and ambiguous terms can still lead to errors.",
@@ -2099,6 +2113,13 @@
     "zh-Hans": "Debug 构建使用 Apple Development 证书签名。将 {0} 设为证书名称或指纹。为 Debug 构建使用单独的套装 ID，并保持签名身份一致，有助于在重新构建后保留屏幕录制权限。将设置保存到 shell 配置文件或本地 {1} 文件中。",
     "zh-Hant": "Debug 版本使用 Apple Development 憑證簽署。將 {0} 設為憑證名稱或指紋。為 Debug 版本使用獨立的套件識別碼，並維持相同的簽署身分，有助於在重新建置後保留螢幕錄製權限。請將設定儲存到 shell 設定檔或本機的 {1} 檔案。"
   },
+  "e4eb1298d766e21e": {
+    "en": "[![Watch live translation update when a ferry changes piers]({0})]({1})",
+    "ja": "[![乗り場変更の案内をライブ翻訳する様子を見る]({0})]({1})",
+    "ko": "[![출발 부두가 바뀌면 실시간 번역이 어떻게 달라지는지 보기]({0})]({1})",
+    "zh-Hans": "[![观看实时翻译如何显示码头变更通知]({0})]({1})",
+    "zh-Hant": "[![觀看即時翻譯如何顯示碼頭變更公告]({0})]({1})"
+  },
   "e6f4994ff8fa6526": {
     "en": "**Modern macOS 26+ APIs:** Built for **macOS 26+** with the modern {0}, {1}, and direct {2} APIs.",
     "ja": "**macOS 26以降に対応** {0}と{1}を使い、{2}のAPIを直接呼び出しています。",
@@ -2133,6 +2154,13 @@
     "ko": "영역의 위치와 크기는 {0}에서 확인할 수 있어요.",
     "zh-Hans": "区域的位置和大小保存在 {0} 中。",
     "zh-Hant": "範圍的位置和大小儲存在 {0} 中。"
+  },
+  "ea36faccc190d640": {
+    "en": "**Capture the table.** In a meeting, select the shared document even if you can’t select its text. Check each task, team and status in the same row.",
+    "ja": "**表をキャプチャ** 会議で共有された資料の文字を選択できなくても、表を範囲選択して翻訳できます。タスク、担当チーム、進捗状況を同じ行で確認できます。",
+    "ko": "**표 캡처** 회의 중 공유된 화면에서 글자를 선택할 수 없어도 표가 보이는 영역을 캡처하면 돼요. 한 행에서 작업과 담당 팀, 진행 상태를 함께 확인하세요.",
+    "zh-Hans": "**截取表格** 会议中即使不能选中共享文档的文字，也可以截取表格。在同一行查看任务、负责团队和进度。",
+    "zh-Hant": "**擷取表格** 開會時，即使無法選取共享文件中的文字，也可以擷取表格。在同一列查看工作、負責團隊和進度。"
   },
   "eac34944c634cb9e": {
     "en": "**Closing the live overlay now really stops it:** Hiding the overlay only moved its windows offscreen, so their contents kept animating and burning CPU for as long as the app stayed open, and stale results could leak into the next capture. Both windows are released now.",

@@ -19,9 +19,9 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a id="see-swiftycrow-in-action"></a>
 ## SwiftyCrow 使用範例
 
-[![觀看如何翻譯圖片中的文字並將譯文貼到筆記裡](../../DemoLab/Edits/media/zh-Hant/tour.jpg)](https://swiftycrow.pangmo5.dev/zh-Hant/#demo-tour)
+[![觀看即時翻譯如何顯示碼頭變更公告](../../DemoLab/Edits/media/zh-Hant/tour.jpg)](https://swiftycrow.pangmo5.dev/zh-Hant/#demo-tour)
 
-看看如何擷取旅遊指南中的文字，再將譯文貼到筆記裡。下方影片也會示範如何複製翻譯後的影像、即時翻譯字幕、在獨立視窗閱讀遊戲對白，以及翻譯直排文字。
+最後一班渡輪改在另一個碼頭登船。選取一次公告範圍，讀完更新後的公告，直接點按翻譯後的按鈕查看步行路線。下方影片還示範如何翻譯相機說明書、會議中共享的表格、影片字幕、遊戲對白和直排雜誌。
 
 <a id="why-swiftycrow"></a>
 ## 什麼時候適合使用 SwiftyCrow？
@@ -47,6 +47,15 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 <br clear="right" />
 
+<a id="read-a-shared-screen"></a>
+### 閱讀共享畫面上的表格
+
+<a href="https://swiftycrow.pangmo5.dev/zh-Hant/#demo-work"><img align="right" src="../../DemoLab/Edits/media/zh-Hant/work.jpg" width="160" alt="" /></a>
+
+- **擷取表格** 開會時，即使無法選取共享文件中的文字，也可以擷取表格。在同一列查看工作、負責團隊和進度。
+
+<br clear="right" />
+
 <a id="follow-changing-content"></a>
 ### 即時翻譯
 
@@ -65,7 +74,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a href="https://swiftycrow.pangmo5.dev/zh-Hant/#demo-compare"><img align="right" src="../../DemoLab/Edits/media/zh-Hant/compare.jpg" width="160" alt="" /></a>
 
 - **選擇顯示位置** 可以將譯文顯示在原文上，也可以在獨立視窗中閱讀。
-- **對照原文閱讀** 把翻譯視窗放在原來的 App 旁邊，就不會遮住原文。新的譯文也會出現在同一個視窗。
+- **在遊戲旁閱讀對白** 譯文會在獨立視窗中更新，不會擋住遊戲畫面。示範使用了在「設定」→「快速鍵」中自訂的快速鍵 ⌃⌥M。
 
 <br clear="right" />
 
@@ -76,7 +85,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 - **閱讀順序：** 依閱讀順序辨識直排日文、中文和多欄文字。
 - **頁面結構** 分辨標題、內文、圖片說明和側欄文字。
-- **複製原文** 將辨識出的文字直接複製到筆記裡，不必逐字輸入。
+- **複製原文** 將雜誌中的段落貼到筆記。直排文字也會依照原來的閱讀順序複製。
 
 <br clear="right" />
 

@@ -15,17 +15,10 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:28.87,Chapter,,0,0,0,,{\fad(100,100)}Game dialogue in a separate window
-Dialogue: 0,0:00:00.00,0:00:02.43,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.43,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Want to see the whole scene?
-Dialogue: 0,0:00:02.43,0:00:09.44,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:02.43,0:00:09.44,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Select the dialogue area.
-Dialogue: 0,0:00:09.44,0:00:15.25,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:09.44,0:00:15.25,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Open the translation in a window beside the game.
-Dialogue: 0,0:00:15.25,0:00:19.08,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:15.25,0:00:19.08,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}The next line appears in the same window.
-Dialogue: 0,0:00:19.08,0:00:23.42,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:19.08,0:00:23.42,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Hide the translation to see just the game.
-Dialogue: 0,0:00:23.42,0:00:28.87,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:23.42,0:00:28.87,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}Show the translation again in the same spot.
-Dialogue: 1,0:00:23.42,0:00:28.87,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}There’s no need to select the area again.
+Dialogue: 1,0:00:00.00,0:00:13.10,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   Side by side
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}How do I keep the game in view?
+Dialogue: 1,0:00:00.54,0:00:02.69,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘2
+Dialogue: 1,0:00:02.90,0:00:05.81,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}Read the translation in a {\1c&H82D1FF&}separate window{\1c&HF8FEFE&}.
+Dialogue: 1,0:00:04.58,0:00:06.41,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⌃⌥M
+Dialogue: 1,0:00:05.88,0:00:08.59,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}The clue points to the {\1c&H82D1FF&}telescope{\1c&HF8FEFE&}.
+Dialogue: 1,0:00:10.09,0:00:13.02,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}The next line appears in the {\1c&H82D1FF&}same window{\1c&HF8FEFE&}.

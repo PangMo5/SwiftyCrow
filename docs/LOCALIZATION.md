@@ -163,8 +163,12 @@ The same terminology and writing rules apply outside the app.
   complete strings in the language selected for that recording. Captured sample
   text stays in its declared source language, independently of the app UI locale.
 - Set film titles and descriptions in `DemoLab/Localization/Films.json`.
+  Keep each title and surrounding page text aligned with the filmed outcome.
+  The 2.11 [story specification](../DemoLab/Scenarios/stories-2.11.json) covers
+  six recordings per locale, including the shared table in the capture gallery.
   Edit chapter titles and on-screen captions in `DemoLab/Localization/Narration.json`,
-  then re-export each affected movie and verify the review bundle. Prefer stable
+  update the highlighted words in the affected timelines, then re-export
+  each affected movie and verify the review bundle. Prefer stable
   accessibility identifiers when more than one control has the same label.
 - Record and validate each app language. Translated subtitles over English UI
   do not establish that a localized app was exercised.

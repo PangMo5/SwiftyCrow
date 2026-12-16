@@ -1,13 +1,10 @@
 # SwiftyCrow demo exports
 
-The site uses [review-bundle.json](review-bundle.json) and the files in
-[media/](media/). Each of the five page languages has five videos, with a
-poster, ASS captions, metadata and a narration timeline for each video.
-
-The current exports use revised captions over the original recordings. They
-preserve the recorded app interface, translation results, interactions and
-timing. When reviewing new wording, distinguish the captions added during
-export from labels visible in the recorded app.
+The site's [review bundle](review-bundle.json) contains six original recordings
+in each of five languages. Each [video](media/) has its own poster, subtitle
+track, export metadata and presentation timeline. The opening video and all
+five examples were recorded for 2.11. See the [recording review](../docs/STORIES-2.11-REVIEW.md)
+for the checks and the limits of the footage.
 
 ## Preview the current videos
 
@@ -22,9 +19,10 @@ swift run --package-path Tools swiftycrow-tools serve --output DerivedData/PageL
 
 Choose another port if 8765 is in use. The tools require FFmpeg and ffprobe.
 Open `/` for English, `/ko/` for Korean, `/ja/` for Japanese, `/zh-Hans/` for
-Simplified Chinese or `/zh-Hant/` for Traditional Chinese (Taiwan). The live
-translation gallery shows two examples, with side navigation on desktop and
-tabs on smaller screens.
+Simplified Chinese or `/zh-Hant/` for Traditional Chinese (Taiwan). The opening story is at `#demo-tour`.
+Capture pairs the camera manual with the meeting table. Live translation
+pairs the lecture with the puzzle. The magazine has its own section. Each
+example also has a direct link, such as `/ko/#demo-work`.
 
 ## Original 2.10.0 review
 

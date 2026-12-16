@@ -1,0 +1,231 @@
+{
+  "kind": "story-recording-specification",
+  "version": 1,
+  "resolution": [
+    1920,
+    1200
+  ],
+  "frameRate": 30,
+  "sourceFrame": [
+    180,
+    127,
+    1560,
+    936
+  ],
+  "coordinates": "Top-left, in display pixels",
+  "languages": "Localization/Films.json",
+  "recorder": "ScreenCaptureKit in the isolated macOS guest",
+  "engine": "Vision and Translation on the local host via QA transport",
+  "sources": {
+    "common.css": {
+      "path": "Fixtures/Stories/common.css",
+      "sha256": "5f61ba540837cbd47169b2794d6af3914931f2f5cd7c771ee460c1e58478f313"
+    },
+    "common.js": {
+      "path": "Fixtures/Stories/common.js",
+      "sha256": "7aff17a4396212fcd5a360524966e023bdea4e0eb40dbcecb41d29ce870fef25"
+    },
+    "harbor.html": {
+      "path": "Fixtures/Stories/harbor.html",
+      "sha256": "b66fd83a326a61abb0457fb8cc11b583a5cf345d5d49300be0fe72cd1da38b5f"
+    },
+    "harbor-ko.html": {
+      "generator": "Fixtures/Stories/HarborSource.swift",
+      "sourceLanguage": "ko",
+      "sha256": "bb2b0764d88e0bdb2868f4d9f7454e3db79b4e65a470c78fd5d0777cf83bd044"
+    },
+    "capture.html": {
+      "path": "Fixtures/Stories/capture.html",
+      "sha256": "7cc52de22131f0d44d4ee515bb5da0a177a7e3d69599c89da8c6bf3b355c86c0"
+    },
+    "live.html": {
+      "path": "Fixtures/Stories/live.html",
+      "sha256": "86d05ee6c1a29783079b968dab044d7d477887e72d498f2d36691274a683ed2b"
+    },
+    "sunlight-en.mp4": {
+      "generator": "Fixtures/Stories/Daylight.swift",
+      "sourceLanguage": "en",
+      "sha256": "94dd0b6ccfd3c3531e74b181c01b57f002255672def9a9a39d952c562def017c"
+    },
+    "sunlight-ko.mp4": {
+      "generator": "Fixtures/Stories/Daylight.swift",
+      "sourceLanguage": "ko",
+      "sha256": "6a4137b7be3cc1f03076059db3baab367d102d9bec4e383a68d9f587b0b07dcb"
+    },
+    "compare.html": {
+      "path": "Fixtures/Stories/compare.html",
+      "sha256": "7c2ed58b6734509f5a1d6264787cde08b383a93d7cb1b44fb737f12dc0a970c6"
+    },
+    "../glass-observatory.png": {
+      "path": "Fixtures/glass-observatory.png",
+      "sha256": "78fc834053716b1e6147f27efa7448361ce0394182b830686a6c7a076f276582"
+    },
+    "layout.html": {
+      "path": "Fixtures/Stories/layout.html",
+      "sha256": "0ec56069ae50fad03ddb3117d414326e44860673431c5f04aa259b1fa705f6da"
+    },
+    "../riverside-bookshop.png": {
+      "path": "Fixtures/riverside-bookshop.png",
+      "sha256": "60647d1e73fcfa7d193f6758aecefc0c54ef77b69737ca8e4c605cc494e9d0ed"
+    },
+    "work.html": {
+      "path": "Fixtures/Stories/work.html",
+      "sha256": "0e7bf2f506f8fb0c22a33f942601cd9fb76a5975d3c076dba4181a9261aa07cf"
+    }
+  },
+  "stories": {
+    "tour": {
+      "files": [
+        "harbor.html",
+        "harbor-ko.html"
+      ],
+      "requiredActions": [
+        "shortcut",
+        "selection-began",
+        "selection-ended",
+        "east-translated",
+        "departure-update",
+        "notice-updated",
+        "pointer-to-west",
+        "click-west",
+        "map-open",
+        "route-translated",
+        "held-route"
+      ],
+      "keyPresses": {
+        "shortcut": "shift + cmd - 2"
+      },
+      "selection": [
+        933,
+        428,
+        786,
+        515
+      ],
+      "sourceByLanguage": {
+        "ko": "harbor-ko.html",
+        "en": "harbor.html"
+      }
+    },
+    "capture": {
+      "files": [
+        "capture.html",
+        "common.css",
+        "common.js"
+      ],
+      "requiredActions": [
+        "shortcut",
+        "selection-began",
+        "selection-ended",
+        "capture-translated",
+        "copy-image",
+        "copied",
+        "click-book",
+        "notebook",
+        "paste",
+        "pasted",
+        "read-note"
+      ],
+      "keyPresses": {
+        "shortcut": "shift + cmd - 1",
+        "copy-image": "cmd - c",
+        "paste": "cmd - v"
+      },
+      "selection": "panel"
+    },
+    "live": {
+      "files": [
+        "live.html",
+        "sunlight-en.mp4",
+        "sunlight-ko.mp4",
+        "common.css",
+        "common.js"
+      ],
+      "requiredActions": [
+        "play",
+        "playing",
+        "shortcut",
+        "selection-began",
+        "selection-ended",
+        "live-translated",
+        "second",
+        "next-subtitle",
+        "third",
+        "final-subtitle"
+      ],
+      "keyPresses": {
+        "shortcut": "shift + cmd - 2"
+      },
+      "selection": "panel"
+    },
+    "compare": {
+      "files": [
+        "compare.html",
+        "../glass-observatory.png",
+        "common.css",
+        "common.js"
+      ],
+      "requiredActions": [
+        "shortcut",
+        "selection-began",
+        "selection-ended",
+        "clue",
+        "detach",
+        "separate",
+        "approach-key",
+        "click-key",
+        "found",
+        "compare-restored",
+        "held-result"
+      ],
+      "keyPresses": {
+        "shortcut": "shift + cmd - 2",
+        "detach": "ctrl + alt - m"
+      },
+      "selection": "panel"
+    },
+    "layout": {
+      "files": [
+        "layout.html",
+        "../riverside-bookshop.png",
+        "common.css",
+        "common.js"
+      ],
+      "requiredActions": [
+        "shortcut",
+        "selection-began",
+        "selection-ended",
+        "layout-translated",
+        "copy-original",
+        "copied",
+        "click-book",
+        "notebook",
+        "paste",
+        "pasted",
+        "read-note"
+      ],
+      "keyPresses": {
+        "shortcut": "shift + cmd - 1",
+        "copy-original": "cmd - o",
+        "paste": "cmd - v"
+      },
+      "selection": "panel"
+    },
+    "work": {
+      "files": [
+        "work.html",
+        "common.css",
+        "common.js"
+      ],
+      "requiredActions": [
+        "shortcut",
+        "selection-began",
+        "selection-ended",
+        "capture-translated"
+      ],
+      "keyPresses": {
+        "shortcut": "shift + cmd - 1"
+      },
+      "selection": "panel"
+    }
+  }
+}

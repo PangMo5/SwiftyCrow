@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>Field Notes · 03</title>
+<link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+body{background:#102334}video{width:1560px;height:936px;object-fit:cover;display:block}
+#target{position:absolute;top:786px;height:107px;left:125px;width:1310px;pointer-events:none}
+</style>
+<body>
+<video id="movie" muted playsinline preload="auto" disablepictureinpicture></video>
+<div id="target"></div>
+<script>
+const player=by('movie');
+let phase='';
+player.addEventListener('loadeddata',()=>report('ready',{duration:player.duration}));
+player.addEventListener('error',()=>report('error',{message:player.error?.message}));
+player.addEventListener('timeupdate',()=>{
+ if(player.paused)return;
+ const value=player.currentTime<5.7?'playing':player.currentTime<10.4?'second':'third';
+ if(phase!==value){phase=value;report(phase,{at:player.currentTime,speed:player.playbackRate})}
+});
+async function playSource(){
+ await player.play();
+ if(!phase){phase='playing';report(phase,{at:player.currentTime,speed:player.playbackRate})}
+}
+player.src='sunlight-'+source+'.mp4'
+</script></body></html>

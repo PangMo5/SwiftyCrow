@@ -1,58 +1,57 @@
 {
-  "captureEpochUptimeNanoseconds" : 2584534446666,
-  "durationSeconds" : 20.666666666000001,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "tour",
+  "style": "story",
+  "uiLanguage": "ja",
+  "durationSeconds": 16.433333333,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 716122775166,
+  "events": [
     {
-      "end" : 20.666666666000001,
-      "id" : "tour.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "tour.chapter",
+      "start": 0,
+      "end": 16.433333
     },
     {
-      "end" : 2.4248498340002698,
-      "id" : "tour.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 11.416371125000296,
-      "id" : "tour.capture",
-      "start" : 2.4248498340002698,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.535673,
+      "end": 2.887311
     },
     {
-      "end" : 13.82187574999989,
-      "id" : "tour.copy",
-      "start" : 11.416371125000296,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.select",
+      "start": 2.9,
+      "end": 6.328716,
+      "highlight": "一度だけ"
     },
     {
-      "end" : 20.666666666000001,
-      "id" : "tour.paste",
-      "start" : 13.82187574999989,
-      "track" : "caption"
+      "track": "caption",
+      "id": "tour.changed",
+      "start": 6.408716,
+      "end": 9.676348,
+      "highlight": "自動で翻訳"
     },
     {
-      "chord" : "cmd - 0",
-      "end" : 10.567117167000106,
-      "start" : 8.5671171670001058,
-      "track" : "keys"
+      "track": "caption",
+      "id": "tour.click",
+      "start": 9.751348,
+      "end": 12.550324,
+      "highlight": "「西埠頭」"
     },
     {
-      "chord" : "cmd - t",
-      "end" : 13.417387709000195,
-      "start" : 11.417387709000195,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - v",
-      "end" : 16.32951224999988,
-      "start" : 14.32951224999988,
-      "track" : "keys"
+      "track": "caption",
+      "id": "tour.private",
+      "start": 12.710324,
+      "end": 16.353333,
+      "highlight": "このMac上で"
     }
-  ],
-  "film" : "tour",
-  "scenariosSHA256" : "598e8f2cc3ad963a91f03a86a82cf41d10912c1661ebcbed9659a0e28d651257",
-  "schemaVersion" : 1,
-  "uiLanguage" : "ja"
+  ]
 }

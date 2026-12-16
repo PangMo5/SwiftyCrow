@@ -19,9 +19,9 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a id="see-swiftycrow-in-action"></a>
 ## SwiftyCrowの使用例
 
-[![画像内の文字を翻訳してメモに貼り付ける手順を見る](../../DemoLab/Edits/media/ja/tour.jpg)](https://swiftycrow.pangmo5.dev/ja/#demo-tour)
+[![乗り場変更の案内をライブ翻訳する様子を見る](../../DemoLab/Edits/media/ja/tour.jpg)](https://swiftycrow.pangmo5.dev/ja/#demo-tour)
 
-旅行案内の画像をキャプチャし、訳文をメモに貼り付ける手順を動画で紹介します。以下の動画では、翻訳した画像のコピー、字幕のライブ翻訳、ゲームのセリフを別のウインドウで読む方法、縦書きの翻訳を確認できます。
+最終便の乗り場が変わりました。案内板の範囲を一度選んで変更内容を読み、翻訳されたボタンをクリックして徒歩ルートを確認します。下の動画では、カメラの説明書、会議の共有画面にある表、動画の字幕、ゲームのセリフ、縦書きの雑誌を翻訳します。
 
 <a id="why-swiftycrow"></a>
 ## こんなときに便利です
@@ -47,6 +47,15 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 <br clear="right" />
 
+<a id="read-a-shared-screen"></a>
+### 共有画面の表を読む
+
+<a href="https://swiftycrow.pangmo5.dev/ja/#demo-work"><img align="right" src="../../DemoLab/Edits/media/ja/work.jpg" width="160" alt="" /></a>
+
+- **表をキャプチャ** 会議で共有された資料の文字を選択できなくても、表を範囲選択して翻訳できます。タスク、担当チーム、進捗状況を同じ行で確認できます。
+
+<br clear="right" />
+
 <a id="follow-changing-content"></a>
 ### ライブ翻訳
 
@@ -65,7 +74,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 <a href="https://swiftycrow.pangmo5.dev/ja/#demo-compare"><img align="right" src="../../DemoLab/Edits/media/ja/compare.jpg" width="160" alt="" /></a>
 
 - **表示方法を選択** 訳文を原文に重ねて表示するか、別のウインドウで読むかを選べます。
-- **原文と見比べる** 元のアプリの横に翻訳ウインドウを置くと、原文を隠さずに読めます。新しい訳文も同じウインドウに表示されます。
+- **ゲーム画面の横でセリフを読む** ゲームを隠さずに、隣のウインドウで新しい訳文を読めます。動画では「設定」→「ショートカット」で割り当てた⌃⌥Mで表示を切り替えています。
 
 <br clear="right" />
 
@@ -76,7 +85,7 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 - **読む順序** 縦書きの日本語や中国語、段組みの文章を読む順に認識します。
 - **ページの構造** 見出し、本文、写真の説明、囲み記事を区別して読み取ります。
-- **原文をコピー** 読み取った文字をそのままメモに貼り付けられるので、書き写す手間が省けます。
+- **原文をコピー** 雑誌で気になった一節をメモに貼り付けられます。縦書きの文章も、読み順どおりにコピーできます。
 
 <br clear="right" />
 

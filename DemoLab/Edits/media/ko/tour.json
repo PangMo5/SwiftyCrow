@@ -1,70 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/korean-retake-20260915/ko/tour-final-01/capture-demo.mov",
-  "cameraSHA256": "8c58f488a346867242aa5c3c55712a433b76ee5aa80acba433d638fb10231aa1",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.900000",
-    "height": 1200,
-    "nb_read_frames": "627",
-    "pix_fmt": "yuv420p",
-    "width": 1920
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
+      "       AXPopUpButton AXValue=영어",
+      "       AXPopUpButton AXValue=한국어"
+    ],
+    "actualTranslationText" : "마지막 페리\n페리는 동쪽 부두에서 출발합니다.\n서쪽 부두\n동쪽 부두",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-tour-04/capture-translated-ax.txt",
+    "evidenceSHA256" : "ffe97a40337ce34b8b9dc4b8ceeab7ae74226eca554f4f44980587736c502a5c",
+    "film" : "tour",
+    "locale" : "ko",
+    "source" : "en-US",
+    "target" : "ko-KR",
+    "targetMatchesUI" : true
   },
-  "film": "tour",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/ko/tour.mp4",
-  "movieSHA256": "d8a41a0e2ff54bdc89c89ee4d60fb5a2d8dd6e248f3a320b8cdcd7079f5f8ae4",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.900000",
-    "height": 1200,
-    "nb_read_frames": "627",
-    "pix_fmt": "yuv420p",
-    "width": 1920
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/ko-tour-04/capture-demo.mov",
+  "cameraSHA256" : "c5389e4addffad4fe2b307e28a08eef7cbbed8b25d011d8f0bf037227ca89871",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "15.933333",
+    "height" : 1200,
+    "nb_read_frames" : "478",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
   },
-  "poster": "DemoLab/Edits/media/ko/tour.jpg",
-  "posterSHA256": "87267a35ecf416a427c866844b7ea8f881107ae67c5fe95f96a556779327a89c",
-  "posterSeconds": 10,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/ko/tour.timeline.json",
-  "presentationTimelineSHA256": "acc945c3f666d031db5a4f748341794609810af1d2e5e94cc992f30b054b51a2",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.9,
-    "error": null,
-    "frames": 627,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 627,
-        "height": 1200,
-        "width": 1920
+  "film" : "tour",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/ko/tour.mp4",
+  "movieSHA256" : "d70f34a6a630e4fb3ff804f0c59679a4ebe76b9e2b7c3d6d3a777b4cbf6d3d5b",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "15.933333",
+    "height" : 1200,
+    "nb_read_frames" : "478",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/ko/tour.jpg",
+  "posterSHA256" : "259b9a95f609e96a108405d301889209ee4a32c321e816632a1477999e4fb34d",
+  "posterSeconds" : 8.4822,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/ko/tour.timeline.json",
+  "presentationTimelineSHA256" : "70891a5e60087017f5455709302f6c48d76725ffe924eec8417ea069b3ceb7ca",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 15.933333333,
+    "error" : null,
+    "frames" : 478,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 478,
+        "height" : 1200,
+        "width" : 1920
       }
     },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/korean-retake-20260915/ko/tour-final-01/capture-demo.mov"
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/ko-tour-04/capture-demo.mov"
     ],
-    "status": "ok",
-    "stopReason": "SIGINT"
+    "status" : "ok",
+    "stopReason" : "SIGINT"
   },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/ko/tour.ass",
-  "subtitlesSHA256": "86128078d099f47484c745d2e9e322ecb780cf97ab596963a1794fd3cdc597a6",
-  "translationLanguage": "ko-KR",
-  "uiLanguage": "ko",
-  "visualReviewEvidence": "DemoLab/Edits/korean-2.10-review.md",
-  "locale": "ko",
-  "originalFrames": 627,
-  "sourceFrameRange": [
-    0,
-    627
-  ],
-  "editing": "Complete fresh camera original at original speed; only Korean editorial overlays added. No cuts, replacement application pixels or removed processing waits.",
-  "frames": 627,
-  "duration": 20.9,
-  "timelineSHA256": "acc945c3f666d031db5a4f748341794609810af1d2e5e94cc992f30b054b51a2"
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=영어",
+        "       AXPopUpButton AXValue=한국어"
+      ],
+      "actualTranslationText" : "마지막 페리\n페리는 동쪽 부두에서 출발합니다.\n서쪽 부두\n동쪽 부두",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-tour-04/capture-translated-ax.txt",
+      "evidenceSHA256" : "ffe97a40337ce34b8b9dc4b8ceeab7ae74226eca554f4f44980587736c502a5c",
+      "film" : "tour",
+      "locale" : "ko",
+      "source" : "en-US",
+      "target" : "ko-KR",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-tour-04",
+    "film" : "tour",
+    "hashes" : {
+      "capture-demo.json" : "cce07f395328fda73ac10a253004e31c244c10ec2380313850c7dd319e97a8eb",
+      "capture-demo.mov" : "c5389e4addffad4fe2b307e28a08eef7cbbed8b25d011d8f0bf037227ca89871",
+      "capture-demo.ready.json" : "da5f2483beab2466461f2c2cee842e22e19a90c8d25ef7b4135c1abd6f49a3ca",
+      "capture-translated-ax.txt" : "ffe97a40337ce34b8b9dc4b8ceeab7ae74226eca554f4f44980587736c502a5c",
+      "presentation.json" : "70891a5e60087017f5455709302f6c48d76725ffe924eec8417ea069b3ceb7ca",
+      "scene.json" : "5609655a4e0161eabdc2709af2b531724ea98b49084ee5f8d5cce072e06be487"
+    },
+    "locale" : "ko",
+    "posterSeconds" : 8.4822,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/ko/tour.ass",
+  "subtitlesSHA256" : "ca9262c68f56721e75b4ada509a0b07c84981387bf36a5e673a76ae83b3d04fd",
+  "translationLanguage" : "ko-KR",
+  "uiLanguage" : "ko",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

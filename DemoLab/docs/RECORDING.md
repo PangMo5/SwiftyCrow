@@ -1,9 +1,11 @@
 # Record and review the product workflows
 
-Read [SCENARIOS.md](SCENARIOS.md) before preparing a take. The five films show
-travel planning and a departure notice, a camera manual, changing video subtitles,
-mixed horizontal/vertical Japanese magazine text, and game dialogue in a separate
-window. Zoom and Fit belong to interaction QA, not these stories.
+The [six stories](SCENARIOS.md) cover a change of pier, a camera manual,
+a meeting table, video subtitles, game dialogue and a magazine. Prepare
+the [source window](../Fixtures/README.md) and use the current
+[specification](../Scenarios/stories-2.11.json). The final set has one
+camera original for every story in each of the five languages. The
+[recording review](STORIES-2.11-REVIEW.md) describes the 2.11 setup.
 
 ## Own one guest
 
@@ -31,7 +33,17 @@ same normal UI. Grant SwiftyCrow Screen Recording permission separately. Do
 not write or reset the TCC database. Changing executable paths or signatures
 may require another grant.
 
-## Prepare the real app and source
+## Prepare a story recording
+
+Build the app and verify its language pickers against the [catalog](../Localization/Films.json).
+Frame only the source material in the guest. Save the recording epoch, the
+actual input and window events, the observed translation text and the
+source's own events separately. A click must reach the underlying window,
+a paste must match the clipboard, and the video must keep playing at 1×.
+Preserve the complete original even if it fails review. Record new attempts
+in fresh directories. See [visual acceptance](#visual-acceptance-and-export).
+
+## Earlier 2.10 app and source setup
 
 1. Build SwiftyCrow with `mise run build`, including the Swift package and localization gates.
    Keep the Debug bundle identifier separate from an installed release.
@@ -70,7 +82,7 @@ windows. Assert that the window with accessibility identifier `settings` is
 absent before selection and after the translated preview appears. An unavailable
 AX tree must not count as proof of absence.
 
-## Preview each story before recording
+## Preview a 2.10 scene before recording
 
 Substitute the actual installed paths. `--source` points to the fixture manifest,
 not an HTML page. The runner verifies its asset hashes before operating the UI.
@@ -242,8 +254,9 @@ transition frames with the original. Retain both hashes and the unmodified MOV,
 recorder JSON, timeline, independent screenshots, AX snapshots and logs.
 
 Audit each original and record its visual verdict before exporting. Substitute
-the actual reviewed timestamp for `12`. Use an FFmpeg build with libass; set
-`SWIFTYCROW_FFMPEG` when it is installed separately from the default executable
+the actual reviewed timestamp for `12`. Current story titles are drawn with
+AppKit and composited with FFmpeg. For older ASS exports, set
+`SWIFTYCROW_FFMPEG` to the FFmpeg executable that includes libass
 (for example `/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg`):
 
 ```sh
@@ -277,18 +290,31 @@ duplicate film/locale pairs, mismatched language evidence, changed raw takes,
 changed reviews, and changed media or narration. Independently approved app and
 resource cohorts can coexist without claiming that they share one archive.
 
+## Website playback
 
 Check every feature film, poster, language selection and README section link in
 the generated site at desktop and mobile widths. Review remaining locale copy
 with native readers before release. VM evidence establishes these recorded
 interactions, not physical trackpad feel or behavior on every display and OS.
 
+Open each landing page in a fresh desktop and phone-sized viewport. Start
+the ferry story from the poster and from the text button. Check that native
+controls become available and that pausing updates the button. Resume the
+tour and immediately open a capture example. The selected clip should play
+on its own even if the previous player still has queued events.
+
+Switch between the manual and table, then between the lesson and game.
+Check both galleries with the keyboard and follow the six direct links.
+Verify that changing languages keeps the current example visible. Check
+the mobile menu around tablet widths and confirm that choosing a section
+closes it without covering the video.
+
 ## Separate interaction regression checks
 
 The `demoqa collect` and legacy `demoqa capture` commands still use
 `source-sample.html` to exercise Settings, error paths, Zoom and Fit. They are
 regression evidence, not substitutes for the product films. Keep their output
-in a separate directory and do not export them under the five story IDs.
+in a separate directory and keep them separate from published story IDs.
 
 ### Korean 2.10.0 review session
 
@@ -307,7 +333,7 @@ windows settle before starting the recorder. Never edit an alert out of footage.
 
 ### Translation output must match the page
 
-New recordings use `DemoLab/Scenarios/localized-2.10.json`. The runner requires the
+The earlier batch runner uses `DemoLab/Scenarios/localized-2.10.json`. The runner requires the
 translation target language and script to match `--locale` and checks complete
 localized picker values. It also verifies real translated text fragments; full AX
 values are read for assertions, so long paragraphs are not silently truncated.

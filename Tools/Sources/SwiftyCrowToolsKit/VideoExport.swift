@@ -103,37 +103,46 @@ struct VideoExport {
     )
     try scratch.at("film.ass").write(narration)
     let encoder = ProcessInfo.processInfo.environment["SWIFTYCROW_FFMPEG"] ?? "ffmpeg"
-    let filters = try await runProcess([encoder, "-hide_banner", "-filters"], capture: true)
-    try require(
-      filters.contains(" ass "),
-      "Video export requires FFmpeg with libass; set SWIFTYCROW_FFMPEG to a libass-enabled binary",
+    let story = timeline["style"].str == "story"
+    let inputs: [String]
+    if story {
+      try require(
+        original["width"].int == 1920 && original["height"].int == 1200 && original["avg_frame_rate"].str == "30/1",
+        "Story layout needs a 1920 × 1200 take at 30 fps",
+      )
+      inputs = try await StoryTitles(workspace: workspace, timeline: timeline, locale: locale).inputs(in: scratch)
+    } else {
+      let filters = try await runProcess([encoder, "-hide_banner", "-filters"], capture: true)
+      try require(
+        filters.contains(" ass "),
+        "Video export requires FFmpeg with libass; set SWIFTYCROW_FFMPEG to a libass-enabled binary",
+      )
+      inputs = ["-vf", "ass=film.ass"]
+    }
+    let settings = story
+      ? [
+        "-preset",
+        "medium",
+        "-crf",
+        "15",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_range",
+        "tv",
+        "-map_metadata",
+        "-1",
+      ]
+      : ["-preset", "slow", "-crf", "20"]
+    try await runProcess(
+      [encoder, "-nostdin", "-v", "error", "-i", source.path] + inputs +
+        ["-an", "-c:v", "libx264", "-threads", story ? "4" : "2"] + settings +
+        ["-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-movflags", "+faststart", movie.path],
+      cwd: scratch,
     )
-    try await runProcess([
-      encoder,
-      "-nostdin",
-      "-v",
-      "error",
-      "-i",
-      source.path,
-      "-an",
-      "-vf",
-      "ass=film.ass",
-      "-c:v",
-      "libx264",
-      "-threads",
-      "2",
-      "-preset",
-      "slow",
-      "-crf",
-      "20",
-      "-pix_fmt",
-      "yuv420p",
-      "-fps_mode",
-      "passthrough",
-      "-movflags",
-      "+faststart",
-      movie.path,
-    ], cwd: scratch)
     try await runProcess(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", movie.path, "-f", "null", "-"])
     let encoded = try await probe(movie)
     for field in ["width", "height", "nb_read_frames"] {

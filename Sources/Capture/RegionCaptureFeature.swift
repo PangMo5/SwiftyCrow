@@ -243,7 +243,7 @@ struct RegionCaptureFeature {
         return .none
 
       case .copyOriginalRequested:
-        let text = state.overlayLines.map(\.source.text).joined(separator: "\n")
+        let text = state.overlayLines.inSourceReadingOrder.map(\.source.text).joined(separator: "\n")
         guard !text.isEmpty else { return .none }
         state.finished = true
         return .run { _ in await pasteboard.copyString(text) }
@@ -251,6 +251,7 @@ struct RegionCaptureFeature {
       case .copyTranslationRequested:
         guard !state.overlayLines.contains(where: \.isPending) else { return .none }
         let text = state.overlayLines
+          .inSourceReadingOrder
           .map(\.displayedText)
           .filter { !$0.isEmpty }
           .joined(separator: "\n")

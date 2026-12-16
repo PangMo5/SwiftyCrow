@@ -1,0 +1,104 @@
+{
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
+      "       AXPopUpButton AXValue=英語",
+      "       AXPopUpButton AXValue=日本語"
+    ],
+    "actualTranslationText" : "プロジェクト概要\n次回のアップデートは金曜日に予定されています。\nタスク\nプロジェクトチーム\n現在の状態\nサインインページ\nデザインチーム\n完了\n支払いテスト\n開発チーム\n保留中\nヘルプセンター\nサポートチーム\n審査中",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-work-08/capture-translated-ax.txt",
+    "evidenceSHA256" : "140456d03eeb1ff2ea244048235d7ea4752b4eb0a278c099d9150f8b2220b49b",
+    "film" : "work",
+    "locale" : "ja",
+    "source" : "en-US",
+    "target" : "ja-JP",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/ja-work-08/capture-demo.mov",
+  "cameraSHA256" : "4bb15ded49312695bd9e7201ae8ab5ed3b454c34cb7e7760cb80e676d3d68872",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "11.066667",
+    "height" : 1200,
+    "nb_read_frames" : "332",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "work",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/ja/work.mp4",
+  "movieSHA256" : "847afebc6472ddaaecdcbeba25152ae94f1cd7e2ef516b3a906071384e3958e4",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "11.066667",
+    "height" : 1200,
+    "nb_read_frames" : "332",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/ja/work.jpg",
+  "posterSHA256" : "2d113a72dd17343e747e4bb910288af9b738af746cb5f8b8de806f6e69753a30",
+  "posterSeconds" : 7.54,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/ja/work.timeline.json",
+  "presentationTimelineSHA256" : "f50f8b168ab73e122018674247974c0b68d69a2d9e6ab76ca14a965514ba1646",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 11.066666666,
+    "error" : null,
+    "frames" : 332,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 332,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/ja-work-08/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英語",
+        "       AXPopUpButton AXValue=日本語"
+      ],
+      "actualTranslationText" : "プロジェクト概要\n次回のアップデートは金曜日に予定されています。\nタスク\nプロジェクトチーム\n現在の状態\nサインインページ\nデザインチーム\n完了\n支払いテスト\n開発チーム\n保留中\nヘルプセンター\nサポートチーム\n審査中",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-work-08/capture-translated-ax.txt",
+      "evidenceSHA256" : "140456d03eeb1ff2ea244048235d7ea4752b4eb0a278c099d9150f8b2220b49b",
+      "film" : "work",
+      "locale" : "ja",
+      "source" : "en-US",
+      "target" : "ja-JP",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-work-08",
+    "film" : "work",
+    "hashes" : {
+      "capture-demo.json" : "a367e6e5864104f5023f5be48eb252edeeebdb7d6037b09da8e28d1083623af2",
+      "capture-demo.mov" : "4bb15ded49312695bd9e7201ae8ab5ed3b454c34cb7e7760cb80e676d3d68872",
+      "capture-demo.ready.json" : "8961a67d8449c309f4fb9c2f4a781ee72ecc6c4b0f281d85e88bbce22ba239c1",
+      "capture-translated-ax.txt" : "140456d03eeb1ff2ea244048235d7ea4752b4eb0a278c099d9150f8b2220b49b",
+      "presentation.json" : "f50f8b168ab73e122018674247974c0b68d69a2d9e6ab76ca14a965514ba1646",
+      "scene.json" : "7ca133ab374281711b9c2f5baccb235e11780cf70df4ac4779ff1205cf97d6a6"
+    },
+    "locale" : "ja",
+    "posterSeconds" : 7.54,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/ja/work.ass",
+  "subtitlesSHA256" : "b7e8f427ecb5a9e1741441ddf402e9b4667b187fbb8f4138231bd3cda235bbdb",
+  "translationLanguage" : "ja-JP",
+  "uiLanguage" : "ja",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
+}

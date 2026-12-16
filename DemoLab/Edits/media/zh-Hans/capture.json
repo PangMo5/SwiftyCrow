@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/capture-final-01/capture-demo.mov",
-  "cameraSHA256": "2058dc35e2a49f36f2aeda235c53fc74c2b09b0ed52efd5315c51724838c7d48",
-  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.566016",
-    "height": 1200,
-    "nb_read_frames": "617",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "capture",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/zh-Hans/capture.mp4",
-  "movieSHA256": "17914ca066626f8c21533b400cc08a098c3544b73624eacfd1f8306b9fca53e3",
-  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.566667",
-    "height": 1200,
-    "nb_read_frames": "617",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/zh-Hans/capture.jpg",
-  "posterSHA256": "f7f4e09680463a322c6611ee324a248aee23ee6f834472a2dc2fa505e7645b4e",
-  "posterSeconds": 18,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/zh-Hans/capture.timeline.json",
-  "presentationTimelineSHA256": "4dac12d1849f8f355c166cb9bbc56fd8bd2edcf0d0229be9e66898319d55cdfe",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.566666666,
-    "error": null,
-    "frames": 617,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 617,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/zh-Hans/capture-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/zh-Hans/capture.ass",
-  "subtitlesSHA256": "79c53f8241e65be6b079fefcb4f36a410be2dfdaf23d9c42365ee93b4e82f9ec",
-  "translationLanguage": "zh-Hans",
-  "uiLanguage": "zh-Hans",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "zh-Hans",
-    "film": "capture",
-    "source": "en-US",
-    "target": "zh-Hans",
-    "actualTranslationText": "野外相机\n快速启动/03\n电源按钮\n01 插入电池\n打开底部的盖子。\n将电池滑入，直到咔嗒一声。\n02 打开你的相机\n按住电源按钮两秒钟。\n电池\n拍摄时请取下镜头盖。\n谨慎\n灯闪烁时，不要拆下电池。",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/capture-final-01/capture-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=英语",
       "       AXPopUpButton AXValue=中文"
-    ]
-  }
+    ],
+    "actualTranslationText" : "开始\n01 / 08\n•\n打开相机\n电源按钮\n按住电源按钮两秒钟。\n•\n拍张照片\n按下快门按钮拍照。",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-capture-01/capture-translated-ax.txt",
+    "evidenceSHA256" : "5ad4c96f89b5e118a65183923224503ae76c07fab3810cba30526e07fbf4ee23",
+    "film" : "capture",
+    "locale" : "zh-Hans",
+    "source" : "en-US",
+    "target" : "zh-Hans",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-capture-01/capture-demo.mov",
+  "cameraSHA256" : "31248153ba35a978475fb8410b6e31aba7e338aec59ef2dc0aecd7bf45a43059",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "13.466667",
+    "height" : 1200,
+    "nb_read_frames" : "404",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "capture",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/zh-Hans/capture.mp4",
+  "movieSHA256" : "433815a50f75f3117e7d9cfb4b0c99c5f6c7c2ba10e826337312a79eeaf3ef41",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "13.466667",
+    "height" : 1200,
+    "nb_read_frames" : "404",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/zh-Hans/capture.jpg",
+  "posterSHA256" : "ac4d15833c898b75c37eebd89a07e18b555ece86617835f2df9983f1f6c37927",
+  "posterSeconds" : 5.4166,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/zh-Hans/capture.timeline.json",
+  "presentationTimelineSHA256" : "e86f9b0888be9db7a4f3250531ffee1ab63613255af6c93f88686b1f3f934ebf",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 13.466666666,
+    "error" : null,
+    "frames" : 404,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 404,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/zh-Hans-capture-01/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英语",
+        "       AXPopUpButton AXValue=中文"
+      ],
+      "actualTranslationText" : "开始\n01 / 08\n•\n打开相机\n电源按钮\n按住电源按钮两秒钟。\n•\n拍张照片\n按下快门按钮拍照。",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-capture-01/capture-translated-ax.txt",
+      "evidenceSHA256" : "5ad4c96f89b5e118a65183923224503ae76c07fab3810cba30526e07fbf4ee23",
+      "film" : "capture",
+      "locale" : "zh-Hans",
+      "source" : "en-US",
+      "target" : "zh-Hans",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-capture-01",
+    "film" : "capture",
+    "hashes" : {
+      "capture-demo.json" : "3e335aa4275d4c8e064d961930fe2103b1beb0320bc1e73c2f6a9a4653957f2e",
+      "capture-demo.mov" : "31248153ba35a978475fb8410b6e31aba7e338aec59ef2dc0aecd7bf45a43059",
+      "capture-demo.ready.json" : "53c242bb473891657f21fa110785637ae1d880caa2ff4e728dd49a51c78ed90d",
+      "capture-translated-ax.txt" : "5ad4c96f89b5e118a65183923224503ae76c07fab3810cba30526e07fbf4ee23",
+      "presentation.json" : "e86f9b0888be9db7a4f3250531ffee1ab63613255af6c93f88686b1f3f934ebf",
+      "scene.json" : "378438891723ec46d8bf204cc82eeb105ca4c3e0bacaf09f0c61b37be9f0e022"
+    },
+    "locale" : "zh-Hans",
+    "posterSeconds" : 5.4166,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/zh-Hans/capture.ass",
+  "subtitlesSHA256" : "a3d136db145f94e57e5ada721ba1a96e4e6da73b47505247340e41c3170fa134",
+  "translationLanguage" : "zh-Hans",
+  "uiLanguage" : "zh-Hans",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }
