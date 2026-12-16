@@ -1,40 +1,43 @@
 {
-  "captureEpochUptimeNanoseconds" : 25436790509708,
-  "durationSeconds" : 20.533333333000002,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "live",
+  "style": "story",
+  "uiLanguage": "ko",
+  "durationSeconds": 14.8,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 4757087432166,
+  "events": [
     {
-      "end" : 20.533333333000002,
-      "id" : "live.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "live.chapter",
+      "start": 0,
+      "end": 14.8
     },
     {
-      "end" : 2.4607640829999582,
-      "id" : "live.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 7.9403723329996865,
-      "id" : "live.select",
-      "start" : 2.4607640829999582,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.514572,
+      "end": 2.838588
     },
     {
-      "end" : 17.475736791999225,
-      "id" : "live.play",
-      "start" : 7.9403723329996865,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.select",
+      "start": 2.9,
+      "end": 5.90153,
+      "highlight": "자막 영역"
     },
     {
-      "end" : 20.533333333000002,
-      "id" : "live.second",
-      "start" : 17.475736791999225,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.next",
+      "start": 6.14153,
+      "end": 10.619665,
+      "highlight": "멈추지 않아도"
     }
-  ],
-  "film" : "live",
-  "scenariosSHA256" : "3a04472031dc9e23bf75c9e217a53f88702304ad5550e8ac3d16701d5de5a7df",
-  "schemaVersion" : 1,
-  "uiLanguage" : "ko"
+  ]
 }

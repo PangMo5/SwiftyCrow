@@ -12,7 +12,19 @@ The guest needs its own build plus the recorder and source app described in
 archive, fixtures, and tools into the owned `swiftycrow-demo` VM. This command
 does not discover, launch, stop, or modify another VM.
 
-## Record and resume inside the VM
+## Current source scenes
+
+For the 2.11 recordings, prepare the [independent source window](../Fixtures/README.md).
+The [story specification](../Scenarios/stories-2.11.json) describes the
+inputs, expected actions and display geometry. Separate the local camera,
+guest input logs and native model calls from the files used for distribution.
+Use the selection and export commands below once the source-specific actions
+and language checks have finished. Every published language requires six takes.
+
+## Earlier 2.10 guest batch
+
+The commands in this section target the original five scenes in DemoQA.
+The new story specification documents a different set of interactions.
 
 Copy `DemoLab/Scenarios/recording-plan.example.json` and set real guest paths.
 List each desired film/locale and a fresh take directory. Use all five films
@@ -75,7 +87,7 @@ the existing Swift exporter. Re-running a batch retains completed exports only
 when their selection and file hashes match. A partial export is preserved and
 requires a new media directory; it is never silently overwritten. A complete bundle contains exactly one take per
 film and locale. Partial selections can be exported, but combining into a final
-bundle requires all 25. To retain already approved films while replacing a subset, pass
+bundle requires all 30 for the current catalog. To retain already approved films while replacing a subset, pass
 `--base-review <previous-review-bundle.json>` to `merge-review-bundle` and select
 only the new takes. The existing bundle is verified first; only explicitly
 selected film/locale pairs are replaced, and all other records keep their

@@ -1,11 +1,11 @@
 # SwiftyCrow tools
 
-Swift automation for app localization, generated user documentation, website
-assembly, localized Sparkle notes, local previews, and reviewed video exports.
-The structure follows Tatami's `Tools` package; dependencies stay outside the
-product app and the offline `DemoLab/Recorder` package.
+The Swift tools validate app translations, generate localized documents,
+build and preview the website, prepare Sparkle notes and verify video
+exports. Dependencies stay separate from the app and the offline recorder.
 
-Run from the repository root with Swift 6.2 or later:
+Run these commands from the repository root with the project’s pinned
+Xcode toolchain. The package requires Swift 6.4 or later.
 
 ```sh
 swift run --package-path Tools swiftycrow-tools check
@@ -35,12 +35,16 @@ recorder status and drops, preserves the full frame and timeline, completely
 decodes the H.264 output, and writes hashes and recording metrics beside it.
 Visual review remains a separate requirement.
 
-Exports burn in localized chapters, captions and actual shortcut badges from the
-recording's `presentation.json`. FFmpeg must include the `ass` filter, and
-Fontconfig must resolve the specified macOS fonts. If the default `ffmpeg` lacks
-libass, set `SWIFTYCROW_FFMPEG` to a build that includes it, for example
-`/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg`. The exporter fails explicitly when
-the filter or a required font is unavailable.
+The [2.11 stories](../DemoLab/docs/SCENARIOS.md) have a `story` presentation
+timeline. AppKit draws their localized titles, emphasis and recorded key
+badges in the reserved margins. FFmpeg composites them over the full camera
+take at 1920 × 1200 and 30 fps. Fontconfig checks subtitle glyph coverage.
+An editable ASS sidecar carries the same cue text, timing, emphasis and
+positions. The icon and individual key shapes belong to the rendered titles.
+
+The earlier presentation format burns the ASS sidecar with FFmpeg's `ass`
+filter. For those recordings, set `SWIFTYCROW_FFMPEG` to a build with
+libass when needed.
 
 Use `select-takes`, `export-batch`, and `merge-review-bundle` to assemble current
 review media. The selection pins each camera original and its independent
@@ -73,19 +77,15 @@ other language navigation in that isolated preview. With these options omitted,
 the full-language delivery checks and assembly remain unchanged. Site assembly
 uses `ffprobe` to show the duration of each bundled video in the gallery.
 
-The current Korean editorial proposal is in `DemoLab/Edits/korean-review.json`.
-Its portable media and preview commands are in `DemoLab/Edits/README.md`.
-It retains camera provenance and exact source frame ranges. The representative
-film ends after copying/pasting text; its departure-board sequence is absent.
-The Live film ends after its second source caption. The other three films keep
-their camera timelines. Editorial captions retain actual shortcut event times.
-Approve Korean copy, structure and films before updating other language outputs
-or replacing the complete publication media manifest.
+The [Korean review](../DemoLab/Edits/korean-review.json) records the
+original frame ranges and shortcut timings. The tour ends after pasting
+the translation into a note. The live demo ends after the second caption.
+The [current exports](../DemoLab/Edits/README.md) cover all five languages.
 
-For native UI review, pass `SWIFTYCROW_REVIEW_LOCALE=ko` as an Xcode build
-setting. Both catalog validation and compiler-extracted string validation use
-that explicit locale. This option is accepted only for Debug builds; release
-builds retain the complete language gate. Omitting it keeps full validation.
+Use `SWIFTYCROW_REVIEW_LOCALE=ko mise run build` to check Korean in a Debug
+build. The script validates the catalog and compiler-extracted strings for
+English and Korean. Omit the override to check every language. Release builds
+always require all five languages.
 
 See [the maintained Swift batch workflow](../DemoLab/docs/SWIFT-WORKFLOW.md) for recording/resume, explicit
 take selection, contact sheets, export, review bundle merging, and verified asset

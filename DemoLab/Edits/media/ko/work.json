@@ -1,0 +1,104 @@
+{
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
+      "       AXPopUpButton AXValue=영어",
+      "       AXPopUpButton AXValue=한국어"
+    ],
+    "actualTranslationText" : "프로젝트 개요\n다음 업데이트는 금요일에 예정되어 있습니다.\n작업\n프로젝트 팀\n현재 상태\n로그인 페이지\n디자인 팀\n완료\n결제 테스트\n개발 팀\n보류 중\n도움말 센터\n지원 팀\n검토 중",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-work-07/capture-translated-ax.txt",
+    "evidenceSHA256" : "c0bedbb9b37efe843aeab48ec61a89624d5d8bbe8a706c927ee9f01c25148691",
+    "film" : "work",
+    "locale" : "ko",
+    "source" : "en-US",
+    "target" : "ko-KR",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/ko-work-07/capture-demo.mov",
+  "cameraSHA256" : "cd1eb44cb144b8270041091d4c263d8a3cbf3343022d868f6cb18f846f469a13",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "10.866667",
+    "height" : 1200,
+    "nb_read_frames" : "326",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "work",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/ko/work.mp4",
+  "movieSHA256" : "97d655d4b422f9f3affa7dea825fe3e853b7a47e71e3f0fbd28f16cb11e44b1d",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "10.866667",
+    "height" : 1200,
+    "nb_read_frames" : "326",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/ko/work.jpg",
+  "posterSHA256" : "00d1c78d43104ef1c8befc3ef0b26c2ab842f544daa9352c7668b327b3eb623b",
+  "posterSeconds" : 7.54,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/ko/work.timeline.json",
+  "presentationTimelineSHA256" : "8f90c08699075efbf01b4935e48f7d7707ecba1fbd31b48c493c181f833a7fe5",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 10.866666666,
+    "error" : null,
+    "frames" : 326,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 326,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/ko-work-07/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=영어",
+        "       AXPopUpButton AXValue=한국어"
+      ],
+      "actualTranslationText" : "프로젝트 개요\n다음 업데이트는 금요일에 예정되어 있습니다.\n작업\n프로젝트 팀\n현재 상태\n로그인 페이지\n디자인 팀\n완료\n결제 테스트\n개발 팀\n보류 중\n도움말 센터\n지원 팀\n검토 중",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-work-07/capture-translated-ax.txt",
+      "evidenceSHA256" : "c0bedbb9b37efe843aeab48ec61a89624d5d8bbe8a706c927ee9f01c25148691",
+      "film" : "work",
+      "locale" : "ko",
+      "source" : "en-US",
+      "target" : "ko-KR",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-work-07",
+    "film" : "work",
+    "hashes" : {
+      "capture-demo.json" : "68e8d20b2f0aaa5df8e7e9846e03c5bc4da606cda0a7aebb6f6df0bea31af1cc",
+      "capture-demo.mov" : "cd1eb44cb144b8270041091d4c263d8a3cbf3343022d868f6cb18f846f469a13",
+      "capture-demo.ready.json" : "0f2c04a7c8ad3de438cb6fd98a6a7b64bfe8eb7a87b4d193bb6686f1c2012623",
+      "capture-translated-ax.txt" : "c0bedbb9b37efe843aeab48ec61a89624d5d8bbe8a706c927ee9f01c25148691",
+      "presentation.json" : "8f90c08699075efbf01b4935e48f7d7707ecba1fbd31b48c493c181f833a7fe5",
+      "scene.json" : "b4306a4b32fe115310e6f0542abe98016bd7f1bfd1ce47d2c6a475a2cad8d020"
+    },
+    "locale" : "ko",
+    "posterSeconds" : 7.54,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/ko/work.ass",
+  "subtitlesSHA256" : "3be7849ca21bb4be1c10eb48c1de4fbdd36f09311c1b94c3fdafd88954fd9ac3",
+  "translationLanguage" : "ko-KR",
+  "uiLanguage" : "ko",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
+}

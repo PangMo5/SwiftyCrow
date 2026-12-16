@@ -107,7 +107,7 @@ struct CaptureFeatureTests {
     ) {
       $0.overlayLines[0].showUnavailable()
       $0.isTranslating = false
-      $0.lastError = "Translation returned empty text."
+      $0.lastError = String(localized: "Translation returned empty text.")
     }
   }
 
@@ -126,7 +126,7 @@ struct CaptureFeatureTests {
     ) {
       $0.overlayLines[0].showUnavailable()
       $0.isTranslating = false
-      $0.lastError = "Translation did not return every requested line."
+      $0.lastError = String(localized: "Translation did not return every requested line.")
     }
   }
 

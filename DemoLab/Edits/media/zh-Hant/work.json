@@ -1,0 +1,104 @@
+{
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
+      "       AXPopUpButton AXValue=英文",
+      "       AXPopUpButton AXValue=中文（台灣）"
+    ],
+    "actualTranslationText" : "專案概述\n下一次更新定於週五進行。\n任務\n專案團隊\n當前狀態\n登入頁面\n設計團隊\n完成\n付款測試\n開發團隊\n擱置\n幫助中心\n支援團隊\n稽核中",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-work-06/capture-translated-ax.txt",
+    "evidenceSHA256" : "6fb50b958e845e958836ef381d072d0f65678ab08a9c497912e4d95db502eb45",
+    "film" : "work",
+    "locale" : "zh-Hant",
+    "source" : "en-US",
+    "target" : "zh-Hant",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-work-06/capture-demo.mov",
+  "cameraSHA256" : "be326a4f9cf1fde8effdc965cdbcd5ab49d612bce11a638fcea9c1b58ddcb54e",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "10.933333",
+    "height" : 1200,
+    "nb_read_frames" : "328",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "work",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/zh-Hant/work.mp4",
+  "movieSHA256" : "c0ec3397c91628a4a05613270c9e5b72297a14d5836e2ee6166f7b5109f9197e",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "10.933333",
+    "height" : 1200,
+    "nb_read_frames" : "328",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/zh-Hant/work.jpg",
+  "posterSHA256" : "2342168636eb7ad5c37515305b3e1cb406c824a1fe6501372ac981190bda5bd6",
+  "posterSeconds" : 7.54,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/zh-Hant/work.timeline.json",
+  "presentationTimelineSHA256" : "d2dfc96057d667f184b06fc4066e53bedcb717dada9054166b96bc6983b5d573",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 10.933333333,
+    "error" : null,
+    "frames" : 328,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 328,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/zh-Hant-work-06/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英文",
+        "       AXPopUpButton AXValue=中文（台灣）"
+      ],
+      "actualTranslationText" : "專案概述\n下一次更新定於週五進行。\n任務\n專案團隊\n當前狀態\n登入頁面\n設計團隊\n完成\n付款測試\n開發團隊\n擱置\n幫助中心\n支援團隊\n稽核中",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-work-06/capture-translated-ax.txt",
+      "evidenceSHA256" : "6fb50b958e845e958836ef381d072d0f65678ab08a9c497912e4d95db502eb45",
+      "film" : "work",
+      "locale" : "zh-Hant",
+      "source" : "en-US",
+      "target" : "zh-Hant",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-work-06",
+    "film" : "work",
+    "hashes" : {
+      "capture-demo.json" : "68410c054612d2562127c49254aafa8b8ea58fd5320888c4b412bb3c0724cdfa",
+      "capture-demo.mov" : "be326a4f9cf1fde8effdc965cdbcd5ab49d612bce11a638fcea9c1b58ddcb54e",
+      "capture-demo.ready.json" : "c45aeececc400f3191eef259e144f726e464b25357d3d08b524d32dfd3312cd9",
+      "capture-translated-ax.txt" : "6fb50b958e845e958836ef381d072d0f65678ab08a9c497912e4d95db502eb45",
+      "presentation.json" : "d2dfc96057d667f184b06fc4066e53bedcb717dada9054166b96bc6983b5d573",
+      "scene.json" : "8ebc370a2dbb6c6a2dc855084717378985435c0202e4778a1a55bd615fe507e2"
+    },
+    "locale" : "zh-Hant",
+    "posterSeconds" : 7.54,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/zh-Hant/work.ass",
+  "subtitlesSHA256" : "c8130a40ef8216a60fe56e26645f7fc1382168f18d94b1a658b1d0efb9b9de58",
+  "translationLanguage" : "zh-Hant",
+  "uiLanguage" : "zh-Hant",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
+}

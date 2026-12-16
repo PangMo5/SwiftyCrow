@@ -1,40 +1,43 @@
 {
-  "captureEpochUptimeNanoseconds" : 3551506291375,
-  "durationSeconds" : 20.600000000000001,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "live",
+  "style": "story",
+  "uiLanguage": "zh-Hans",
+  "durationSeconds": 14.666666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 4046090804958,
+  "events": [
     {
-      "end" : 20.600000000000001,
-      "id" : "live.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "live.chapter",
+      "start": 0,
+      "end": 14.666666666
     },
     {
-      "end" : 2.4687444580004012,
-      "id" : "live.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 8.0190352500003428,
-      "id" : "live.select",
-      "start" : 2.4687444580004012,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.518744,
+      "end": 2.743863
     },
     {
-      "end" : 17.542361750000055,
-      "id" : "live.play",
-      "start" : 8.0190352500003428,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.select",
+      "start": 2.9,
+      "end": 5.813965,
+      "highlight": "字幕区域"
     },
     {
-      "end" : 20.600000000000001,
-      "id" : "live.second",
-      "start" : 17.542361750000055,
-      "track" : "caption"
+      "track": "caption",
+      "id": "live.next",
+      "start": 6.053965,
+      "end": 10.51321,
+      "highlight": "无需暂停"
     }
-  ],
-  "film" : "live",
-  "scenariosSHA256" : "300914fb0b52de6cf328190b48a8aee6daf6cd73833d38fc10c7bcbe5146148f",
-  "schemaVersion" : 1,
-  "uiLanguage" : "zh-Hans"
+  ]
 }

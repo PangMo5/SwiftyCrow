@@ -15,13 +15,8 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:20.53,Chapter,,0,0,0,,{\fad(100,100)}실시간 번역 · 영상 활용 예시
-Dialogue: 0,0:00:00.00,0:00:02.46,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.46,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}영상 자막을 읽을 때도 활용할 수 있어요.
-Dialogue: 0,0:00:02.46,0:00:07.94,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:02.46,0:00:07.94,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}번역할 영역을 한 번 지정해요.
-Dialogue: 0,0:00:07.94,0:00:17.48,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:07.94,0:00:17.48,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}영상을 멈추지 않고 번역을 읽어요.
-Dialogue: 0,0:00:17.48,0:00:20.53,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:17.48,0:00:20.53,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}영역 안의 글이 바뀌면 이어서 번역해요.
-Dialogue: 1,0:00:17.48,0:00:20.53,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}다시 캡처하지 않아도 돼요.
+Dialogue: 1,0:00:00.00,0:00:14.80,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   실시간 자막
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}자막을 놓치면 다시 돌려 봐야 할까?
+Dialogue: 1,0:00:00.51,0:00:02.84,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘2
+Dialogue: 1,0:00:02.90,0:00:05.90,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}{\1c&H82D1FF&}자막 영역{\1c&HF8FEFE&}을 한 번만 선택하세요.
+Dialogue: 1,0:00:06.14,0:00:10.62,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}영상을 {\1c&H82D1FF&}멈추지 않아도{\1c&HF8FEFE&} 다음 자막이 번역돼요.

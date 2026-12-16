@@ -1,52 +1,56 @@
 {
-  "captureEpochUptimeNanoseconds" : 3417806473875,
-  "durationSeconds" : 29.199999999999999,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "compare",
+  "style": "story",
+  "uiLanguage": "ja",
+  "durationSeconds": 13.166666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 2861478478833,
+  "events": [
     {
-      "end" : 29.199999999999999,
-      "id" : "compare.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "compare.chapter",
+      "start": 0,
+      "end": 13.166666666
     },
     {
-      "end" : 2.4854801249998673,
-      "id" : "compare.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 9.6859439160002694,
-      "id" : "compare.select",
-      "start" : 2.4854801249998673,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 2",
+      "start": 0.522489,
+      "end": 2.605865
     },
     {
-      "end" : 15.505133250000199,
-      "id" : "compare.separate",
-      "start" : 9.6859439160002694,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.separate",
+      "start": 2.9,
+      "end": 5.659177,
+      "highlight": "別のウインドウ"
     },
     {
-      "end" : 19.399282916000175,
-      "id" : "compare.next",
-      "start" : 15.505133250000199,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "ctrl + alt - m",
+      "start": 4.522898,
+      "end": 6.352898
     },
     {
-      "end" : 23.732190125000216,
-      "id" : "compare.hide",
-      "start" : 19.399282916000175,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.clue",
+      "start": 5.729177,
+      "end": 8.468796,
+      "highlight": "望遠鏡のそば"
     },
     {
-      "end" : 29.199999999999999,
-      "id" : "compare.recall",
-      "start" : 23.732190125000216,
-      "track" : "caption"
+      "track": "caption",
+      "id": "compare.next",
+      "start": 10.16416,
+      "end": 13.086667,
+      "highlight": "同じウインドウ"
     }
-  ],
-  "film" : "compare",
-  "scenariosSHA256" : "300914fb0b52de6cf328190b48a8aee6daf6cd73833d38fc10c7bcbe5146148f",
-  "schemaVersion" : 1,
-  "uiLanguage" : "ja"
+  ]
 }

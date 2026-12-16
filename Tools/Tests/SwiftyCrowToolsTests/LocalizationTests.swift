@@ -151,6 +151,22 @@ struct LocalizationTests {
     try CatalogChecks(workspace: workspace).all()
   }
 
+  @Test(arguments: locales)
+  func `localized documentation renders emphasis around UI labels`(_ locale: String) throws {
+    let docs = DocumentBuilder(workspace: workspace)
+    for name in docs.documents {
+      let file = docs.destination(name, locale)
+      let html = try MarkdownStructure.html(file.text())
+      // Punctuation next to a particle can leave the literal delimiters in the rendered text.
+      try translationTree(html).walk { node in
+        guard node.tag != "code", node.tag != "pre" else { return }
+        for text in node.children.compactMap(\.text) where text.contains("**") {
+          Issue.record("Unparsed emphasis in \(locale)/\(name): \(text)")
+        }
+      }
+    }
+  }
+
   // MARK: Private
 
   private var workspace: Workspace {

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "film": "work",
+  "style": "story",
+  "uiLanguage": "zh-Hant",
+  "durationSeconds": 10.933333333,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 4733018822625,
+  "events": [
+    {
+      "track": "chapter",
+      "id": "work.chapter",
+      "start": 0,
+      "end": 10.933333
+    },
+    {
+      "track": "caption",
+      "id": "work.intro",
+      "start": 0,
+      "end": 2.81
+    },
+    {
+      "track": "keys",
+      "chord": "shift + cmd - 1",
+      "start": 0.516982,
+      "end": 2.742076
+    },
+    {
+      "track": "caption",
+      "id": "work.select",
+      "start": 2.9,
+      "end": 5.71,
+      "highlight": "標題和表格"
+    },
+    {
+      "track": "caption",
+      "id": "work.read",
+      "start": 5.85,
+      "end": 10.753333,
+      "highlight": "以顏色區分的狀態"
+    }
+  ]
+}

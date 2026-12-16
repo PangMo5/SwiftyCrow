@@ -4,242 +4,122 @@
     {
       "actualLanguageEvidence" : {
         "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=영어",
-          "       AXPopUpButton AXValue=한국어"
+          "       AXPopUpButton AXValue=Korean",
+          "       AXPopUpButton AXValue=English"
         ],
-        "actualTranslationText" : "방문을 계획하십시오\n등대는 정오에 열립니다.\n동쪽 부두에서 페리를 타세요.\n마지막 귀환 보트는 6시에 출발합니다.",
-        "evidenceFile" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/tour-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "2f6d33a70bd8ed979acbd5d32deb3738f82870434e786d62ef89cfbbef5db90b",
+        "actualTranslationText" : "The last ship\nThe ship departs from the east pier.\nWest pier\nEast pier",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-tour-01/capture-translated-ax.txt",
+        "evidenceSHA256" : "1526ba48b4f05059200ce29c6e5df6bfaea2f995d6530ccefe7c5945b6f75d8d",
         "film" : "tour",
-        "locale" : "ko",
-        "source" : "en-US",
-        "target" : "ko-KR",
+        "locale" : "en",
+        "source" : "ko-KR",
+        "target" : "en-US",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/tour-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/en-tour-01",
       "film" : "tour",
       "hashes" : {
-        "capture-demo.json" : "0464268d79a9a05fe9a69a597d7747b2d694ed222a9540492428dfc915718025",
-        "capture-demo.mov" : "8c58f488a346867242aa5c3c55712a433b76ee5aa80acba433d638fb10231aa1",
-        "capture-demo.ready.json" : "c54c237f0b07d7674ffabe6d8a26a3c0e7bfe835f03b61d1163b193e62705f6b",
-        "capture-translated-ax.txt" : "2f6d33a70bd8ed979acbd5d32deb3738f82870434e786d62ef89cfbbef5db90b",
-        "presentation.json" : "acc945c3f666d031db5a4f748341794609810af1d2e5e94cc992f30b054b51a2",
-        "scene.json" : "301ba7e269ace5f490e4453d0e4e53ad8ae84feca3af19a5ba6edcb2e2a15851"
+        "capture-demo.json" : "d51a7c033b80aad33976ce4304810855d7a86d1d59b3de03e9ea713905ae158f",
+        "capture-demo.mov" : "151cab6598e512d69f779c40b307553e09d4803a0714f7efbbce051d3b8dc814",
+        "capture-demo.ready.json" : "1af9fd25448687776dbb7ccf415f570f5ceffb568359bd945785061a161cc67c",
+        "capture-translated-ax.txt" : "1526ba48b4f05059200ce29c6e5df6bfaea2f995d6530ccefe7c5945b6f75d8d",
+        "presentation.json" : "0fba873982e687ceaacf8ca3c20a07272d90fca103ac6e35b7082525bb9b7a3b",
+        "scene.json" : "087de5bda800f7f87f42c4b2f75b8692a399e3a3bc2008a43d2d313712e13098"
       },
-      "locale" : "ko",
-      "posterSeconds" : 10,
-      "review" : "DemoLab/Edits/korean-2.10-review.md",
-      "reviewSHA256" : "8cb44a7f1fae044c2a1d6f386c7265f638b94d68e89f0461e128467a3f8bfb22"
+      "locale" : "en",
+      "posterSeconds" : 8.1476,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
         "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=영어",
-          "       AXPopUpButton AXValue=한국어"
+          "       AXPopUpButton AXValue=Korean",
+          "       AXPopUpButton AXValue=English"
         ],
-        "actualTranslationText" : "현장 카메라\n빠른 시작 / 03\n전원 버튼\n01 배터리를 삽입하십시오\n아래쪽에 있는 커버를 열어 주세요.\n배터리를 딸깍이 날 때까지 삽입하십시오.\n02 카메라를 켜세요\n전원 버튼을 2초간 눌러 주세요.\n배터리\n촬영할 때 렌즈 캡을 뜈 상태로 유지하십시오.\n주의\n불빛이 깜박일 때 배터리를 분리하지 마십시오.",
-        "evidenceFile" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/capture-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "551873cf520b4d348c1dffa97e907dce42c1327e9f49565b65db6c649e54e067",
+        "actualTranslationText" : "How to use the camera\n01 / 08\n•\nPower button\nTurn on the camera\nPress the power button for 2 seconds.\n•\nPhoto shoot\nPress the shutter button to take a picture.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-capture-02/capture-translated-ax.txt",
+        "evidenceSHA256" : "ecf95a800947e0b36fddc198ee500893e77963c102bf6d92d8cb4a4dcbba8170",
         "film" : "capture",
-        "locale" : "ko",
-        "source" : "en-US",
-        "target" : "ko-KR",
+        "locale" : "en",
+        "source" : "ko-KR",
+        "target" : "en-US",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/capture-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/en-capture-02",
       "film" : "capture",
       "hashes" : {
-        "capture-demo.json" : "965b51aea55fcc715f046bfee176598bb66e177a8daa7200f7d5234feec6829c",
-        "capture-demo.mov" : "ebbb68df09a546603ae25413d12434105b20f757e215f27c3582e5a6414023d8",
-        "capture-demo.ready.json" : "4a863a3f36706bcb74aca17f3698a67f272d5e292c799a3ebf703767cd93536b",
-        "capture-translated-ax.txt" : "551873cf520b4d348c1dffa97e907dce42c1327e9f49565b65db6c649e54e067",
-        "presentation.json" : "be87ea6946a31c543a90e83024232138a13e9512479a1672ef409d77d01d6a5d",
-        "scene.json" : "dacf146c8ed7d80599cc5a54fcc6cbfabe808678479ce74aef53a96d44be7c30"
+        "capture-demo.json" : "d36dabf091e6f069e544c379a74960b9f7de88f6288f0be6727e1a2d8896f395",
+        "capture-demo.mov" : "474c39eab93ba29f1cece5d144b5c151106e69c006d2190d2bd118c3ad115610",
+        "capture-demo.ready.json" : "09c95db95a2ca98686425c24302348fae1247d5666dbb14efb90665e40109df9",
+        "capture-translated-ax.txt" : "ecf95a800947e0b36fddc198ee500893e77963c102bf6d92d8cb4a4dcbba8170",
+        "presentation.json" : "4bbe6142582a3086427ad04290e3afefd24a6cf1ad0daf75ab0b4cdd4d2e81a8",
+        "scene.json" : "97a9f8303d3705336192404d915a738b605118177bff202d2bafa7d0d85962d1"
       },
-      "locale" : "ko",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/korean-2.10-review.md",
-      "reviewSHA256" : "8cb44a7f1fae044c2a1d6f386c7265f638b94d68e89f0461e128467a3f8bfb22"
+      "locale" : "en",
+      "posterSeconds" : 5.5023,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
         "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=영어",
-          "       AXPopUpButton AXValue=한국어"
+          "       AXPopUpButton AXValue=Korean",
+          "       AXPopUpButton AXValue=English"
         ],
-        "actualTranslationText" : "물체가 빛을 차단하면 그림자가 형성됩니다.",
-        "evidenceFile" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/live-final-01/live-translated-ax.txt",
-        "evidenceSHA256" : "ffb594f4360cbc9ba17aaba99985c54582f029c5e0ee7e371ccd71bddf6c7db7",
+        "actualTranslationText" : "The shadow is the shortest at noon.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-live-03/live-translated-ax.txt",
+        "evidenceSHA256" : "47331819d90b096ded6b59fb19ad0245393142dcbcd91856e177b87f200ec84a",
         "film" : "live",
-        "locale" : "ko",
-        "source" : "en-US",
-        "target" : "ko-KR",
+        "locale" : "en",
+        "source" : "ko-KR",
+        "target" : "en-US",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/live-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/en-live-03",
       "film" : "live",
       "hashes" : {
-        "capture-demo.json" : "38767999d6d766997f46b812336fdd71c67829525f0b72e3ac528e11e6499683",
-        "capture-demo.mov" : "a9a8c2e5a93ccb710ac220d601ef6a22f5223f242c2033247cdef463769533bb",
-        "capture-demo.ready.json" : "97e18ffae2343e09e8f72773dd04fbf238300048bf97c3326b079c4dc195c749",
-        "live-translated-ax.txt" : "ffb594f4360cbc9ba17aaba99985c54582f029c5e0ee7e371ccd71bddf6c7db7",
-        "presentation.json" : "96215ad546dea1e0a3dac2564c05330e227c481e989f62b921b2b093d450276c",
-        "scene.json" : "0af8a89ac0f57d5ab9675795a2dc382eece9cba5624e169f7eb0fde04e78a403"
+        "capture-demo.json" : "96cbe51e518029e14d0b07881ae0f91f9e375f529d1369fc641f5ccceda1108f",
+        "capture-demo.mov" : "f76e8fbe8ec8f9c72560d2e9354fc4c73448d08b411d42f5600e38a4a4a7f345",
+        "capture-demo.ready.json" : "bfe0201e1f4c5cd23ca4637fe107929b28389d9a69f06b9415398381e9fa581d",
+        "live-translated-ax.txt" : "47331819d90b096ded6b59fb19ad0245393142dcbcd91856e177b87f200ec84a",
+        "presentation.json" : "9dc343fee5d9ed4a54e5e99c795d42fd51b86d97efafdd9b5040e873e631ff60",
+        "scene.json" : "665b9fed43eba6453562478b1ec47946f3a7a516348bc7c1deb4b169ac85182f"
       },
-      "locale" : "ko",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/korean-2.10-review.md",
-      "reviewSHA256" : "8cb44a7f1fae044c2a1d6f386c7265f638b94d68e89f0461e128467a3f8bfb22"
+      "locale" : "en",
+      "posterSeconds" : 7.7481,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
         "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=일본어",
-          "       AXPopUpButton AXValue=한국어"
+          "       AXPopUpButton AXValue=Korean",
+          "       AXPopUpButton AXValue=English"
         ],
-        "actualTranslationText" : "마을을 걷다\n주말의 작은 여행\n강가에 남아 있는 오래된 서점이 있는 풍경.\n산책 메모\n역에서 강까지, 천천히 15분.\n비가 그친 마을을 걸을 때, 오래된 서점의 창문에 불빛이 보였습니다. 점주께서는 따뜻한 차를 준비해 주시고, 여행 이야기를 들어 주셨습니다. 돌아오는 길에 강가의 다리를 건넜습니다. 조용한 물 표면에 저녁 하늘이 비쳐 있었습니다. 다리 건너편에 작은 카페가 있습니다. 창가 자리에서 지도를 펼고, 다음에 걸을 길을 정했습니\n문과 사진: 편집부",
-        "evidenceFile" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/layout-final-01/layout-translated-ax.txt",
-        "evidenceSHA256" : "866dfca9dbada7cb12f49b4562d4bb39a35f5529d96479bc5282ad99fdf3cecb",
-        "film" : "layout",
-        "locale" : "ko",
-        "source" : "ja-JP",
-        "target" : "ko-KR",
-        "targetMatchesUI" : true
-      },
-      "directory" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/layout-final-01",
-      "film" : "layout",
-      "hashes" : {
-        "capture-demo.json" : "c8beef15bbdd269125cdc73779d04ffac3b62f33a461b7cc2cf62e6f03b5e202",
-        "capture-demo.mov" : "097b7e345da16a80acf7bd2fc64a29ffde75ea84e7868f8f0e72763b809fdb99",
-        "capture-demo.ready.json" : "c60d83f9a6f841167ff1612a3e35ef27b2a8559c88be871665bdba7218ebfdc3",
-        "layout-translated-ax.txt" : "866dfca9dbada7cb12f49b4562d4bb39a35f5529d96479bc5282ad99fdf3cecb",
-        "presentation.json" : "4fa4f071be0c0c05f892a924984336e3e2a9cb80af37adb1c8e226a8c1d61e8c",
-        "scene.json" : "b29298ac6a38773eee2c223fb111ab48e2036ca56e1d516883b26afd5519baef"
-      },
-      "locale" : "ko",
-      "posterSeconds" : 12,
-      "review" : "DemoLab/Edits/korean-2.10-review.md",
-      "reviewSHA256" : "8cb44a7f1fae044c2a1d6f386c7265f638b94d68e89f0461e128467a3f8bfb22"
-    },
-    {
-      "actualLanguageEvidence" : {
-        "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=영어",
-          "       AXPopUpButton AXValue=한국어"
-        ],
-        "actualTranslationText" : "천문학자\n황동 열쇠가 필요합니다.\n오래된 망원경 옆에서 찾아보세요.",
-        "evidenceFile" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/compare-final-01/compare-restored-ax.txt",
-        "evidenceSHA256" : "ad65339f7377f409c29734213c6cfa381a422919d3fa9cb7795aa4105e15c14c",
+        "actualTranslationText" : "I found the key! The door is open.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-compare-02/compare-restored-ax.txt",
+        "evidenceSHA256" : "8e3d73684ad708eb6df6340d06bce6a4184bfd2ddfb9dfba844b18c080494e02",
         "film" : "compare",
-        "locale" : "ko",
-        "source" : "en-US",
-        "target" : "ko-KR",
+        "locale" : "en",
+        "source" : "ko-KR",
+        "target" : "en-US",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/korean-retake-20260915/ko/compare-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/en-compare-02",
       "film" : "compare",
       "hashes" : {
-        "capture-demo.json" : "d50ebfbdcbbeafe2cad83e4e9a1d6f497df65b7045f3735f4581e423c8cae47e",
-        "capture-demo.mov" : "393aa12d97b96e7e05f4d180362f043a5c037acb57418904e8912645925b5e05",
-        "capture-demo.ready.json" : "c90b3a68831d3591d01299c4e0667759d8da33ada62a51235278076fea311ca9",
-        "compare-restored-ax.txt" : "ad65339f7377f409c29734213c6cfa381a422919d3fa9cb7795aa4105e15c14c",
-        "presentation.json" : "11e9f82ae1b9ac75e44a055ca929a3cf97a69f6dd836905abf6786d7715ebdf9",
-        "scene.json" : "cef6fcd3e5f51fbaacef1202b9063775c42c29df9b6ab4fa866f4bc7b688d747"
-      },
-      "locale" : "ko",
-      "posterSeconds" : 27,
-      "review" : "DemoLab/Edits/korean-2.10-review.md",
-      "reviewSHA256" : "8cb44a7f1fae044c2a1d6f386c7265f638b94d68e89f0461e128467a3f8bfb22"
-    },
-    {
-      "actualLanguageEvidence" : {
-        "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=Korean",
-          "       AXPopUpButton AXValue=English"
-        ],
-        "actualTranslationText" : "Visit guide\nThe lighthouse opens at noon.\nTake a boat from the east pier.\nThe last ship departs at 6 p.m.",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/en/tour-final-02/capture-translated-ax.txt",
-        "evidenceSHA256" : "8ede16149019fd64c8f8973493c085921aa0cfd56afb47164f96a8718a4c3d42",
-        "film" : "tour",
-        "locale" : "en",
-        "source" : "ko-KR",
-        "target" : "en-US",
-        "targetMatchesUI" : true
-      },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/en/tour-final-02",
-      "film" : "tour",
-      "hashes" : {
-        "capture-demo.json" : "731a4c03759dc0322cdeab74e3291e0c293c8d78a5b8cbd1889a020c25e12a8d",
-        "capture-demo.mov" : "93bf499008c692be794baa66e474064783465a835e6eba3b898ab6640a56a121",
-        "capture-demo.ready.json" : "6f41b6aaee1f77665a34339467455027058b2fccd95b12b321fda3f9d1997997",
-        "capture-translated-ax.txt" : "8ede16149019fd64c8f8973493c085921aa0cfd56afb47164f96a8718a4c3d42",
-        "presentation.json" : "55afc09b9d12efe3d9b62d6e044a9e411bd908a5f1ffa39c99b8a2dc8fe3b1cd",
-        "scene.json" : "9100508d563b3eb1f887ed4bdb9ab1c144bc6c267b74fe50027ce1b0f1cdb2a9"
+        "capture-demo.json" : "c0e938b924737f01be1513bd660c0e3a86976fa081fc84470921423e64bc95cc",
+        "capture-demo.mov" : "e84414972d60c91405d3c32b1d805cf2491a4e867062146283b4827b20e05d16",
+        "capture-demo.ready.json" : "3d2a6e29c5fb54a798ed6b19dfe5a220a4fa774e2d9c60cb3f53710b8fb6079c",
+        "compare-restored-ax.txt" : "8e3d73684ad708eb6df6340d06bce6a4184bfd2ddfb9dfba844b18c080494e02",
+        "presentation.json" : "f502c0254d8abebc40d041728435af44945b07dca28cd82cb1d1a215af4b0d70",
+        "scene.json" : "cb5e71c0b5886e4c49e32d8d7bf1c74f0d91f3a2f00d4b812fd79a3d168949eb"
       },
       "locale" : "en",
-      "posterSeconds" : 10,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
-    },
-    {
-      "actualLanguageEvidence" : {
-        "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=Korean",
-          "       AXPopUpButton AXValue=English"
-        ],
-        "actualTranslationText" : "On-site camera\nQuick start / 03\nPower button\n01 Put in the battery\nOpen the bottom cover.\nInsert the battery until it clicks.\n02 Turn on the camera\nPress and hold the power button for 2 seconds.\nThe battery\nPeel off the lens cover when shooting.\nPrinciple\nDon't remove the battery when the indicator light flashes.",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/en/capture-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "2464c9e677026fc0dba3590da4394338afeb3f1d905f5cd32c2469d6c2367520",
-        "film" : "capture",
-        "locale" : "en",
-        "source" : "ko-KR",
-        "target" : "en-US",
-        "targetMatchesUI" : true
-      },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/en/capture-final-01",
-      "film" : "capture",
-      "hashes" : {
-        "capture-demo.json" : "61c021c41cde1b633819b99a9bfc3bf79994882feed8c7975316da34d80194e0",
-        "capture-demo.mov" : "fe51407334e4d59d799da9622337f674a185e7d7896f0dc9607702e27ddf1b94",
-        "capture-demo.ready.json" : "246e46bae7bf63f344dcc0e894b267029910dae9a2e924cb8c01c32e17afc3f5",
-        "capture-translated-ax.txt" : "2464c9e677026fc0dba3590da4394338afeb3f1d905f5cd32c2469d6c2367520",
-        "presentation.json" : "2648044bb226d0a035de102b9796f6874ebc1181af47717ccc7497124e591b3f",
-        "scene.json" : "4f4a98ecba3dacc799037dad5be41c0d7f69527c70e0cd7a182a21fdbb57e605"
-      },
-      "locale" : "en",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
-    },
-    {
-      "actualLanguageEvidence" : {
-        "actualLanguagePickerValues" : [
-          "       AXPopUpButton AXValue=Korean",
-          "       AXPopUpButton AXValue=English"
-        ],
-        "actualTranslationText" : "When an object blocks the light, a shadow is created.",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/en/live-final-01/live-translated-ax.txt",
-        "evidenceSHA256" : "03f6711f366869acf7e6fdc162f4679413ac48d866ab65c011741e7197f77edc",
-        "film" : "live",
-        "locale" : "en",
-        "source" : "ko-KR",
-        "target" : "en-US",
-        "targetMatchesUI" : true
-      },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/en/live-final-01",
-      "film" : "live",
-      "hashes" : {
-        "capture-demo.json" : "a11cae2583f00ffa7df0a17c261bd5a3b70a726f2281a13a19318bb7160098da",
-        "capture-demo.mov" : "c19db41ceb0ef1598bafda3542a2aee6a8f88795900081e42f41f049ee8c3439",
-        "capture-demo.ready.json" : "1b17e55caad6551dd088e1b42097eda518486b1b5301b5e9625538e5a431901a",
-        "live-translated-ax.txt" : "03f6711f366869acf7e6fdc162f4679413ac48d866ab65c011741e7197f77edc",
-        "presentation.json" : "684a2282189c6e6d7628b1bacbb353fccb8b5977b7c31e36e09f391cd886e660",
-        "scene.json" : "c59c53ee75cf7208db0b03b2147d479df9fafbf98049aec1cf32dc45255a3d4c"
-      },
-      "locale" : "en",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 6.9951,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -247,29 +127,29 @@
           "       AXPopUpButton AXValue=Japanese",
           "       AXPopUpButton AXValue=English"
         ],
-        "actualTranslationText" : "Walk around the town\nA small weekend trip\nThe scenery of an old bookstore that remains along the river.\nMemo for a walk\nFrom the station to the river, fifteen minutes slowly.\nWhen I walked through the town after the rain, I saw a light in the window of an old bookstore. The owner prepared warm tea and listened to the story of the trip. On the way back, I crossed the bridge along the river. The evening sky was reflected on the quiet water. There is a small coffee shop across the bridge. I spread the map at the window seat and decided on the next way to walk. If you walk without rushing, there will be new discoveries in your usual town.\nText and photos: Editorial Department",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/en/layout-final-02/layout-translated-ax.txt",
-        "evidenceSHA256" : "8ee2f099f9d9cf2da27fa106fd756833cc0a16d2135b2b3eedaca939631943f6",
+        "actualTranslationText" : "A small bookstore and a white cat\nWhen I was walking along the river after the rain, I found a small bookstore. A white cat was sleeping by the window.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-layout-06/layout-translated-ax.txt",
+        "evidenceSHA256" : "9a0f148d2293831798ac41be5df258f530bd9b4840bc335a1b70ae226a595650",
         "film" : "layout",
         "locale" : "en",
         "source" : "ja-JP",
         "target" : "en-US",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/en/layout-final-02",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/en-layout-06",
       "film" : "layout",
       "hashes" : {
-        "capture-demo.json" : "cb8eea0dbbe2615817cb66ede64edf5e70391a65b7b57ed388690c7ceaa1417b",
-        "capture-demo.mov" : "05155a59dd7435e1cf736803f4a900f691a207f61f93093595b9cd3ad1216f29",
-        "capture-demo.ready.json" : "131325effa7afd3ea7f3fc85abac2f84a6f1fd8c32eeac4bbf4bb4dd5ee90409",
-        "layout-translated-ax.txt" : "8ee2f099f9d9cf2da27fa106fd756833cc0a16d2135b2b3eedaca939631943f6",
-        "presentation.json" : "c6acfe54f6241facb7b8130129d28940573e99920f01c337152e0a792a52b430",
-        "scene.json" : "b99367ebf477affac237a334fc95736376e2f9e67957e3c41ecad2c5409135d7"
+        "capture-demo.json" : "d880792a9f9ee843ed1bc4381711d575cfd4477b9d9cc0b70f2ee6ca4360ef40",
+        "capture-demo.mov" : "97d0764cea689573b24112126b3a983937ddc8ffb67e36abed24887224f6300f",
+        "capture-demo.ready.json" : "2bda6e40b3e18af2a657c97be1d15be99dff22ced9e6f172e973339afade69ed",
+        "layout-translated-ax.txt" : "9a0f148d2293831798ac41be5df258f530bd9b4840bc335a1b70ae226a595650",
+        "presentation.json" : "3d3b7efc6bd0b795c66276ec39b68bbabedcbcdaa7f51106791bffa5fa241f47",
+        "scene.json" : "884d10964ce39cb74a7589e773742a36c6f10e0d1c21ddea1e9173779dc9cf0e"
       },
       "locale" : "en",
-      "posterSeconds" : 14,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.9828,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -277,29 +157,209 @@
           "       AXPopUpButton AXValue=Korean",
           "       AXPopUpButton AXValue=English"
         ],
-        "actualTranslationText" : "An astronomer\nI need a brass key.\nLook for it next to the old telescope.",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/en/compare-final-01/compare-restored-ax.txt",
-        "evidenceSHA256" : "09d7d0e2316a2f26ab0e07e7b0417d81c91695f74d4907d6bf4d9d394e568b9d",
-        "film" : "compare",
+        "actualTranslationText" : "Project outline\nThe next update is scheduled for Friday.\nWork\nTeam in charge\nProgress\nLogin screen\nDesign team\nCompleted\nPayment test\nDevelopment team\nOn hold\nHelp\nSupport team\nReviewing",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-work-05/capture-translated-ax.txt",
+        "evidenceSHA256" : "bf6013c516763fafc0f58c8ff7d46ffb48f8cfa91269fb220ff018a7b682bb5c",
+        "film" : "work",
         "locale" : "en",
         "source" : "ko-KR",
         "target" : "en-US",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/en/compare-final-01",
-      "film" : "compare",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/en-work-05",
+      "film" : "work",
       "hashes" : {
-        "capture-demo.json" : "2def9f71edcece3bd0c2a06bd77dc469d48992d3df565e4894d820fbf468371f",
-        "capture-demo.mov" : "53155e561b7c97c55cb68e6aa4dcf8e17934bf0d7a3a9a68419bf56802f45c11",
-        "capture-demo.ready.json" : "f946f586b16226dc1c545a2aad8a32299171ae73c948b6703b6191c40670d0bc",
-        "compare-restored-ax.txt" : "09d7d0e2316a2f26ab0e07e7b0417d81c91695f74d4907d6bf4d9d394e568b9d",
-        "presentation.json" : "17b01592ab6269b5804f314e82e2619f7af0bc3527c6c80ccc493736ec975298",
-        "scene.json" : "1d8d3daf9ee26763a80f0ef98c367444f1be0bf64e36857bfe339587e9e7e03e"
+        "capture-demo.json" : "a6c53ab8aa7ee2f7479a66a03a5997e14a4a48dc6410904c313420b39942eea8",
+        "capture-demo.mov" : "afd91c479e013ad3faee06ca69798133104063403cd320cec106fc669e61e37f",
+        "capture-demo.ready.json" : "d8f7f9c71f6ce6702a4c8fd6d3d9206c00f081eaf047236309b0e7b43962875f",
+        "capture-translated-ax.txt" : "bf6013c516763fafc0f58c8ff7d46ffb48f8cfa91269fb220ff018a7b682bb5c",
+        "presentation.json" : "146cac23e1cffdf4e99b97425e682c6ff496309509b871af251a1149a34e08a0",
+        "scene.json" : "c7a9396f166f71a27e7129f842a54e84c4265eae2ea7acdca8e60895a66bc09e"
       },
       "locale" : "en",
-      "posterSeconds" : 26.866666666,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 7.54,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=영어",
+          "       AXPopUpButton AXValue=한국어"
+        ],
+        "actualTranslationText" : "마지막 페리\n페리는 동쪽 부두에서 출발합니다.\n서쪽 부두\n동쪽 부두",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-tour-04/capture-translated-ax.txt",
+        "evidenceSHA256" : "ffe97a40337ce34b8b9dc4b8ceeab7ae74226eca554f4f44980587736c502a5c",
+        "film" : "tour",
+        "locale" : "ko",
+        "source" : "en-US",
+        "target" : "ko-KR",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-tour-04",
+      "film" : "tour",
+      "hashes" : {
+        "capture-demo.json" : "cce07f395328fda73ac10a253004e31c244c10ec2380313850c7dd319e97a8eb",
+        "capture-demo.mov" : "c5389e4addffad4fe2b307e28a08eef7cbbed8b25d011d8f0bf037227ca89871",
+        "capture-demo.ready.json" : "da5f2483beab2466461f2c2cee842e22e19a90c8d25ef7b4135c1abd6f49a3ca",
+        "capture-translated-ax.txt" : "ffe97a40337ce34b8b9dc4b8ceeab7ae74226eca554f4f44980587736c502a5c",
+        "presentation.json" : "70891a5e60087017f5455709302f6c48d76725ffe924eec8417ea069b3ceb7ca",
+        "scene.json" : "5609655a4e0161eabdc2709af2b531724ea98b49084ee5f8d5cce072e06be487"
+      },
+      "locale" : "ko",
+      "posterSeconds" : 8.4822,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=영어",
+          "       AXPopUpButton AXValue=한국어"
+        ],
+        "actualTranslationText" : "시작하기\n01 / 08\n•\n카메라를 켜세요.\n전원 버튼\n전원 버튼을 2초 동안 눌러 주세요.\n•\n사진을 찍으세요.\n셔터 버튼을 눌러 사진을 찍으세요.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-capture-02/capture-translated-ax.txt",
+        "evidenceSHA256" : "6c004f5fdb4ac2dd99af869a90452306ec492bb55cefb5e55c02b7751ee5084b",
+        "film" : "capture",
+        "locale" : "ko",
+        "source" : "en-US",
+        "target" : "ko-KR",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-capture-02",
+      "film" : "capture",
+      "hashes" : {
+        "capture-demo.json" : "f2ca2addb7b396ae49377c8ca44877eb7930c8e8f7a64cbfac4479923c440f1d",
+        "capture-demo.mov" : "df5760edb88d836cca46085a8c1e57cae296ba46a3076feb3be6d27377818de1",
+        "capture-demo.ready.json" : "cebaa126dc27e0a508b6ec60cf5af57a5ee851123dfdbe6cf7e154557334ae2a",
+        "capture-translated-ax.txt" : "6c004f5fdb4ac2dd99af869a90452306ec492bb55cefb5e55c02b7751ee5084b",
+        "presentation.json" : "c89037aa4a3724572dc521d77d4394722d1a9fe5ff46098e9d107df3ada8d070",
+        "scene.json" : "b5c7e1e77f718eb7f9c144ac7c5bfb9bf16b8d64dfb69bfc1909967f8f8ffb8f"
+      },
+      "locale" : "ko",
+      "posterSeconds" : 4.9677,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=영어",
+          "       AXPopUpButton AXValue=한국어"
+        ],
+        "actualTranslationText" : "그림자는 정오에 가장 짧습니다.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-live-06/live-translated-ax.txt",
+        "evidenceSHA256" : "3e00cd6403c4dff394cefccd5a950c3f1360a9d36c4503a33f204342a5737bcf",
+        "film" : "live",
+        "locale" : "ko",
+        "source" : "en-US",
+        "target" : "ko-KR",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-live-06",
+      "film" : "live",
+      "hashes" : {
+        "capture-demo.json" : "b7abb16aacf8eeaa2700d335c2f0229d4c346dfe93678fd525187cb2ddd42018",
+        "capture-demo.mov" : "151cefa9fbc222921baa3558f72140b25814fd6187ec416c50f38ab110edd515",
+        "capture-demo.ready.json" : "7e6d7619b82eb070de72e122807843373132bfebc6b12e4aa855fecf4ca134ab",
+        "live-translated-ax.txt" : "3e00cd6403c4dff394cefccd5a950c3f1360a9d36c4503a33f204342a5737bcf",
+        "presentation.json" : "55aeb78305eafcdd039e7896d6020080b9686f1f7b921c9ee51c87a1d64d3077",
+        "scene.json" : "894b526cdbd8275c6ad52d0ab06f77d0287293cef5c756cc723ef102ab5faa47"
+      },
+      "locale" : "ko",
+      "posterSeconds" : 7.9265,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=영어",
+          "       AXPopUpButton AXValue=한국어"
+        ],
+        "actualTranslationText" : "열쇠를 찾으셨습니다! 문이 열려 있습니다.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-compare-01/compare-restored-ax.txt",
+        "evidenceSHA256" : "fa31385177a06b92d4a5dbf49b9ff1d11cea6c8e75e4d2d63ce67216473c220b",
+        "film" : "compare",
+        "locale" : "ko",
+        "source" : "en-US",
+        "target" : "ko-KR",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-compare-01",
+      "film" : "compare",
+      "hashes" : {
+        "capture-demo.json" : "f650228762db447f3b3eef64d64a2abe6dfa68337b0dfe4c1c32b924647f1dd7",
+        "capture-demo.mov" : "45f7ae10fb3dd6ed14271f004c5d1d0aed89fc762868069f69671b155859add9",
+        "capture-demo.ready.json" : "78fe7c25be3415cbdeae19b4dd24a5b3b52f9cc2e8419e007c74a7080f60b197",
+        "compare-restored-ax.txt" : "fa31385177a06b92d4a5dbf49b9ff1d11cea6c8e75e4d2d63ce67216473c220b",
+        "presentation.json" : "d560ed533f732873f81f34de63ef88d4b6fef25be10322cc049d3c7d08565b7a",
+        "scene.json" : "82eb805ac2b33b8b336ef448611a697e9422eb5378eee680cb773094408a6eb2"
+      },
+      "locale" : "ko",
+      "posterSeconds" : 6.7917,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=일본어",
+          "       AXPopUpButton AXValue=한국어"
+        ],
+        "actualTranslationText" : "강가에 있는 서점\n저는 서점에 들어갔습니다.\n오래된 서점의 창문에 불이 켜졌습니다.\n비가 그친 뒤 강가를 걸었습니다.",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-layout-07/layout-translated-ax.txt",
+        "evidenceSHA256" : "f092139776630195f194642b64987ca6bb2ef314405aadcb7328fb2a49278549",
+        "film" : "layout",
+        "locale" : "ko",
+        "source" : "ja-JP",
+        "target" : "ko-KR",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-layout-07",
+      "film" : "layout",
+      "hashes" : {
+        "capture-demo.json" : "61bddf2ed63e9a6bda9b9937405807f660f58a8daa67a94fc5df912b44f8f953",
+        "capture-demo.mov" : "9386da31cdc9f2483a0e44a90e612ceebc486d1b7da8f9ef4035ebe1fceb792e",
+        "capture-demo.ready.json" : "b8e406c0953e0a4934e381f5a9aa67fd59ab5344067ea4cc1427d4c9cbd2d3d5",
+        "layout-translated-ax.txt" : "f092139776630195f194642b64987ca6bb2ef314405aadcb7328fb2a49278549",
+        "presentation.json" : "14ffe7e9a738be9b7f70b856e3824f830baddf44d15288936b71ce5fb2119d7d",
+        "scene.json" : "aabaf188c11a755e61fc733394e3453eecb3e15e1fb9f4f351b3d7d70fa476f5"
+      },
+      "locale" : "ko",
+      "posterSeconds" : 5.9868,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=영어",
+          "       AXPopUpButton AXValue=한국어"
+        ],
+        "actualTranslationText" : "프로젝트 개요\n다음 업데이트는 금요일에 예정되어 있습니다.\n작업\n프로젝트 팀\n현재 상태\n로그인 페이지\n디자인 팀\n완료\n결제 테스트\n개발 팀\n보류 중\n도움말 센터\n지원 팀\n검토 중",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ko-work-07/capture-translated-ax.txt",
+        "evidenceSHA256" : "c0bedbb9b37efe843aeab48ec61a89624d5d8bbe8a706c927ee9f01c25148691",
+        "film" : "work",
+        "locale" : "ko",
+        "source" : "en-US",
+        "target" : "ko-KR",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ko-work-07",
+      "film" : "work",
+      "hashes" : {
+        "capture-demo.json" : "68e8d20b2f0aaa5df8e7e9846e03c5bc4da606cda0a7aebb6f6df0bea31af1cc",
+        "capture-demo.mov" : "cd1eb44cb144b8270041091d4c263d8a3cbf3343022d868f6cb18f846f469a13",
+        "capture-demo.ready.json" : "0f2c04a7c8ad3de438cb6fd98a6a7b64bfe8eb7a87b4d193bb6686f1c2012623",
+        "capture-translated-ax.txt" : "c0bedbb9b37efe843aeab48ec61a89624d5d8bbe8a706c927ee9f01c25148691",
+        "presentation.json" : "8f90c08699075efbf01b4935e48f7d7707ecba1fbd31b48c493c181f833a7fe5",
+        "scene.json" : "b4306a4b32fe115310e6f0542abe98016bd7f1bfd1ce47d2c6a475a2cad8d020"
+      },
+      "locale" : "ko",
+      "posterSeconds" : 7.54,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -307,29 +367,29 @@
           "       AXPopUpButton AXValue=英語",
           "       AXPopUpButton AXValue=日本語"
         ],
-        "actualTranslationText" : "ご訪問の計画を立ててください\n灯台は正午に開きます。\n東桟橋からフェリーに乗ってください。\n最後の帰還船は6時に出発します。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/ja/tour-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "0357dae265da34cdd5ce75721f98da536bb1b378c650f65713e6b58e48df0ca8",
+        "actualTranslationText" : "最後のフェリー\nフェリーは東埠頭から出発します。\n西埠頭\n東桟橋",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-tour-02/capture-translated-ax.txt",
+        "evidenceSHA256" : "1c342bfe0a7945e979f5738c88ef9173fd696651005809e4e6f17939a164516c",
         "film" : "tour",
         "locale" : "ja",
         "source" : "en-US",
         "target" : "ja-JP",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/ja/tour-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-tour-02",
       "film" : "tour",
       "hashes" : {
-        "capture-demo.json" : "276dcc9b7963fbec8b2d0f347a16f0842eeaac99064a0307aa141ef40f7258e7",
-        "capture-demo.mov" : "fbda1b0949a4b95a7e62b734c671f593b210a5f0079d1165a1c467266750395d",
-        "capture-demo.ready.json" : "20974c92ae5a46ce521ecedb5f75d9c956c216de4ce514ab8a6259494c246b6d",
-        "capture-translated-ax.txt" : "0357dae265da34cdd5ce75721f98da536bb1b378c650f65713e6b58e48df0ca8",
-        "presentation.json" : "f376fae5d36973490ffda479d0055473c137a71794564485496eb26f190bd3c7",
-        "scene.json" : "759f2eb456bd6f93438fc6c050897e4b43656cf3290d5cade9b10302857ca5ca"
+        "capture-demo.json" : "dc50978f591dfb54aeb5dc2a70109696b7b9dead7ba9c5928c2dcfd713a01e73",
+        "capture-demo.mov" : "6f210aa90d5fa2ade5527787ed998cd98dee0e146363e3aec8c3ef84c8361b17",
+        "capture-demo.ready.json" : "2d5af759748b544e3bf69731abfc6d83c0ab781af3f357d50508e5c778f7886f",
+        "capture-translated-ax.txt" : "1c342bfe0a7945e979f5738c88ef9173fd696651005809e4e6f17939a164516c",
+        "presentation.json" : "6218a818bf238651998c378a3444f517c33b1cf61bf2b93185a9f5de407cacc5",
+        "scene.json" : "52a7e67f5383ea9ab8ed456485c0df30cfff006f4307fed40ea953410f69e66d"
       },
       "locale" : "ja",
-      "posterSeconds" : 10,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 9.0012,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -337,29 +397,29 @@
           "       AXPopUpButton AXValue=英語",
           "       AXPopUpButton AXValue=日本語"
         ],
-        "actualTranslationText" : "フィールドカメラ\nクイックスタート / 03\n電源ボタン\n01 バッテリーを挿入してください\n下部のカバーを開いてください。\nバッテリーをカチッと音がするまで差し込んでください。\n02 カメラをオンにしてください\n電源ボタンを2秒間押し続けてください。\nバッテリー\n撮影中はレンズキャップを外したままにしてください。\n注意\nライトが点滅している間はバッテリーを取り外さないでください。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/ja/capture-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "33051b1009ed23f6b85f1346e5d198305b7a0e9f18f460b43185de06702be6ca",
+        "actualTranslationText" : "はじめに\n01 / 08\n•\nカメラをオンにしてください\n電源ボタン\n電源ボタンを2秒間長押ししてください。\n•\n写真を撮ってください\nシャッターボタンを押して写真を撮ってください。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-capture-02/capture-translated-ax.txt",
+        "evidenceSHA256" : "6a6c830b8ea45a5992505a5a1e0fe3f6ca1194209b82508c33c7ae1ef375fa4a",
         "film" : "capture",
         "locale" : "ja",
         "source" : "en-US",
         "target" : "ja-JP",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/ja/capture-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-capture-02",
       "film" : "capture",
       "hashes" : {
-        "capture-demo.json" : "046cf4af0dc81de4cf13a5be5ed2e27b1989c8896ed387914e4277b9936ad65b",
-        "capture-demo.mov" : "46b7b066dbd12c64e6bce638e99f3638dba6e848f296b53b70105700aa2ef35e",
-        "capture-demo.ready.json" : "8397fdcf4454c3fc6f3a1570ed013c9cd9cb251ece8201bda0d4d0c6a807c519",
-        "capture-translated-ax.txt" : "33051b1009ed23f6b85f1346e5d198305b7a0e9f18f460b43185de06702be6ca",
-        "presentation.json" : "2ab7742b5eae02df74a69156a71c6860b41925e69a30cdb8737fc9601d39c6eb",
-        "scene.json" : "5d0d9de64547a079d0bdeb12ac1e36cf6ab9cef0b9aa450568eede94a7153f00"
+        "capture-demo.json" : "c0cdbec30a797780da111a2933f77a95962f9eb8fb4522f1b5da116d991efe79",
+        "capture-demo.mov" : "501b7ad579683aedbe0a1d0a5cc3ff0f510d8781f7d4c486c40747a2c3aa6697",
+        "capture-demo.ready.json" : "4efae5e764bbc91283ed86bb10439e9d9862dc1a72320bbb8cf7d6fa73ff9a1e",
+        "capture-translated-ax.txt" : "6a6c830b8ea45a5992505a5a1e0fe3f6ca1194209b82508c33c7ae1ef375fa4a",
+        "presentation.json" : "c3b64281d376dd11df73aac1c2eda1c701dea54f0b9121c1a467a3f717f2e681",
+        "scene.json" : "b6cdf8bc25478e7099285f7927ec56cfb39eb668a3f8220249c1964ce7473480"
       },
       "locale" : "ja",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.677,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -367,29 +427,59 @@
           "       AXPopUpButton AXValue=英語",
           "       AXPopUpButton AXValue=日本語"
         ],
-        "actualTranslationText" : "物体が光を遮ると、影が形成されます。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/ja/live-final-01/live-translated-ax.txt",
-        "evidenceSHA256" : "af74b59168a5332f6e89546f00fbf7ce9f099dad395d914d68b28e08994db483",
+        "actualTranslationText" : "影は正午に最も短いです。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-live-04/live-translated-ax.txt",
+        "evidenceSHA256" : "de2e3ea9af63074d62bd76280c0e04ec46237cf6703693cbbe4c59e16655a8c1",
         "film" : "live",
         "locale" : "ja",
         "source" : "en-US",
         "target" : "ja-JP",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/ja/live-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-live-04",
       "film" : "live",
       "hashes" : {
-        "capture-demo.json" : "8cec40ee3ca91993375e45bc83177f5b7c85cef1cb44393662e65bb9cdcc8d91",
-        "capture-demo.mov" : "d566233dadc22b3c9e38a3c197acb11d01b6194e502ad14d9e00f173e8d7429c",
-        "capture-demo.ready.json" : "39c45d40046bb48812911bb90829adf13280066eb2bc7969d9ccc01741e487b5",
-        "live-translated-ax.txt" : "af74b59168a5332f6e89546f00fbf7ce9f099dad395d914d68b28e08994db483",
-        "presentation.json" : "119b07a20176b1b7a2933cf7e4157e967baf3289f2b75b70eb7e305b6d71c289",
-        "scene.json" : "1a3e35de67539956ddd3d113cf27f7c2e699f8186e05862ea9bff7226889db77"
+        "capture-demo.json" : "3bf9dcca2961d65c2c6b4e7156243cbf89074dbd611cfc23808e21a15a82787f",
+        "capture-demo.mov" : "bff62f25029fce8e603a50e7a69a55d026051d7554f269eee77d4da6cd5f9545",
+        "capture-demo.ready.json" : "880b388c7b919af892a2407795be6190957943210ab798b617f2153cc7d978f3",
+        "live-translated-ax.txt" : "de2e3ea9af63074d62bd76280c0e04ec46237cf6703693cbbe4c59e16655a8c1",
+        "presentation.json" : "49e0a03f0209a131fdb7dd8ea780153cda76b7267024dc7c249ee8b8075e56ff",
+        "scene.json" : "aea64dcf4775068ec11ff47390072bb6da75501c44ca07496dabac774c1daf92"
       },
       "locale" : "ja",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 8.0185,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=英語",
+          "       AXPopUpButton AXValue=日本語"
+        ],
+        "actualTranslationText" : "鍵を見つけました！ ドアは開いています。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-compare-01/compare-restored-ax.txt",
+        "evidenceSHA256" : "e57abbbcddfad163ecfa0922249ee2944b6d7f5b824c98e220f1d9b1ee647d49",
+        "film" : "compare",
+        "locale" : "ja",
+        "source" : "en-US",
+        "target" : "ja-JP",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-compare-01",
+      "film" : "compare",
+      "hashes" : {
+        "capture-demo.json" : "02abd7c57c09b2314c206c8ef0ec37fdccb8aad6c8bfc0f61192913599320e36",
+        "capture-demo.mov" : "e35f080fe3ce3c64947183cd2146da8d64d36c5e33fbc7e73d2e4c30e4489443",
+        "capture-demo.ready.json" : "9a2c5cb3ecf6ec090b6d4d567e9973fdfe5d27f71b3503816576cb52952d636d",
+        "compare-restored-ax.txt" : "e57abbbcddfad163ecfa0922249ee2944b6d7f5b824c98e220f1d9b1ee647d49",
+        "presentation.json" : "d53e973268fe181cb03eb3c821d0d205aff6039ddfc41dabc7e5b9810141f594",
+        "scene.json" : "9a56d3a6378912e61be5cf62994fea65e47497c2b1da8856d33562a57e8f650b"
+      },
+      "locale" : "ja",
+      "posterSeconds" : 6.8442,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -397,29 +487,29 @@
           "       AXPopUpButton AXValue=中国語（台湾）",
           "       AXPopUpButton AXValue=日本語"
         ],
-        "actualTranslationText" : "週末の小さな旅行\n小さな町を散歩する\n川辺の古い書店は、静かに来訪者をお待ちしております。\n散歩ノート\n駅から川辺まで、ゆっくり歩いて十五分です。\n午後に小さな町の通りを歩いていると、古い書店の窓辺に灯りが灯っているのを見ました。 店主は熱いお茶をご用意になり、旅の途中での私のお話をお聞きください。 帰路の際、私は川辺の小さな橋を渡りました。 静かな水面が夕暮れの空を映し出す。 橋の向こう側にカフェがあります。 窓辺で地図を広げ、次の散歩のルートを決めます。 足をゆっくりにすれば、小さな町でも新たな発見をもたらすことができます。\n文字と写真：編集部",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/ja/layout-final-02/layout-translated-ax.txt",
-        "evidenceSHA256" : "d620e73090fcc48590626ad28d1ab0c5f021b07f835e44bc69dca7d07be99a42",
+        "actualTranslationText" : "川辺の書店\n私はあの書店に入りました。\n古い書店の窓辺に灯りが灯りました。\n雨の後、私は川岸を散歩しました。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-layout-02/layout-translated-ax.txt",
+        "evidenceSHA256" : "4608fbc5bc5a562fde6c285dcd564b06acf0d6e60294a24032849bb972796aba",
         "film" : "layout",
         "locale" : "ja",
         "source" : "zh-Hant",
         "target" : "ja-JP",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/ja/layout-final-02",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-layout-02",
       "film" : "layout",
       "hashes" : {
-        "capture-demo.json" : "0d4bdc089e0f348806e95597de010284724db7ae97dc2ea0d8be5a24408eb468",
-        "capture-demo.mov" : "089724e72d8ff45c35efc6172791737cf3f9d6aaaa6413a607f9006e0e2db3d5",
-        "capture-demo.ready.json" : "9712087b16ce089e786a3b2ba569871eb1dbc85c1e32e9d11f97204d02d9ad5d",
-        "layout-translated-ax.txt" : "d620e73090fcc48590626ad28d1ab0c5f021b07f835e44bc69dca7d07be99a42",
-        "presentation.json" : "f54b686e0cc4f85f430114fd854cb8f77dacebef77e1bab896daaa17342ae487",
-        "scene.json" : "3ef21104184a5258ea962c9dea5e54b4dffa8493b81b7559b0130f606d54e1b2"
+        "capture-demo.json" : "e0229a28a280b1fd47f5014d979e6b62119b9085f054a9e7e951eabc87f87a66",
+        "capture-demo.mov" : "5fc3d39cb69331512bd1189a90493ff88c3f5328ea9d08480b3c07b59c7634da",
+        "capture-demo.ready.json" : "eb1745bdf9cb1c1a9553c9089e242b346270d2a6012e8adae0bc0118744f6450",
+        "layout-translated-ax.txt" : "4608fbc5bc5a562fde6c285dcd564b06acf0d6e60294a24032849bb972796aba",
+        "presentation.json" : "dedc3c6d83a065ddcd06c7134858ac4f5934f0068a40aa18c2b339c76f8100c4",
+        "scene.json" : "3a514b43fbfdd281820638b04e730278fd42de9cfe94b472406a758d3e049433"
       },
       "locale" : "ja",
-      "posterSeconds" : 14,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.9185,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -427,29 +517,29 @@
           "       AXPopUpButton AXValue=英語",
           "       AXPopUpButton AXValue=日本語"
         ],
-        "actualTranslationText" : "天文学者\n真鍮の鍵が必要です。\n古い望遠鏡の横で探してください。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/ja/compare-final-01/compare-restored-ax.txt",
-        "evidenceSHA256" : "ed83a5e4019c92eceae6cfa3725bb13577276ded58ed269b456854215405f7dd",
-        "film" : "compare",
+        "actualTranslationText" : "プロジェクト概要\n次回のアップデートは金曜日に予定されています。\nタスク\nプロジェクトチーム\n現在の状態\nサインインページ\nデザインチーム\n完了\n支払いテスト\n開発チーム\n保留中\nヘルプセンター\nサポートチーム\n審査中",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-work-08/capture-translated-ax.txt",
+        "evidenceSHA256" : "140456d03eeb1ff2ea244048235d7ea4752b4eb0a278c099d9150f8b2220b49b",
+        "film" : "work",
         "locale" : "ja",
         "source" : "en-US",
         "target" : "ja-JP",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/ja/compare-final-01",
-      "film" : "compare",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-work-08",
+      "film" : "work",
       "hashes" : {
-        "capture-demo.json" : "ba6a31ba7594eae321de760547cc5f02da5c2d4324f52cbda52bfad322d5368c",
-        "capture-demo.mov" : "dc0d9cdad995ae0edc2369d17b42bc8ae7c3183bc89987bca7066f53e22a7ae1",
-        "capture-demo.ready.json" : "9121fce72b94f3ef189c35b76aff7aee4708c954694b244471937ac8a2ef4ea3",
-        "compare-restored-ax.txt" : "ed83a5e4019c92eceae6cfa3725bb13577276ded58ed269b456854215405f7dd",
-        "presentation.json" : "a99c9a8324cae901c8169ccb42b5ba382d8095fa813e26efb052b917f4e9552e",
-        "scene.json" : "a7f3e98bf3d01be7e9c2abbdb4dd1d496a06bcc58672865965252264dab5f1f1"
+        "capture-demo.json" : "a367e6e5864104f5023f5be48eb252edeeebdb7d6037b09da8e28d1083623af2",
+        "capture-demo.mov" : "4bb15ded49312695bd9e7201ae8ab5ed3b454c34cb7e7760cb80e676d3d68872",
+        "capture-demo.ready.json" : "8961a67d8449c309f4fb9c2f4a781ee72ecc6c4b0f281d85e88bbce22ba239c1",
+        "capture-translated-ax.txt" : "140456d03eeb1ff2ea244048235d7ea4752b4eb0a278c099d9150f8b2220b49b",
+        "presentation.json" : "f50f8b168ab73e122018674247974c0b68d69a2d9e6ab76ca14a965514ba1646",
+        "scene.json" : "7ca133ab374281711b9c2f5baccb235e11780cf70df4ac4779ff1205cf97d6a6"
       },
       "locale" : "ja",
-      "posterSeconds" : 27.2,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 7.54,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -457,29 +547,29 @@
           "       AXPopUpButton AXValue=英语",
           "       AXPopUpButton AXValue=中文"
         ],
-        "actualTranslationText" : "计划你的访问\n灯塔在中午开放。\n从东码头乘坐渡轮。\n最后一艘回程船六点出发。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/tour-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "76d72a44fb7101b10fbd2d39682f46a02eef947f33821b3c2d86d6dc5247b8ad",
+        "actualTranslationText" : "最后一艘渡轮\n渡船从东码头出发。\n西码头\n东码头",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-tour-01/capture-translated-ax.txt",
+        "evidenceSHA256" : "a95372672c749acebb5b9effee521206d3971627d1b6af4a17964de81cc1d689",
         "film" : "tour",
         "locale" : "zh-Hans",
         "source" : "en-US",
         "target" : "zh-Hans",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/tour-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-tour-01",
       "film" : "tour",
       "hashes" : {
-        "capture-demo.json" : "450c9b95e94d2b190f789697ec44220bfffc3819790caaae95ee3b22477ee45e",
-        "capture-demo.mov" : "7666ec39185bbf1d0a1f5c22f52a7ab39f2fac4607fad16ef719d71b62c70e4a",
-        "capture-demo.ready.json" : "6498e86fc25e8072eb62fe74b9f018b33c4c34b5356b663a8a1153361650462d",
-        "capture-translated-ax.txt" : "76d72a44fb7101b10fbd2d39682f46a02eef947f33821b3c2d86d6dc5247b8ad",
-        "presentation.json" : "801d2acfa049ade5c0d0548fc9db70f438fad245dcf26872c93ec80d410a0607",
-        "scene.json" : "55f3ec66674cbd31a0e00b0a04afa6fd081437a2add8943f168dc4f3d94b99ff"
+        "capture-demo.json" : "ec57a47912a9490ba87674f2468e53b95fad5de73164fe35f248ccccaf05335a",
+        "capture-demo.mov" : "3320821a77ca8428f49ee78c10f5f1b5521d8d27893546625f693a33326b80a1",
+        "capture-demo.ready.json" : "ecb8e64ea4cf158dff8a09234bb04cd61a04824caffe6f645bf071fd1c476072",
+        "capture-translated-ax.txt" : "a95372672c749acebb5b9effee521206d3971627d1b6af4a17964de81cc1d689",
+        "presentation.json" : "58a5958bf2bd8b44a403331a822ecc199b65c5cf6fe0ed71c231a75adf556643",
+        "scene.json" : "220216bef92e006a74019e71dc237b69d173b7b564b65f440d6dc5828253367b"
       },
       "locale" : "zh-Hans",
-      "posterSeconds" : 10,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 8.8945,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -487,29 +577,29 @@
           "       AXPopUpButton AXValue=英语",
           "       AXPopUpButton AXValue=中文"
         ],
-        "actualTranslationText" : "野外相机\n快速启动/03\n电源按钮\n01 插入电池\n打开底部的盖子。\n将电池滑入，直到咔嗒一声。\n02 打开你的相机\n按住电源按钮两秒钟。\n电池\n拍摄时请取下镜头盖。\n谨慎\n灯闪烁时，不要拆下电池。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/capture-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "4eb74aa360665ff3417a1b65c7a8e55ac5977d9480d46cb764c96585fe25cb19",
+        "actualTranslationText" : "开始\n01 / 08\n•\n打开相机\n电源按钮\n按住电源按钮两秒钟。\n•\n拍张照片\n按下快门按钮拍照。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-capture-01/capture-translated-ax.txt",
+        "evidenceSHA256" : "5ad4c96f89b5e118a65183923224503ae76c07fab3810cba30526e07fbf4ee23",
         "film" : "capture",
         "locale" : "zh-Hans",
         "source" : "en-US",
         "target" : "zh-Hans",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/capture-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-capture-01",
       "film" : "capture",
       "hashes" : {
-        "capture-demo.json" : "94997643f34f803933ce8c017dd262c810f736aae93afbc0f407c79a9a433619",
-        "capture-demo.mov" : "2058dc35e2a49f36f2aeda235c53fc74c2b09b0ed52efd5315c51724838c7d48",
-        "capture-demo.ready.json" : "f1ea698a6ed9f33141807604d0c8c5ca041bd1abc84fa7dfcd7d211205c25b02",
-        "capture-translated-ax.txt" : "4eb74aa360665ff3417a1b65c7a8e55ac5977d9480d46cb764c96585fe25cb19",
-        "presentation.json" : "4dac12d1849f8f355c166cb9bbc56fd8bd2edcf0d0229be9e66898319d55cdfe",
-        "scene.json" : "dc056e81176370332a94dfb34e9c127850aa1913db4bff159c12376eca7e3e2b"
+        "capture-demo.json" : "3e335aa4275d4c8e064d961930fe2103b1beb0320bc1e73c2f6a9a4653957f2e",
+        "capture-demo.mov" : "31248153ba35a978475fb8410b6e31aba7e338aec59ef2dc0aecd7bf45a43059",
+        "capture-demo.ready.json" : "53c242bb473891657f21fa110785637ae1d880caa2ff4e728dd49a51c78ed90d",
+        "capture-translated-ax.txt" : "5ad4c96f89b5e118a65183923224503ae76c07fab3810cba30526e07fbf4ee23",
+        "presentation.json" : "e86f9b0888be9db7a4f3250531ffee1ab63613255af6c93f88686b1f3f934ebf",
+        "scene.json" : "378438891723ec46d8bf204cc82eeb105ca4c3e0bacaf09f0c61b37be9f0e022"
       },
       "locale" : "zh-Hans",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.4166,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -517,29 +607,59 @@
           "       AXPopUpButton AXValue=英语",
           "       AXPopUpButton AXValue=中文"
         ],
-        "actualTranslationText" : "当物体挡住光线时，就形成了阴影。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/live-final-01/live-translated-ax.txt",
-        "evidenceSHA256" : "7bc369dd02a4d76e325af2249830119c647bbe00828c16b66c9c7340e85af0de",
+        "actualTranslationText" : "中午的阴影最短。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-live-04/live-translated-ax.txt",
+        "evidenceSHA256" : "2d5cb8f60a834aac6c0da8443c0019e9ec21c6d356c28933bb112544170ccfce",
         "film" : "live",
         "locale" : "zh-Hans",
         "source" : "en-US",
         "target" : "zh-Hans",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/live-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-live-04",
       "film" : "live",
       "hashes" : {
-        "capture-demo.json" : "68ee906e634e2861c01f0060db9dc9dcb077c4c24a8d506949416b83ca783abe",
-        "capture-demo.mov" : "283825a6ee8d177b05a00ee4af681a14add22a87ecfaa2dae64c65e38499707c",
-        "capture-demo.ready.json" : "0586ceca7ded5dcdbc2096f94141de35cf35656585664752f816b3b7726cf9aa",
-        "live-translated-ax.txt" : "7bc369dd02a4d76e325af2249830119c647bbe00828c16b66c9c7340e85af0de",
-        "presentation.json" : "0965a9a6dd22c452a905d8ce3b38e1d22b0febe94e720b46206666ad50df02d0",
-        "scene.json" : "a9ce19fde4a1800ec8b4c08b0b57685068da1a620a6f65570fc1982f56d2774d"
+        "capture-demo.json" : "d25b00e8803d4f0670a2250e58d38ee9769fa99a13ab939d34e83017a688771f",
+        "capture-demo.mov" : "d76549795498cb8124f172165e6d1021ddceded43745a5568b3b064ce2819984",
+        "capture-demo.ready.json" : "90f5eda6b75270162844326f5f41f30e95f461e0efe767cc2047646093a99a5a",
+        "live-translated-ax.txt" : "2d5cb8f60a834aac6c0da8443c0019e9ec21c6d356c28933bb112544170ccfce",
+        "presentation.json" : "1a6dc983488995c7b3464f6302abdea7e622b1642790ebe3a51dd85eae9b51c4",
+        "scene.json" : "40aa8c3a9ff0d49066f3752f3ae0ee1dd5552f68339c5447c7fa4e10491bdb2c"
       },
       "locale" : "zh-Hans",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 7.6739,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=英语",
+          "       AXPopUpButton AXValue=中文"
+        ],
+        "actualTranslationText" : "你找到了钥匙！ 门开着。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-compare-03/compare-restored-ax.txt",
+        "evidenceSHA256" : "27b4aa4308ef32532a4277138fc9bd21185d405f7599e6102d383412c0b28c7c",
+        "film" : "compare",
+        "locale" : "zh-Hans",
+        "source" : "en-US",
+        "target" : "zh-Hans",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-compare-03",
+      "film" : "compare",
+      "hashes" : {
+        "capture-demo.json" : "54fddd438677a016d2df4f47832da47bfb4df2cd07349e393a9d796cfc932922",
+        "capture-demo.mov" : "62c35a2d8002f595662620fe269abf551296a248bff5092fe47e25f46f4eadc7",
+        "capture-demo.ready.json" : "31373243ded67117a0bf7ca589ffe8749763a650f49de162bb093a0b612429f4",
+        "compare-restored-ax.txt" : "27b4aa4308ef32532a4277138fc9bd21185d405f7599e6102d383412c0b28c7c",
+        "presentation.json" : "5b767d3a66c37b17ce5a6b41a776994faeae78aee9174dd07576e8fd700df3fa",
+        "scene.json" : "27ca99cae2a64a54cfbdb9a2b34cf829740bd8c09586dfee392058ceedf7a2b1"
+      },
+      "locale" : "zh-Hans",
+      "posterSeconds" : 6.7449,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -547,29 +667,29 @@
           "       AXPopUpButton AXValue=日语",
           "       AXPopUpButton AXValue=中文"
         ],
-        "actualTranslationText" : "在街上散步\n周末的小旅行\n沿河残留着的旧书店的风景。\n散步的备忘录\n从车站到河边，慢慢的十五分钟。\n走在雨后的街道上，可以看到旧书店的窗户上的灯光。 店主准备了热茶，听了旅行的故事。 回去的路上过了河边的桥。 寂静的水面映照着傍晚的天空。 桥的对面有一家小咖啡店。 在靠窗的座位上展开地图，决定接下来要走的路。 不着急走的话，在平常的街道上也有新的发现。\n文章和照片：编辑部",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/layout-final-01/layout-translated-ax.txt",
-        "evidenceSHA256" : "74df77118ca8f83f8bbb44ec203cabf93ee249fb8e8c04be3f6d887162565f7a",
+        "actualTranslationText" : "河边的书店\n我进了书店。\n旧书店的窗户亮起了灯。\n沿着雨后的河边走。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-layout-02/layout-translated-ax.txt",
+        "evidenceSHA256" : "d9f893952ff7183fed7fc20b8f45ba4a08671113bf0c868698c1827c391d0a62",
         "film" : "layout",
         "locale" : "zh-Hans",
         "source" : "ja-JP",
         "target" : "zh-Hans",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/layout-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-layout-02",
       "film" : "layout",
       "hashes" : {
-        "capture-demo.json" : "813c3d7b35ca1ae530bffbe19f03053130ecdf96f27fb8a80356d8ff2be3c79d",
-        "capture-demo.mov" : "922489fc6a4619e7d5ea5c6ebf90f184d642c4377b8b21c80eb896a67ea73055",
-        "capture-demo.ready.json" : "6bcb32b39f1003397adbf314282886307e36c802d0d79462eead835dd736b4e4",
-        "layout-translated-ax.txt" : "74df77118ca8f83f8bbb44ec203cabf93ee249fb8e8c04be3f6d887162565f7a",
-        "presentation.json" : "ca329e7fe4761a629f62c338d8930a76370276af7a5cacade9063b5f9afe1eff",
-        "scene.json" : "fc7dcd3e6d00b24a75246272f7da132e0916ec7381a99956b0307513729a414b"
+        "capture-demo.json" : "54c1085985ff8178761b9fdbe4ce7b23f70912c1a1235d4159ded7cd7e165518",
+        "capture-demo.mov" : "c7af5f16608e61223124d4c474bf334e7a7f4e0a590646be9ab1922cb1ac16ba",
+        "capture-demo.ready.json" : "183993811e7ca332feb913264a40f02bd54309dfbc681a81cee9ded0ed871dd5",
+        "layout-translated-ax.txt" : "d9f893952ff7183fed7fc20b8f45ba4a08671113bf0c868698c1827c391d0a62",
+        "presentation.json" : "9e74efe8514823e45595c1bd3c26e17d3f2f115c60b8d0f9ef2f3825fc7833f1",
+        "scene.json" : "1305ebb9d5f4833fb0b27c2c8b35aaddb2b21a97f8a44c614358bf7396cfcbd0"
       },
       "locale" : "zh-Hans",
-      "posterSeconds" : 14,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.95,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -577,29 +697,29 @@
           "       AXPopUpButton AXValue=英语",
           "       AXPopUpButton AXValue=中文"
         ],
-        "actualTranslationText" : "天文学家\n你将需要黄铜钥匙。\n在旧望远镜旁边找它。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/compare-final-01/compare-restored-ax.txt",
-        "evidenceSHA256" : "27dc313e93edec90fc4c8eb349b86ce13fec3dd527e97055fc95637ac06d7b38",
-        "film" : "compare",
+        "actualTranslationText" : "项目概述\n下一次更新定于周五进行。\n任务\n项目团队\n当前状态\n登录页面\n设计团队\n已完成\n付款测试\n开发团队\n搁置\n帮助中心\n支持团队\n审核中",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-work-06/capture-translated-ax.txt",
+        "evidenceSHA256" : "4786c0f172645757741f5b81caf031ae7813d5b8c92c47056616656df35970fb",
+        "film" : "work",
         "locale" : "zh-Hans",
         "source" : "en-US",
         "target" : "zh-Hans",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hans/compare-final-01",
-      "film" : "compare",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hans-work-06",
+      "film" : "work",
       "hashes" : {
-        "capture-demo.json" : "4c27f1483b9ad777944f4040779a06865c70a9721a763a9fd4dab283ee45ed07",
-        "capture-demo.mov" : "f31d5971753b78da515f5ac89fa6ada8bbe431a2309e7b65b157b9d9c1553863",
-        "capture-demo.ready.json" : "d80faf43985cfe94ba16bfbf20cb6e9c0fa0af8aafc3b3a754062c2d3cd828c4",
-        "compare-restored-ax.txt" : "27dc313e93edec90fc4c8eb349b86ce13fec3dd527e97055fc95637ac06d7b38",
-        "presentation.json" : "f20bcf0c9b36e2ce3e1f9b04ca56c51222c7b7a8aa9f340f3365ac2b2f44f0a2",
-        "scene.json" : "cd43bad55322dc1ba391a2f80b58c5c708f367d1f06b0a7650d95f3b7216b35c"
+        "capture-demo.json" : "3588356934b525711b3f042fbbf974ba9133a6b80be0f6ffdf483410210aaf50",
+        "capture-demo.mov" : "18531f82da791c07477fcc7c9c6f177a471603d931a0eac71f3f9bbb02990bc9",
+        "capture-demo.ready.json" : "485f46ef1d94329077b4ca2ae1f2700b9e47939e6301513e56f6c353732d3db1",
+        "capture-translated-ax.txt" : "4786c0f172645757741f5b81caf031ae7813d5b8c92c47056616656df35970fb",
+        "presentation.json" : "14fa0e570024a84dccd99309b5885f119b3768fdddf0a3a008ebd1840a305909",
+        "scene.json" : "3d87af680dcd782549c8e5c3a5204f043e0e1e894c4d31400f783c78d3b29ce1"
       },
       "locale" : "zh-Hans",
-      "posterSeconds" : 27.3,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 7.54,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -607,29 +727,29 @@
           "       AXPopUpButton AXValue=英文",
           "       AXPopUpButton AXValue=中文（台灣）"
         ],
-        "actualTranslationText" : "計劃你的訪問\n燈塔在中午開放。\n從東碼頭乘坐渡輪。\n最後一艘回程船六點出發。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/tour-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "d292732d9d6de9504f4fc0d001d63229d1ca7417d7228f7d3ebcdd88b39e3d4b",
+        "actualTranslationText" : "最後一艘渡輪\n渡輪從東碼頭出發。\n西碼頭\n東碼頭",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-tour-01/capture-translated-ax.txt",
+        "evidenceSHA256" : "61725fdfe96df8c732c53985dc1c5cbe7a8b3698b06b0c6282cf4c005f15c93e",
         "film" : "tour",
         "locale" : "zh-Hant",
         "source" : "en-US",
         "target" : "zh-Hant",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/tour-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-tour-01",
       "film" : "tour",
       "hashes" : {
-        "capture-demo.json" : "b9d04e33bf417af9da15c15e6d094dab195c1e613e68dfe6318fa5fff1c79b4f",
-        "capture-demo.mov" : "49976e78983ff87bcf34dbc44d1bd19ab17a628da7ca5931b604632b5b96268c",
-        "capture-demo.ready.json" : "0011a360c617b9c35b1456ef91c3b119271f059d8fcf1c79456e2c29c08fce28",
-        "capture-translated-ax.txt" : "d292732d9d6de9504f4fc0d001d63229d1ca7417d7228f7d3ebcdd88b39e3d4b",
-        "presentation.json" : "b0be21addbb0d2d2d41896f2879d741ff8e48188f4bb173f274d07e4b631d4ec",
-        "scene.json" : "e7b3019d891ff43ed146bcdd844cb705970dfbee28f258b2fc927649bb6021e9"
+        "capture-demo.json" : "5b9238b51f203b26cbe60c06cd8d3c65a1c5b49fc47c387f6c15ce0459c768db",
+        "capture-demo.mov" : "d6ea879fd700541a75f617d98baa843a8f600c3693274390de64e7d1866d8209",
+        "capture-demo.ready.json" : "8d203ccdbe942e3f660cf30273f67f682f40df604c3500fd1a41822a4677ef07",
+        "capture-translated-ax.txt" : "61725fdfe96df8c732c53985dc1c5cbe7a8b3698b06b0c6282cf4c005f15c93e",
+        "presentation.json" : "9657f11f4b44a4fe6e3d19e789d7946a3d01554c3b0e7b5afd083a9f0e7a3dbb",
+        "scene.json" : "1b91c0b12a927443503fd46c929d8033bc2cf03dbe3bf720ca8cc00ba1028730"
       },
       "locale" : "zh-Hant",
-      "posterSeconds" : 10,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 9.0505,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -637,29 +757,29 @@
           "       AXPopUpButton AXValue=英文",
           "       AXPopUpButton AXValue=中文（台灣）"
         ],
-        "actualTranslationText" : "野戰相機\n快速啟動/03\n電源按鈕\n01 插入電池\n開啟底部的蓋子。\n將電池滑入，直到咔嗒一聲。\n02 開啟你的相機\n按住電源按鈕兩秒鐘。\n電池\n拍攝時請取下鏡頭蓋。\n謹慎\n燈閃爍時，不要拆下電池。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/capture-final-01/capture-translated-ax.txt",
-        "evidenceSHA256" : "f1f17218993eea5fdac73ad375dacceeb298af73d40a2729cfa7254c00c887e8",
+        "actualTranslationText" : "開始\n01 / 08\n•\n開啟相機\n電源按鈕\n按住電源按鈕兩秒鐘。\n•\n拍張照片\n按下快門按鈕拍照。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-capture-01/capture-translated-ax.txt",
+        "evidenceSHA256" : "839f5e253188811ace23d636cf756d6ed51b777df67bcffee7d724a9316b9602",
         "film" : "capture",
         "locale" : "zh-Hant",
         "source" : "en-US",
         "target" : "zh-Hant",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/capture-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-capture-01",
       "film" : "capture",
       "hashes" : {
-        "capture-demo.json" : "5cc47ad5fb8d29458a42dff07b5fb69c6fe4fd533b9b476c5c1e6f7b8b2f9e0c",
-        "capture-demo.mov" : "515d054750fd899533b28cd445e03979e6cca34249171c26feb910d8ba05d4e0",
-        "capture-demo.ready.json" : "36d8ccef39a1264a0509a83fd5931c5f5667ddec5a6853b3be5e6e129e319f80",
-        "capture-translated-ax.txt" : "f1f17218993eea5fdac73ad375dacceeb298af73d40a2729cfa7254c00c887e8",
-        "presentation.json" : "317f13902209c7f9270590486122f99b4967ebc53537d1df8a1a792d159f4736",
-        "scene.json" : "cd7665e35c8d4bc6895af199452152261fbc58ff60d06534a5d2673cd6091e6f"
+        "capture-demo.json" : "34a21cb3115e4e60569a9dacf832fe94f953ef37a14cf3616e2bee2a3d6b2272",
+        "capture-demo.mov" : "ad2a9965a3092ddeadb7e1635e5ec3afcce74e5660cca0cd5f07a68457f4efb2",
+        "capture-demo.ready.json" : "269331b779038baf4e15faac7a445db61470f9524a88cdd48598dd9473b56290",
+        "capture-translated-ax.txt" : "839f5e253188811ace23d636cf756d6ed51b777df67bcffee7d724a9316b9602",
+        "presentation.json" : "3f77f423a9b79a31e155597885972d8dc0d27343de905e4e57d9cf1091496f4a",
+        "scene.json" : "166f350022fa344c552047252224b09218f5597b90fd57e2ca2a1ad23be77487"
       },
       "locale" : "zh-Hant",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.3374,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -667,29 +787,59 @@
           "       AXPopUpButton AXValue=英文",
           "       AXPopUpButton AXValue=中文（台灣）"
         ],
-        "actualTranslationText" : "當物體擋住光線時，就會形成陰影。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/live-final-01/live-translated-ax.txt",
-        "evidenceSHA256" : "9caeb4fac516abcf91f2a1bb657d8b111185ab5f61e1fe4afb8bfaa72c51731c",
+        "actualTranslationText" : "中午的陰影最短。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-live-04/live-translated-ax.txt",
+        "evidenceSHA256" : "4abeac7766a40abe26c4d45bd2473d48543979132c5eea0e03d2e0fa2332e8de",
         "film" : "live",
         "locale" : "zh-Hant",
         "source" : "en-US",
         "target" : "zh-Hant",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/live-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-live-04",
       "film" : "live",
       "hashes" : {
-        "capture-demo.json" : "cb6a231a5b4f93c0ef8a2ae89b704685120cec16b210918f6ca080015789ff67",
-        "capture-demo.mov" : "bd4e033e3049e00a1885e4607e1a5f347d715c91a56f7e4956808e2a9722e340",
-        "capture-demo.ready.json" : "d1f3cacf03115b76a782bb0d6ce4e1778dd2f7bdb4e9d3f0ce2b6eced79c720d",
-        "live-translated-ax.txt" : "9caeb4fac516abcf91f2a1bb657d8b111185ab5f61e1fe4afb8bfaa72c51731c",
-        "presentation.json" : "8f50ad6ab7e7a2d7fa8021d55801c3d0100ec182cdd79000c7b6dcdc23b7d3c1",
-        "scene.json" : "4fe43588854a83c02efdf00fa22f8a59ba81f3ba757721ae6243587432bab7cf"
+        "capture-demo.json" : "29d523cecde3173cbac6815bf68a6ab6de002b8379a6b8062cb58abb9599b929",
+        "capture-demo.mov" : "94767097b9c1d61bb46371e794c994cdc3966cc795c194701789806ac47415f2",
+        "capture-demo.ready.json" : "28fedb7928b0c0bfc702cf3b5fa20938f2cd3229960c017291b398143ba58405",
+        "live-translated-ax.txt" : "4abeac7766a40abe26c4d45bd2473d48543979132c5eea0e03d2e0fa2332e8de",
+        "presentation.json" : "0a572c641b10142a0d68c5c6741c7d229c3902ffacc442a85734016d7724fe0a",
+        "scene.json" : "797d9e477739519910d4fc9383aed2509a624be1842b86ac6463bb6859cc8735"
       },
       "locale" : "zh-Hant",
-      "posterSeconds" : 18,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 7.8351,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+    },
+    {
+      "actualLanguageEvidence" : {
+        "actualLanguagePickerValues" : [
+          "       AXPopUpButton AXValue=英文",
+          "       AXPopUpButton AXValue=中文（台灣）"
+        ],
+        "actualTranslationText" : "你找到鑰匙了！ 門開著。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-compare-03/compare-restored-ax.txt",
+        "evidenceSHA256" : "4596c04c81d74f1c75d7986158f233f745998147338a1b90efb3246bb4dc05d8",
+        "film" : "compare",
+        "locale" : "zh-Hant",
+        "source" : "en-US",
+        "target" : "zh-Hant",
+        "targetMatchesUI" : true
+      },
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-compare-03",
+      "film" : "compare",
+      "hashes" : {
+        "capture-demo.json" : "d0662b8a078ad6994dd87ace390f31bc7831eee1c429af24d8a94c8a63c5252e",
+        "capture-demo.mov" : "e3aa349c17df27a81c9a6cfaaced3f18839f3533a57ab78805e4b1a6e2966b78",
+        "capture-demo.ready.json" : "5fcd20d206f1231841218d2376b3c9218dd2c44df32197f56d2f4d3c914d88cb",
+        "compare-restored-ax.txt" : "4596c04c81d74f1c75d7986158f233f745998147338a1b90efb3246bb4dc05d8",
+        "presentation.json" : "d6d8adf36565f6bb339e51bf03af2218581eba7a06e25a3dc6025fcad6d58cbe",
+        "scene.json" : "1e0fbd5daf8b25e085194636b207fb51d745148eacb3932efff20f48ca762a21"
+      },
+      "locale" : "zh-Hant",
+      "posterSeconds" : 6.915,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -697,29 +847,29 @@
           "       AXPopUpButton AXValue=日文",
           "       AXPopUpButton AXValue=中文（台灣）"
         ],
-        "actualTranslationText" : "在街上散步\n週末的小旅行\n河邊殘留著的舊書店的風景。\n散步的備忘錄\n從車站到河邊，悠閒地15分鐘。\n走在雨後的街道上，老書店的窗戶裡看到了燈光。 店主準備了熱茶，聽了旅行的故事。 回去的路上過了河邊的橋。 安靜的水面映照著傍晚的天空。 橋的對面有一家小咖啡店。 在靠窗的座位上展開地圖，決定接下來要走的路。 不著急走的話，平常的小鎮也有新的發現。\n文章和照片：編輯部",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/layout-final-01/layout-translated-ax.txt",
-        "evidenceSHA256" : "62d4b126a4d89f34cd2e75492bba3cca9720fae7fab9552f0f5f0a835830b77e",
+        "actualTranslationText" : "河邊的書店\n我進了書店。\n舊書店的窗戶亮起了燈。\n在雨後的河邊散步。",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-layout-02/layout-translated-ax.txt",
+        "evidenceSHA256" : "5700462662cd82d6a1b90909c53611b910d987cd7ab347cbaf3b7a6e5001653e",
         "film" : "layout",
         "locale" : "zh-Hant",
         "source" : "ja-JP",
         "target" : "zh-Hant",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/layout-final-01",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-layout-02",
       "film" : "layout",
       "hashes" : {
-        "capture-demo.json" : "b2550ffb4c7d02a1286ac125cfb67440d2c6c096a816dce3753675f9db2b944e",
-        "capture-demo.mov" : "274fd2d3b89f3aa0a182b1cc4d56c2147256cd50f997850788602924c52a2357",
-        "capture-demo.ready.json" : "24189baceec52b00abb6ec4bbbb5707c10e95a8f7085f7352bd92d042e91909d",
-        "layout-translated-ax.txt" : "62d4b126a4d89f34cd2e75492bba3cca9720fae7fab9552f0f5f0a835830b77e",
-        "presentation.json" : "e0a95d8590d02e1e25742535af9f7c8a16e6ceeda90aca7dc8a011c1cd398fbb",
-        "scene.json" : "641ef82d852d10b4a94e4cde7aeb900641e91261e2274c0d440d084177e4deaf"
+        "capture-demo.json" : "3c04546e76fbd337443fc8b830f2adb308e5c0727d8927651ec06b4d193f8cd8",
+        "capture-demo.mov" : "1bd0b45b3b334e06059a9db84d232a74941dc4d2819e981c3b3ed2d509f55c05",
+        "capture-demo.ready.json" : "4b6f4d5d5ec11f81c7920a914cdfb5e33920e62ddc98c3991cedb2b4adc09032",
+        "layout-translated-ax.txt" : "5700462662cd82d6a1b90909c53611b910d987cd7ab347cbaf3b7a6e5001653e",
+        "presentation.json" : "6758e392a9d45c7d5a0000be0480b3cff64b176445d836ba0e5a53bcf1360f19",
+        "scene.json" : "2ae7abf172ab5c4f01cf986db5f5b87ed706a72ec5793cbf4cccc2c30075cf48"
       },
       "locale" : "zh-Hant",
-      "posterSeconds" : 14,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 5.9131,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     },
     {
       "actualLanguageEvidence" : {
@@ -727,29 +877,29 @@
           "       AXPopUpButton AXValue=英文",
           "       AXPopUpButton AXValue=中文（台灣）"
         ],
-        "actualTranslationText" : "天文學家\n你將需要黃銅鑰匙。\n在舊望遠鏡旁邊找它。",
-        "evidenceFile" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/compare-final-01/compare-restored-ax.txt",
-        "evidenceSHA256" : "bf080a144da777225f7019cbbda0516a6d80d1fde986ffe4f5ce34292a20b865",
-        "film" : "compare",
+        "actualTranslationText" : "專案概述\n下一次更新定於週五進行。\n任務\n專案團隊\n當前狀態\n登入頁面\n設計團隊\n完成\n付款測試\n開發團隊\n擱置\n幫助中心\n支援團隊\n稽核中",
+        "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-work-06/capture-translated-ax.txt",
+        "evidenceSHA256" : "6fb50b958e845e958836ef381d072d0f65678ab08a9c497912e4d95db502eb45",
+        "film" : "work",
         "locale" : "zh-Hant",
         "source" : "en-US",
         "target" : "zh-Hant",
         "targetMatchesUI" : true
       },
-      "directory" : "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/compare-final-01",
-      "film" : "compare",
+      "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-work-06",
+      "film" : "work",
       "hashes" : {
-        "capture-demo.json" : "e5b36de6504988866ba6597083e0bb2b896613d156922ffca12f1f86bd0bb403",
-        "capture-demo.mov" : "c645adcaca65108566ab24458733a3dc6a50c95278fe8f47947ab4f7dc864ccf",
-        "capture-demo.ready.json" : "757866bd7a373b6a6d6078917a5191afdab0cd17b99997a5072148406f3d82a3",
-        "compare-restored-ax.txt" : "bf080a144da777225f7019cbbda0516a6d80d1fde986ffe4f5ce34292a20b865",
-        "presentation.json" : "1c0fc25dcaff9a5f653509697f8ae1ff8804a415e511677bf69dbc1611ffd7d6",
-        "scene.json" : "f24e8b6dec0dd2a0962d39811b7465b72f36be2e79ef5d8259f3bba982497f21"
+        "capture-demo.json" : "68410c054612d2562127c49254aafa8b8ea58fd5320888c4b412bb3c0724cdfa",
+        "capture-demo.mov" : "be326a4f9cf1fde8effdc965cdbcd5ab49d612bce11a638fcea9c1b58ddcb54e",
+        "capture-demo.ready.json" : "c45aeececc400f3191eef259e144f726e464b25357d3d08b524d32dfd3312cd9",
+        "capture-translated-ax.txt" : "6fb50b958e845e958836ef381d072d0f65678ab08a9c497912e4d95db502eb45",
+        "presentation.json" : "d2dfc96057d667f184b06fc4066e53bedcb717dada9054166b96bc6983b5d573",
+        "scene.json" : "8ebc370a2dbb6c6a2dc855084717378985435c0202e4778a1a55bd615fe507e2"
       },
       "locale" : "zh-Hant",
-      "posterSeconds" : 27.1,
-      "review" : "DemoLab/Edits/page-language-2.10-review.md",
-      "reviewSHA256" : "a07c8e9756d7376571a1bbb15a70f63f5cf3ebc06c883989ee22f665e82c717f"
+      "posterSeconds" : 7.54,
+      "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+      "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
     }
   ]
 }

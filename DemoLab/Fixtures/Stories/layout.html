@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><meta charset="UTF-8"><title>Paper Atlas · 06</title>
+<link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+body{background:#e6dfd2;color:#303831}
+#mast .brand{font-family:Baskerville,serif;letter-spacing:1px;font-size:35px}
+#mast .brand i{font:500 20px -apple-system;letter-spacing:3px}
+#mast #book{background:#fffcf5a6;color:#503c31;border-color:#594a3b3d}
+#target{position:absolute;left:78px;width:1404px;top:117px;height:758px;background:#fdfaf1;box-shadow:0 5px 26px #46341f20;overflow:hidden}
+#target:before{z-index:0;content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 52%,#52381b0c 54.5%,#fff8 55.4%,#3f2e1f0c 56.5%,transparent 59%)}
+#target h1{position:absolute;left:61px;top:49px;color:#363c34;letter-spacing:3px;font:600 53px/1.45 'Hiragino Mincho ProN','Songti TC',serif}
+#target>img{position:absolute;top:165px;left:59px;width:668px;height:470px;object-fit:cover;object-position:center}
+#target:after{content:'';position:absolute;left:59px;top:665px;height:3px;width:668px;background:#bfae91}
+#ink{position:absolute;right:56px;top:67px;width:518px;height:620px;border-top:3px solid #b64d30;border-bottom:2px solid #bfae91;display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:space-evenly;padding:32px 4px 18px 4px}
+#ink p{writing-mode:vertical-rl;text-orientation:upright;color:#2a352e;letter-spacing:.9px;line-height:1.6;white-space:nowrap;font:500 36px/1.5 'Hiragino Mincho ProN','Songti TC',serif}
+#edition{position:absolute;left:59px;top:687px;font:italic 22px Baskerville;color:#927157}
+#number{position:absolute;top:688px;left:685px;font:italic 24px Baskerville;color:#674331}
+.flower{display:inline-block;color:#b74d2d;font-size:41px}
+.indicator{position:absolute;bottom:25px;width:100%;text-align:center;font-size:17px;letter-spacing:8px;color:#857669}
+#ink.prose{justify-content:center}#ink.prose p{line-height:1.23;font-size:53px;letter-spacing:0}
+</style>
+<body>
+<header id="mast"><div class="brand"><span class="flower">✳</span>Paper Atlas<i>VOL. 06</i></div><button id="book"></button></header>
+<article id="target">
+<h1 id="headline"></h1>
+<img src="../riverside-bookshop.png" alt="">
+<span id="edition"></span><span id="number"></span>
+<section id="ink"></section>
+</article><div class="indicator">◦ ◦ ● ◦ ◦</div>
+<script>
+const longForm=locale==='en';
+const strings=source==='zh-Hant'
+ ? ['河邊的書店','雨後，我沿著河岸散步。','老書店的窗邊亮起了燈。','我走進了那家書店。']
+ : longForm
+ ? ['小さな本屋と白い猫','雨上がりの川沿いを','歩いていると、小さ','な本屋を見つけた。','窓辺では白い猫が眠','っていた。']
+ : ['川沿いの本屋','雨上がりの川沿いを歩いた。','古い本屋の窓に明かりが灯った。','私は本屋に入った。'];
+by('headline').textContent=strings[0];
+by('ink').classList.toggle('prose',longForm);
+for(const text of strings.slice(1)){
+  const column=document.createElement('p');
+  column.textContent=text;
+  by('ink').append(column);
+}
+notebook('text');addEventListener('load',()=>report('ready',{original:strings}));
+</script>
+</body></html>

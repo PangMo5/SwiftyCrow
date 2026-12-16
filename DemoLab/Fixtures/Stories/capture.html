@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>Field Camera · 01</title>
+<link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+body{background:#f1eee7;color:#18343d}
+#mast{background:#193b42;color:#f8f4e8}
+#mast .brand i{color:#b4cecc;border-color:#e9fbff4a}
+.mark{display:flex;gap:5px;transform:skewX(-18deg)}
+.mark b{width:13px;height:33px;border-radius:2px;background:#f08e62}
+#target {position:absolute;left:134px;top:146px;width:1292px;height:704px;background:#fffdf7;box-shadow:0 11px 36px #50412c13;border-radius:5px;overflow:hidden;}
+.band{height:106px;display:flex;align-items:center;justify-content:space-between;margin:0 50px;border-bottom:2px solid #cfdbd7}
+h1{font-size:41px;letter-spacing:-1.2px}.number{font-size:23px;letter-spacing:2px;font-weight:630;color:#6b8183}
+#drawing{position:absolute;left:48px;top:151px;width:568px;height:496px;background:#e1eeeb;border-radius:18px}
+#drawing svg{width:100%;height:100%}
+#drawing b{position:absolute;left:40px;top:33px;font-size:28px;font-weight:640;color:#aa401e}
+#steps{position:absolute;left:679px;right:42px;top:164px}
+h2{font-size:35px;line-height:1.3;letter-spacing:-.85px;margin-bottom:17px;display:flex;align-items:center;gap:18px;}
+h2 i{width:17px;height:17px;background:#ee753a;border-radius:50%}
+h2 i.green{background:#238271}
+p{font-size:33px;line-height:1.46;letter-spacing:-.4px;color:#354c51;word-break:keep-all;max-width:558px}
+hr{margin:33px 0 35px;border:0;border-top:2px solid #d2dfd8}
+#steps section{min-height:172px}
+.foot{position:absolute;bottom:33px;left:50%;transform:translateX(-50%);width:167px;height:7px;border-radius:5px;background:#b2bebd77}
+.foot:before{content:'';display:block;background:#47747a;height:7px;width:41%;border-radius:5px;}
+</style><body>
+<header id="mast"><div class="brand"><span class="mark"><b></b><b></b><b></b></span>FIELD&nbsp; 35<i>QUICK GUIDE</i></div><button id="book"></button></header>
+<article id="target"><div class="band"><h1 id="guide"></h1><span class="number">01 / 08</span></div>
+<div id="drawing"><svg viewBox="0 0 568 496" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="silver" x2=".25" y2="1"><stop stop-color="#ebefed"/><stop offset=".43" stop-color="#d8dfdb"/><stop offset="1" stop-color="#929fa1"/></linearGradient>
+<linearGradient id="black" x2="1" y2=".25"><stop stop-color="#102630"/><stop offset=".41" stop-color="#2f464e"/><stop offset="1" stop-color="#1c3039"/></linearGradient>
+<radialGradient id="lens" cx=".26" cy=".13" r="1.04"><stop stop-color="#719b98"/><stop offset=".45" stop-color="#25465b"/><stop offset=".75" stop-color="#102736"/><stop offset="1" stop-color="#47887c"/></radialGradient>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#8199a26b"/></pattern>
+<pattern id="grip" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#5e7578" stroke-width="2"/></pattern>
+</defs>
+<ellipse cx="284" cy="427" rx="203" ry="12" fill="#3a555c19"/>
+<g fill="url(#silver)" stroke="#22353b" stroke-width="3"><rect x="86" y="154" width="81" height="39" rx="7"/><rect x="365" y="155" width="62" height="24" rx="4"/><rect x="74" y="174" width="421" height="241" rx="24"/></g>
+<rect x="89" y="160" width="75" height="11" fill="url(#grip)"/><rect x="450" y="148" width="28" height="25" fill="#ce4b21" rx="5"/>
+<ellipse cx="464" cy="149" rx="14" ry="5" fill="#ff9e6f"/>
+<rect x="70" y="242" width="429" height="146" rx="11" fill="url(#black)"/>
+<rect x="74" y="244" width="420" height="140" rx="9" fill="url(#grain)"/>
+<path d="M87 242H133Q147 242 153 258L180 357Q185 384 157 388H86Q67 385 67 361V266Q68 242 87 242" fill="#162b33"/>
+<rect x="109" y="194" width="53" height="27" rx="6" fill="#31424a"/><rect x="114" y="199" width="43" height="16" rx="3" fill="#809c9b"/>
+<rect x="383" y="188" width="92" height="43" rx="8" fill="#344850"/><rect x="390" y="195" width="78" height="28" rx="4" fill="url(#lens)"/>
+<circle cx="363" cy="211" r="9" fill="#175a4d"/><circle cx="363" cy="211" r="4.8" fill="#6ee6a2"/>
+<g transform="translate(292 299)">
+<circle r="118" fill="#10283229"/><circle cy="-5" r="114" fill="#233942" stroke="#788f91" stroke-width="4"/><circle cy="-5" r="107" fill="url(#silver)"/><circle cy="-5" r="98" fill="#23363e"/><circle cy="-5" r="94" stroke-width="7" stroke="#526066" stroke-dasharray="2.2 4.35"/><circle cy="-5" r="78" stroke-width="3" stroke="#7c9191" fill="#131e2b"/>
+<circle cy="-5" r="64" fill="url(#lens)" stroke="#0a1f2c" stroke-width="5"/><circle cy="-5" r="42" fill="#10263588" stroke="#608294" stroke-width="2"/>
+<circle cy="-5" r="22" fill="#0a1727"/><path d="M-47 -24Q-22 -61 11 -46" fill="none" stroke="#effff688" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="18" r="10" fill="#bcdedd56"/>
+<circle cx="0" cy="-87" r="4" fill="#ee7846"/></g>
+<path d="M48 86H464V121" fill="none" stroke="#cb572e" stroke-width="3.5" stroke-linecap="round"/><path d="M454 112l10 14 10-14" fill="none" stroke="#cb572e" stroke-width="3.5"/>
+<circle cx="464" cy="158" r="28" stroke="#cb572e" stroke-width="3" fill="none"/>
+</svg><b id="power"></b></div>
+<div id="steps"><section><h2><i></i><span id="first"></span></h2><p id="hold"></p></section><hr><section><h2><i class="green"></i><span id="second"></span></h2><p id="light"></p></section></div>
+</article><div class="foot"></div>
+<script>
+const content=english?['Getting started','Power button','Turn on the camera','Hold the power button for two seconds.','Take a photo','Press the shutter button to take a photo.']:['카메라 사용법','전원 버튼','카메라 켜기','전원 버튼을 2초 동안 누르세요.','사진 촬영','사진을 찍으려면 셔터 버튼을 누르세요.'];
+['guide','power','first','hold','second','light'].forEach((id,i)=>by(id).textContent=content[i]);
+notebook('image');
+addEventListener('load',()=>report('ready'));
+</script></body></html>

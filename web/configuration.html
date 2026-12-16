@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Configuration: SwiftyCrow</title>
-<meta name="description" content="SwiftyCrow configuration reference: every config.toml key, its default, and the shortcut syntax." />
+<title>SwiftyCrow configuration guide</title>
+<meta name="description" content="Find every SwiftyCrow config.toml setting, its default value, and how to write keyboard shortcuts." />
 <meta name="theme-color" content="#000000" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="stylesheet" href="./style.css" />
@@ -14,9 +14,9 @@
 <nav class="nav">
   <div class="nav-inner">
     <a class="nav-brand" href="./"><img src="./icon.png" alt="" /> <span class="brand-name">SwiftyCrow</span></a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
-    <label for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
-    <div class="nav-links">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-labelledby="nav-label" aria-controls="nav-links" />
+    <label id="nav-label" for="nav-toggle" class="nav-burger" aria-label="Menu"><span></span></label>
+    <div id="nav-links" class="nav-links">
       <a href="./configuration.html" class="active">Configuration</a>
       <a href="./releases.html">Releases</a>
       <a href="https://github.com/PangMo5/SwiftyCrow">GitHub</a>
@@ -32,7 +32,7 @@
   </aside>
   <main class="doc-main">
     <p class="doc-eyebrow">Reference</p>
-    <div class="md" id="content" data-document="CONFIGURATION.md" data-mode="document" data-load-error="Could not load this page." data-source-label="Read on GitHub" data-no-notes="No notes." data-unreleased-label="In development">
+    <div class="md" id="content" data-document="CONFIGURATION.md" data-mode="document" data-load-error="Could not load this page." data-source-label="Read on GitHub" data-no-notes="No release notes yet." data-unreleased-label="In development">
       <p class="state">Loading configuration…</p>
     </div>
   </main>
@@ -43,11 +43,11 @@
     <div class="footer-links">
       <a href="https://github.com/PangMo5/SwiftyCrow">GitHub</a>
       <a href="./releases.html">Releases</a>
-      <a href="https://github.com/PangMo5/SwiftyCrow/blob/main/docs/CONFIGURATION.md">Source (main)</a>
+      <a href="https://github.com/PangMo5/SwiftyCrow/blob/main/docs/CONFIGURATION.md">Source code (main)</a>
       <a href="https://github.com/PangMo5/SwiftyCrow/blob/main/LICENSE">License</a>
       <a href="https://github.com/PangMo5/SwiftyCrow/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a>
     </div>
-    <p>This page includes the configuration reference from the source version used to build the site. Not affiliated with Apple Inc.</p>
+    <p>This guide matches the source revision used to build this site. SwiftyCrow is not affiliated with Apple Inc.</p>
     <p class="footer-apps">Apps by <a href="https://pangmo5.dev/">PangMo5</a>: <span class="cur" aria-current="page">SwiftyCrow</span> · <a href="https://tatami.pangmo5.dev/">Tatami</a> · <a href="https://amado.pangmo5.dev/">Amado</a></p>
   </div>
 </footer>

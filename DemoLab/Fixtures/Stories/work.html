@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>Studio · Weekly Review</title>
+<link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+body{background:#161c26;color:#edf0f2;display:flex;flex-direction:column;align-items:center}
+#mast{height:100px;font-size:24px; padding:0 112px;color:#c3cad4}
+#mast .brand{font-size:25px;font-weight:600;letter-spacing:-.3px}
+.screen{display:flex;align-items:center;gap:13px;color:#76dfbd}
+.people{display:flex;align-items:center;gap:16px}
+.avatar{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:#f7bf83;color:#42280f}
+.avatar+.avatar{margin-left:-24px;background:#c9b5f9;color:#38235e;box-shadow:0 0 0 3px #161c26}
+.avatar:nth-child(3){background:#bbe3de;color:#184640}
+#target{width:1340px;height:724px;background:#fafbfe;color:#112039;padding:54px 74px 48px;position:relative;border-radius:7px;box-shadow:0 13px 50px #0002}
+#target:before{content:'';width:100%;position:absolute;top:0;left:0;background:linear-gradient(90deg,#4567dc 75%,#84b3ff 75%,#84b3ff 93%,#b5dfef 93%);height:9px;border-radius:7px 7px 0 0}
+h1{font-weight:740;font-size:53px;letter-spacing:-1.55px}
+#lead{font-size:29px;margin:10px 0 40px;color:#495774}
+#diagram{position:absolute;right:83px;top:61px;display:flex;gap:9px;align-items:flex-end;height:71px}
+#diagram span{height:31px;width:19px;border-radius:6px;background:#3364d3}
+#diagram span:nth-child(1){background:#9db9f9}
+#diagram span:nth-child(2){background:#5887e8;height:51px}
+#diagram span:nth-child(3){height:71px}
+#grid{border:1.6px solid #dce2ed;border-radius:15px;background:white;overflow:hidden}
+.row{height:116px;display:grid;grid-template-columns:43% 28% 29%;font-size:32px;align-items:center;font-weight:520;letter-spacing:-.6px;}
+.row+.row{border-top:1.6px solid #e0e6ef}
+.row>div{padding-left:45px}
+.row>div:nth-child(2){color:#364763}
+.row:first-child{height:83px;color:#4a5875;background:#e9eef9;font-size:26px;font-weight:660}
+.pill{display:inline-flex;justify-content:center;min-width:215px;align-items:center;padding:12px 21px;border-radius:11px;font-size:28px;font-weight:600;white-space:nowrap}
+
+.green{color:#126a54;background:#def5eb}
+.red{color:#aa332f;background:#ffe5df}
+.blue{color:#225abf;background:#e3ecff}
+#tools{display:flex;gap:19px;align-items:center;height:114px}
+#tools i{width:60px;height:60px;border-radius:50%;background:#2e3745;display:grid;place-items:center}
+#tools i:nth-child(3){background:#314b7b;color:#a8c3ff}
+#tools i:nth-child(4){background:#c8454e}
+#tools svg{fill:none;width:27px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style><body>
+<header id="mast"><div class="brand"><span class="screen"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4M8 11l4-4 4 4m-4-4v7"/></svg><span id="meeting"></span></span></div><div class="people"><span class="avatar">JD</span><span class="avatar">AR</span><span class="avatar">SK</span><span>18:04</span></div></header>
+<article id="target"><div id="diagram"><span></span><span></span><span></span></div>
+<h1 id="title"></h1><p id="lead"></p><div id="grid"></div></article>
+<div id="tools" aria-hidden="true">
+<i><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5M9 22h6"/></svg></i>
+<i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M15 10l7-4v12l-7-4M2 2l20 20"/></svg></i>
+<i><svg viewBox="0 0 24 24"><path d="M4 18h-1V4h18v14H8l-4 3zM7 9h10M7 13h6"/></svg></i>
+<i><svg viewBox="0 0 24 24"><path d="M2 16v-4q10-8 20 0v4h-5l-1-4H8l-1 4z"/></svg></i>
+</div>
+<script>
+const content=english?['Jordan is sharing a screen','Project overview','The next update is scheduled for Friday.',
+ ['Task','Project team','Current status'],['Sign-in page','Design team','Complete'],['Payment tests','Development team','On hold'],['Help center','Support team','In review']]:
+ ['화면 공유 중','프로젝트 개요','다음 업데이트는 금요일로 예정되어 있습니다.',['작업','담당 팀','진행 상황'],['로그인 화면','디자인팀','완료됨'],['결제 테스트','개발팀','보류 중'],['도움말','지원팀','검토 중']];
+['meeting','title','lead'].forEach((id,i)=>{by(id).textContent=content[i]});
+content.slice(3).forEach((row,i)=>{
+  const line=document.createElement('div');line.className='row';
+  row.forEach((v,j)=>{
+    const cell=document.createElement('div');
+    if(i && j===2){const label=document.createElement('span');label.className='pill '+['','green','red','blue'][i];label.textContent=v;cell.append(label)}
+    else cell.textContent=v;
+    line.append(cell)
+  });
+  by('grid').append(line);
+});
+addEventListener('load',()=>report('ready'));
+</script></body></html>

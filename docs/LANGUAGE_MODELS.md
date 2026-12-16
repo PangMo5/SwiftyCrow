@@ -9,132 +9,137 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 # Installing and Managing Translation Language Models
 
-SwiftyCrow translates text using Apple's on-device translation framework, which requires translation models to be installed on your Mac. This guide walks you through installing, checking, and managing language models.
+SwiftyCrow translates text on your Mac. Which models you need depends on the mode you choose in **Settings → Translation**.
 
 ## Quick Start
 
-If translation is failing with "Unable to translate":
+If you see **Translation unavailable**, check which mode you’re using.
 
-1. Open **System Settings** on your Mac
-2. Go to **General** → **Language & Region**
-3. Scroll to **Translation Languages…** near the bottom
-4. Click **Download** next to any language you want to translate
-5. Wait for the download to complete
-6. Relaunch SwiftyCrow and try translating again
+1. For **Low latency**, open **System Settings** on your Mac.
+2. Choose **General** → **Language & Region**.
+3. Click **Translation Languages…** near the bottom of the window.
+4. Download both the source and target languages, then try again in SwiftyCrow.
+
+For **High fidelity**, check that Apple Intelligence is on and its model is ready. macOS 26.4 or later is required.
+
+SwiftyCrow keeps the mode you chose. You can change it in **Settings → Translation**.
 
 ## Understanding Translation Models
 
-- **What are they?** Language models are software files that teach your Mac how to translate text. Each language pair (e.g., English → Spanish) requires models to be installed.
-- **Where do they live?** On your Mac's disk, managed by macOS. Translation happens fully offline with no cloud services.
-- **How much space?** Download size depends on the language and model. Install the languages you use and remove unused downloads when you need disk space.
-- **Do I need both source and target?** Yes. If you translate English text to Spanish, you need both English and Spanish models installed.
+- **What is a model?** It’s the data your Mac uses to translate text. Low latency uses downloaded languages. High fidelity uses models that come with Apple Intelligence.
+- **Do I need an internet connection?** You’ll need one to download models. Once they’re ready, recognition and translation work offline.
+- **How much storage do I need?** Download sizes vary by language and model. You can remove languages you no longer use in System Settings.
+- **Do I need both languages?** For Low latency, yes. To translate English into Spanish, for example, download both English and Spanish.
 
-## Step-by-Step Installation
+<a id="step-by-step-installation"></a>
+## Downloading languages for Low latency
 
 ### Via System Settings (Recommended)
 
-1. Click the Apple menu (top-left corner) → **System Settings**
-2. In the sidebar, click **General**, then **Language & Region**
-3. Scroll down to find **Translation Languages…**
-4. You'll see a list of languages with status badges:
-   - **Download (blue):** The model is not installed. Click to download it.
-   - **Remove (blue):** The model is installed. Click to delete it if you need disk space.
-   - **Downloading... (gray):** The download is in progress. Wait for it to finish.
-5. For each language you want, click **Download**
-6. Wait for all downloads to finish (your Mac may show a progress indicator in System Settings)
-7. Close System Settings and relaunch SwiftyCrow
+1. Open the Apple menu and choose **System Settings**.
+2. Click **General** in the sidebar, then **Language & Region**.
+3. Scroll down and click **Translation Languages…**.
+4. Check the status next to each language you need.
+   - **Download** means the language isn’t installed yet.
+   - **Remove** means the language is already installed. Leave it in place if you plan to use it.
+   - A progress bar means the language is downloading.
+5. Click **Download** for any missing languages.
+6. Wait for both languages to finish downloading.
+7. Return to SwiftyCrow and translate a short passage.
 
 ### Verify Installation
 
-To confirm a language model is installed:
+**Quick Setup** checks whether the selected translation mode is ready for a specific language pair.
 
-1. Return to System Settings → General → Language & Region → Translation Languages…
-2. If the button shows **Remove** instead of **Download**, the model is installed
-3. That language is ready to use in SwiftyCrow
+1. From the menu bar, open **Quick Setup** and go to **Get ready**.
+2. Choose a target language and the source language you want to check.
+3. Click **Check again**. Choosing a source language here won’t change your usual source language setting.
 
 ## Choosing Which Languages to Install
 
-**For static source language (you know what language you're translating):**
-- Install your source language (e.g., English)
-- Install your target language (e.g., Spanish, French, German, etc.)
+**If you usually translate from one language**
+- Download the language you read on screen, such as English.
+- Download the language you want to translate into, such as Spanish.
 
-**For Auto source detection:**
-- If SwiftyCrow is set to **Auto** source language in Settings, you don't know ahead of time what language your captures will contain
-- Install models for every language that might appear in your screenshots
-- This ensures translation works for any content you capture
+**If you use Auto (detect)**
+- SwiftyCrow identifies the source language of each line, even when several languages appear on the same screen.
+- Download your target language and the source languages you use most often.
+- You can add other languages as you need them.
 
-**Common language pairs:**
+**Examples of language pairs**
 - English → Spanish, French, German, Chinese, Japanese
-- Supported on macOS 26+ (the language list changes by macOS version)
+- Available languages vary with your macOS version and translation mode.
 
 ## Troubleshooting
 
-### "Unable to translate" error appears
+<a id="unable-to-translate-error-appears"></a>
+### SwiftyCrow says “Translation unavailable”
 
-**Problem:** SwiftyCrow detected a language but the model isn't installed.
+The message below the heading explains what to check. A missing download, an unsupported language pair, and an Apple Intelligence model that’s still loading each call for a different fix.
 
-**Solution:**
-1. Check which language SwiftyCrow detected: the error message should mention it
-2. Go to System Settings → General → Language & Region → Translation Languages…
-3. Look for that language and click **Download**
-4. Once complete, try translating again in SwiftyCrow
+**What to try**
+1. Check the source and target languages in the message or in **Settings → Languages**.
+2. For **Low latency**, click **Open Language & Region…**, then **Translation Languages…**. Download any missing languages.
+3. For **High fidelity**, check Apple Intelligence in System Settings. Wait for its model to finish downloading before trying again.
 
 ### Translation works for some languages but not others
 
-**Problem:** You've installed some models but not all the ones you need.
+The languages you can translate depend on the selected mode and which models are ready.
 
-**Solution:**
-- Check your source and target languages in SwiftyCrow Settings (`⌘,`)
-- Go to System Settings and install models for both languages
-- If using **Auto** source, install models for all languages that might appear in your captures
+**What to try**
+- Open SwiftyCrow Settings (`⌘,`) and check both languages and the translation mode.
+- If the mode doesn’t support this pair, choose a different mode or language.
+- If **Auto (detect)** picks the wrong language, set the source language yourself and try again.
 
-### "Translation framework unavailable"
+<a id="translation-framework-unavailable"></a>
+### High fidelity is unavailable
 
-**Problem:** Your Mac doesn't support Apple's translation framework.
+SwiftyCrow runs on macOS 26 or later. **High fidelity** also requires a Mac that supports Apple Intelligence and macOS 26.4 or later.
 
-**Solution:** SwiftyCrow requires macOS 26+. Check your system version:
-1. Click the Apple menu → **About This Mac**
-2. Look for the **macOS version**. It should be 26 or higher.
-3. If you're on an older version, you'll need to update macOS or use a different translation tool
+**Check your Mac and macOS version**
+1. Choose **About This Mac** from the Apple menu and check your macOS version.
+2. In System Settings, make sure Apple Intelligence is on and ready to use.
+3. If you can’t use Apple Intelligence, select **Low latency** in SwiftyCrow and download the languages you need.
 
 ### Out of disk space after installing models
 
-**Problem:** Downloaded language models use local storage. The total depends on the languages and models installed.
+Downloaded languages take up space on your Mac. You can remove individual languages you no longer need.
 
-**Solution:**
-1. Go to System Settings → General → Language & Region → Translation Languages…
-2. Click **Remove** next to languages you don't actively use
-3. This removes the local translation download for that language
-4. You can always download them again later
+**What to try**
+1. Go to **System Settings → General → Language & Region → Translation Languages…**.
+2. Click **Remove** next to a language you no longer need.
+3. Removing the download also affects other apps that use the same on-device translation model.
+4. If you need that language again, download it from the same list.
 
-### Slow translation, or Low Latency vs. High Fidelity
+<a id="slow-translation-or-low-latency-vs-high-fidelity"></a>
+### Choosing a translation mode and reducing delays
 
-SwiftyCrow has a **Preferred strategy** setting in Settings → Translation:
-- **Low Latency (default):** Faster and lighter, making it a good fit for casual reading.
-- **High Fidelity:** Uses Apple Intelligence on supported devices running macOS 26.4 or later. It can improve fluency, but does not guarantee better wording for every passage.
+Choose a **Translation mode** in **Settings → Translation**.
+- **Low latency** is the default. It works well for short messages and text that changes frequently.
+- **High fidelity** uses Apple Intelligence. It can produce more natural phrasing, though the results vary by passage.
 
-> **High Fidelity requires macOS 26.4 or later and ready Apple Intelligence.** On macOS 26.0–26.3, Low Latency uses the Translation framework's default model; High Fidelity is reported as unsupported.
+> On **macOS 26.0–26.3**, Low latency uses Apple Translation’s default model. High fidelity requires macOS 26.4 or later and a Mac with Apple Intelligence ready to use.
 
-SwiftyCrow uses only the translation strategy you select. If its model is missing or the language pair is unsupported, the app reports the problem instead of switching strategies. Install the selected model or change the strategy yourself in Settings.
+If a model is missing or a language pair isn’t supported, SwiftyCrow explains the problem and keeps your selection. You can change modes in Settings.
 
-An installed Apple Intelligence model does not imply that the Low Latency model is installed. Availability is checked separately for the selected strategy and language pair.
+Even if Apple Intelligence is ready, you still need to download both languages separately for Low latency.
 
-If translation feels slow:
-1. On macOS 26.4+, try **Low Latency** mode (Settings → Translation)
-2. Ensure your Mac isn't under heavy load (too many apps open)
-3. For long captures, translation may take a few seconds regardless of strategy
+**If you have to wait for a translation**
+1. Try **Low latency** in **Settings → Translation**.
+2. If recognition takes longer after a break, try **Keep text recognition ready** in the same pane. SwiftyCrow periodically reads built-in sample text without capturing your screen. This can use more power.
+3. For a page with lots of text, try selecting just the passage you need. Large captures can take several seconds in either mode.
 
 ## Feedback
 
-If you encounter issues installing language models or translation still fails:
-1. Check the [SwiftyCrow Issues](https://github.com/PangMo5/SwiftyCrow/issues) on GitHub
-2. Include your macOS version, language pair, and the exact error message from SwiftyCrow
-3. Note whether the language model was fully downloaded before attempting translation
+**If you still can’t download a model or translate text**
+1. Look for similar reports in [SwiftyCrow’s GitHub issues](https://github.com/PangMo5/SwiftyCrow/issues).
+2. When reporting a problem, include your macOS version, translation mode, source and target languages, and the exact error message.
+3. Mention whether the downloads had finished. Leave out any private text or screenshots.
 
 ## Reading difficult sources
 
-Recognized code and technical literals retain their original pixels rather than being retyped as translated prose. Copied original text still comes from OCR and should be checked when exact identifiers or code syntax matter.
+SwiftyCrow leaves recognized code and identifiers as they appear on screen. **Copy original text** still uses text recognition, so double-check names and punctuation before using copied code.
 
-A review indicator appears when recognized prose contains many questionable words or a mixed-script segment required an uncertain repair. It is a cue to compare with the source, not an automatic spelling correction. Small, blurred, or compressed text and ambiguous terminology can still produce incorrect translations.
+If SwiftyCrow is unsure about several words or a line that mixes writing systems, it suggests comparing the translation with the original. It doesn’t correct spelling. Small, blurry, or compressed text and ambiguous terms can still lead to errors.
 
-Printed dialogue uses image boundaries to keep neighboring balloons separate. Vertical and rotated text retain their reading direction. On textured backgrounds, glyph removal uses local background samples; it cannot recover artwork that was hidden behind the original lettering exactly.
+In comics, SwiftyCrow uses the edges of speech bubbles to separate nearby lines of dialogue. It keeps the reading order of vertical and rotated text. On patterned backgrounds, it uses nearby colors and textures to cover the original letters, so details hidden by the text can’t be restored exactly.

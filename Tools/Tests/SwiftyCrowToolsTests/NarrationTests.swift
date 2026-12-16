@@ -42,6 +42,33 @@ struct NarrationTests {
   }
 
   @Test
+  func `story captions stay clear of the recorded window`() throws {
+    let strings = try JSON.parse(#"{"tour.intro":{"ko":"어디서 타지?"},"tour.select":{"ko":"한 번만 선택하세요."}}"#)
+    let intro = try JSON.parse(#"{"track":"caption","id":"tour.intro","start":0,"end":2.8}"#)
+    let question = try StoryTitles.Card(event: intro, locale: "ko", strings: strings)
+    let action = try JSON.parse(#"{"track":"caption","id":"tour.select","start":2.9,"end":5.8,"highlight":"한 번만"}"#)
+    let detail = try StoryTitles.Card(event: action, locale: "ko", strings: strings)
+    #expect(question.y + question.height <= 95)
+    #expect(detail.y >= 1063 && detail.y + detail.height <= 1200)
+    #expect(question.dialogue.contains(#"\pos(1084,47)"#))
+    #expect(detail.dialogue.contains(#"\pos(960,1131)"#))
+    #expect(detail.dialogue.contains(#"{\1c&H82D1FF&}한 번만"#))
+    #expect(detail.dialogue.contains("0:00:02.90,0:00:05.80"))
+  }
+
+  @Test
+  func `rejects stale emphasis and lines that would overlap the footage`() throws {
+    let strings = try JSON.parse(#"{"live.next":{"en":"The next line"},"live.old":{"en":"Watch | below"}}"#)
+    let stale = try JSON.parse(#"{"track":"caption","id":"live.next","start":1,"end":5,"highlight":"previous"}"#)
+    let wrapped = try JSON.parse(#"{"track":"caption","id":"live.old","start":1,"end":5}"#)
+    for event in [stale, wrapped] {
+      #expect(throws: ToolError.self) {
+        try StoryTitles.Card(event: event, locale: "en", strings: strings)
+      }
+    }
+  }
+
+  @Test
   func `preserves literal ASS control characters`() {
     #expect(FilmNarration.escape(#"Path \Notes {name}"#) == #"Path \{}Notes \{name\}"#)
     #expect(FilmNarration.escape("One\nTwo") == #"One\NTwo"#)

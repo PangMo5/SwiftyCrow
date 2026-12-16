@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Harbor · Lighthouse Island</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:#e5e2d9;color:#152f3c;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;user-select:none}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:4px solid #df5b34;outline-offset:5px}#ticket{background:#faf8f0;width:1200px;height:720px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden}#art{position:absolute;inset:0 auto 0 0;width:564px;height:720px;background:#21435b}#art svg{position:absolute;inset:0;width:100%;height:100%}#walk{display:none}#ticket.map #walk{display:block}#ticket.map #sunset{display:none}#ticket.map.west .eastPath,#ticket.map.east .westPath{display:none}#info{position:absolute;left:564px;right:0;top:0;bottom:0}header{display:flex;align-items:center;gap:14px;margin:46px 46px 0;height:44px}.identity{font-size:20px;font-weight:790;letter-spacing:2px}.emblem{display:block;width:43px;height:43px}#reset{margin-left:auto;border:0;background:none;display:grid;place-items:center;width:44px;height:44px;color:#6d7d79;border-radius:50%}#reset:hover{background:#e8e7df}.line{margin:27px 46px 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.time{font-size:62px;font-weight:680;letter-spacing:-3px;font-variant-numeric:tabular-nums}.place{font-size:29px;letter-spacing:-.85px;font-weight:580}.rule{border-top:2px dashed #d6d4c8;margin:28px 46px 0}#target{position:absolute;top:230px;left:0;width:636px;height:400px;overflow:hidden;background:#faf8f0}#tag{display:flex;align-items:center;gap:13px;position:absolute;top:45px;left:46px;height:38px;font-size:26px;font-weight:680;color:#087364}#ticket.update #tag{color:#b6401d}h1{font-weight:665;letter-spacing:-1.45px;line-height:1.16;font-size:45px;position:absolute;left:46px;right:38px;top:106px;margin:0;text-wrap:pretty}#actions{position:absolute;left:46px;top:260px;height:90px;width:544px;display:flex;gap:20px}#actions button{display:flex;flex:1;align-items:center;justify-content:center;gap:17px;border:none;border-radius:16px;background:#163f4e;color:#fffdf6;letter-spacing:-.3px;font-size:29px;font-weight:600}#actions button:hover{cursor:pointer}#ticket.map.west #west:after,#ticket.map.east #east:after{content:'';width:56px;height:6px;border-radius:3px;background:#bd5722;position:absolute;bottom:-16px}#actions button[hidden]{display:none}#nav{position:absolute;bottom:33px;left:46px;right:46px;display:flex;justify-content:space-between;align-items:center;color:#536e72;font-size:15px;letter-spacing:1.5px;font-weight:600}#switch{font-weight:640;letter-spacing:.1px;display:flex;align-items:center;gap:8px;height:38px;background:transparent;padding:0 0 0 8px;border:none;border-radius:8px}#switch:hover{text-decoration:underline;text-underline-offset:5px}#switch svg{height:17px;width:17px}#switch:disabled{opacity:.48;cursor:default}#label{display:flex;gap:8px;align-items:center}.map #switch{visibility:hidden}
+</style>
+<body>
+<main id="ticket">
+<div id="art" aria-hidden="true">
+<svg id="sunset" viewBox="0 0 564 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#23526c"/><stop offset=".4" stop-color="#58889b"/><stop offset=".74" stop-color="#edb17e"/><stop offset="1" stop-color="#ffc882"/></linearGradient>
+<linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#4399a4"/><stop offset=".35" stop-color="#21788a"/><stop offset="1" stop-color="#0a3c52"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#ffb351"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#ffdf9a" stop-opacity="0"/><stop offset="1" stop-color="#fff2a5" stop-opacity=".71"/></linearGradient>
+<g id="gull" fill="none" stroke="#1f4350" stroke-width="3" stroke-linecap="round"><path d="M0 0q10 0 15 7Q21 1 31 3"/></g>
+<g id="fir"><path d="M0 0l-9 29 5-2-9 19 7-2-12 21 15-3v8h6v-8l15 3L6 44l7 2-9-19 5 2Z" fill="currentColor"/></g>
+<filter id="paper" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H564V432H0z"/>
+<circle cx="158" cy="287" r="96" fill="url(#sun)"/>
+<g fill="#fff3c9"><circle cx="76" cy="78" r="2.1"/><circle cx="164" cy="51" r="1.2"/><circle cx="475" cy="100" r="1.7"/><circle cx="295" cy="113" r="2.4"/><circle cx="323" cy="65" r="1"/><path d="M210 97l1.8 7.3 7.2 1.7-7.2 1.8L210 115l-1.7-7.2-7.3-1.8 7.3-1.7Z"/></g>
+<path d="M-12 185L406 205V211L-12 277Z" fill="url(#beam)"/>
+<g fill="#f6dfb9" opacity=".72"><path d="M0 302q26-4 39-1l11 3 25-1 25 5H0zm207-39 28-4 8-5 38-1 23 5 28 2 15 3zM0 225l35-4 15 1 21 3zM480 162l20-5 20-1 16 3 28-3v6z"/></g>
+<use href="#gull" transform="translate(67 184) rotate(-10) scale(.74)"/><use href="#gull" transform="translate(113 155) rotate(11)"/><use href="#gull" transform="translate(92 213) rotate(-19) scale(.5)"/>
+<path d="M0 347l40-11 40 9 85 24 52-6 63-27 31-6 24-13 32 3 39 37 158-8v84H0z" fill="#73959a"/>
+<path d="M0 363l39-12 21 11 22 3 46 22 42 10 52-16 61-19 23-15 52-9 207-32v120H0z" fill="#416e80"/>
+<path d="M0 383l29-4 35 8 14 9 45 6 21 13H0z" fill="#275668"/>
+<path d="M0 415H564V720H0z" fill="url(#ocean)"/>
+<path d="M0 415H337" stroke="#ffe4a8" stroke-width="3"/>
+<g fill="#ffda8e" opacity=".95"><path d="M106 420h122l-44 4h-69zM92 427h114l-25 4-66 1zm29 9h46l21 2-65 4zm-2 11h85l-34 3-41 1zM76 457l101-1-19 5h-45zm53 10h63l-18 3-52 1zm-56 9h87l-14 4-42 1zM134 488h69l-17 3-52 1zm-38 10h60l-13 4h-21zm-23 18h75l-19 4-34 1zM85 536h86l-20 4-40 1zm-34 27h63l-10 4-45 1zm65 14h66l-20 3zm-49 25h49l-31 4z"/></g>
+<g fill="#e1edce" opacity=".48"><path d="M0 436h60l34 2-94 3zm271 27 193 1-123 3zm99 24 138-3-32 6zm-209 59h132l-57 4-92-1zm78 81 175-3-62 6zM0 647l123-2-100 6H0zm394-110 170-5v4zM8 497l38-2 30 3zM435 598l129-4v7z"/></g>
+<g color="#173c4d"><use href="#fir" transform="translate(510 270) scale(1.15)"/><use href="#fir" transform="translate(544 243) scale(1.5)"/><use href="#fir" transform="translate(482 298) scale(.85)"/><use href="#fir" transform="translate(564 268)"/></g>
+<path d="M234 417l34-15 16-18 27-6 22-25 49-29 53 8 42-15 40 1 47-26v157l-89-10-25-15-66-3z" fill="#123747"/>
+<path d="M266 404l39-5 24-13 14-1 38-28 19 3-16 13-17 3-21 25-18 1-11 13h-65zm129-39 53-9-19 12-18 21-25 11 7-20zm73-9 61-19-21 29-33 9-33 27 9-28z" fill="#30606c"/>
+<path d="M286 382l40-14 17-22 37-14 29-12 32-2 23 10 44-14 56-10v18l-85 19-45-1-48 4-28 12-15 15z" fill="#ad8351"/>
+<g><path d="M396 218h31l12 106h-59Z" fill="#fff2cf"/><path d="M416 221h11l12 103h-19Z" fill="#c5b5a7"/>
+<path d="M392 247h38l3 22h-45zM385 291h50l3 21h-56z" fill="#cf4b32"/><path d="M417 247h13l3 22h-15zm2 44h16l3 21h-18z" fill="#a63623"/>
+<path d="M390 217h43v8h-43zM395 196h32v20h-32zM389 197l22-16 23 16zM410 169h3v16h-3z" fill="#133445"/>
+<path d="M399 200h22v13h-22z" fill="#ffe58b"/><path d="M403 199v15m11-15v15" stroke="#bf632c" stroke-width="2"/><circle cx="411" cy="175" r="3" fill="#fcbc66"/>
+<path d="M390 224v-13h43v13m-36-12v9m30-9v9" stroke="#183747" stroke-width="2" fill="none"/>
+<path d="M406 322v-12q5-8 10 0v12zM406 286v-7h6v7zM408 240v-7h5v7z" fill="#214456"/>
+<path d="M332 323h47v22h-47z" fill="#f5dda6"/><path d="M326 324l9-14h39l10 14z" fill="#ad462f"/><path d="M342 344v-12h7v12m9-5v-7h12v7z" fill="#254354"/>
+</g>
+<path d="M252 427l92-4 33 4-19 3zm136 5 52-1 35 6-45-2z" fill="#f1db9d"/>
+<g transform="translate(28 -8)">
+<path d="M76 574l369-2 56-32-27 30-28 24-66 9-221-6-52-6z" fill="#d8e9db"/>
+<path d="M119 540h282l39 25 34-1-35 23-311 1z" fill="#092d40"/>
+<path d="M111 540h183l30 9 67-1 93-11-25 27-47 17H139l-27-19z" fill="#fcf1cc"/>
+<path d="M122 569h317l20-6-23 21H134z" fill="#db5831"/>
+<path d="M134 584h300l-20 10H143z" fill="#132f41"/>
+<path d="M150 495h218l27 47H139z" fill="#f5e6c2"/>
+<path d="M185 470h117l9 22H175z" fill="#fff3d6"/>
+<path d="M209 444h32l5 26h-35z" fill="#b7422b"/><path d="M207 444h35l2 8h-36zM175 467h132v6H175zM142 493h231v6H142z" fill="#153e4d"/>
+<path d="M158 506h212l12 24H151z" fill="#1d5361"/>
+<path d="M190 478h105l6 11H185z" fill="#214557"/>
+<path d="M321 491v-59m-10 17h26m-16-10 40 11-40 8" stroke="#0c3b48" stroke-width="3" fill="#e05832"/>
+<path d="M178 506v25m23-25v25m23-25v25m23-25v25m23-25v25m23-25v25m23-25v25m23-25v25m23-25v25M216 477v14m28-14v14m28-14v14" stroke="#e8d5ab" stroke-width="6"/>
+<g fill="#124150"><circle cx="366" cy="561" r="4"/><circle cx="384" cy="561" r="4"/><circle cx="402" cy="561" r="4"/></g>
+<path d="M153 554h151" stroke="#208583" stroke-width="5"/>
+<path d="M24 600l92-13 67 15-47-2-34 5zm115 6 262-6 47-14 30 1-34 14 38 1-54 7-79-4-59 6z" fill="#bce5dc"/>
+</g>
+<g fill="#081f33" opacity=".5"><path d="M142 608l124 6-83 4-61-1zm76 27 85-3 69 5-43 5-65-4zM0 674l193-6 98 7-135 4-156 5zm320 14 244-10v5l-147 10z"/></g>
+<rect width="564" height="720" filter="url(#paper)" opacity=".075" style="mix-blend-mode:soft-light"/>
+</svg>
+<svg id="walk" viewBox="0 0 564 720" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="water" width="45" height="26" patternUnits="userSpaceOnUse"><path d="M-5 10q10 9 22 0t23 0t23 0" fill="none" stroke="#f4ffe8" stroke-opacity=".23" stroke-width="2"/></pattern>
+<g id="anchor" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0-8V19M-9-4H9M-17 4q3 12 17 15Q14 15 17 4M-17 4l-3 7m37-7 3 7"/><circle cy="-14" r="5"/></g>
+<g id="pin"><path d="M0 0C-11-15-40-49-40-73a40 40 0 0 1 80 0C40-49 11-15 0 0" fill="#c84323" stroke="#fff6db" stroke-width="5"/><use href="#anchor" color="#fff" y="-74"/></g>
+</defs>
+<rect width="564" height="720" fill="#5eabb5"/><rect width="564" height="720" fill="url(#water)"/>
+<path d="M0 228L92 301H181L198 320H340L370 285H487L564 244V720H0Z" fill="#ede5cc" stroke="#ffefcf" stroke-width="10"/>
+<path d="M124 302V178h18v122M406 300V178h18v115" fill="none" stroke="#e8ce9f" stroke-width="18"/>
+<path d="M82 180h102m180 0h102" stroke="#fff3d6" stroke-width="29" stroke-linecap="round"/>
+<g fill="#abc592"><path d="M0 384l107-2 3 101L0 565zm0 204 94-68 44 70-48 130H0zM450 350h114v132L468 438zM393 623h171v97H382Z"/></g>
+<path d="M158 402h209v59H158zM178 510h73v70H164zM312 516h93v56h-93zM419 482l145 65v53l-145-28zM125 640h141v80H114z" fill="#d3c5a5"/>
+<g stroke="#fffdf6" stroke-width="17" fill="none"><path d="M0 362H564M0 615l143-131h236l185 79M279 720V364M135 303v195l66 222M415 290v289l-35 141M0 604l564-7"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11" stroke="#d84e28">
+<path class="westPath" d="M279 591V498q0-14-14-14H149q-14 0-14-14V180"/>
+<path class="eastPath" d="M279 591V375q0-13 13-13h110q13 0 13-13V180"/>
+</g>
+<g fill="#183e4e" font-size="22" font-weight="700" text-anchor="middle"><text x="82" y="337">West</text><text x="467" y="330">East</text><rect x="220" y="627" width="118" height="46" rx="23"/><text x="279" y="658" fill="#fff8df" font-size="20">You</text></g>
+<circle cx="279" cy="592" r="17" fill="#153d47" stroke="white" stroke-width="6"/>
+<use href="#pin" class="westPath" x="134" y="175"/><use href="#pin" class="eastPath" x="415" y="175"/>
+</svg>
+</div>
+<section id="info">
+<header><svg class="emblem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#f2ab52"/><path d="M12 26l12-15 12 15H12zm-3 4q6 5 10 1t10 0 10-1m-27 6q5 3 8 0t8 0 8 0" stroke="#173e49" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="identity">NORTH HARBOR</span><button id="reset" aria-label="Start over" title="Start over (R)"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 1 9"/></svg></button></header>
+<div class="line"><span class="time">18:20</span><span class="place">Lighthouse Island</span></div><div class="rule"></div>
+<div id="target" aria-live="polite">
+<div id="tag"><span id="notice">Last ferry</span></div>
+<h1 id="message">The ferry leaves from the east pier.</h1>
+<div id="actions">
+<button id="west">West pier</button>
+<button id="east">East pier</button>
+<button id="back" hidden>Back to schedule</button>
+</div>
+</div>
+<footer id="nav"><span id="label">NORTH HARBOR LINE</span><button id="switch" title="Receive a service update (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7q11-10 22 0M5 12q7-6 14 0M9 16q3-2 6 0"/><circle cx="12" cy="20" r="1"/></svg><span id="refresh">Check for updates</span></button></footer>
+</section></main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+function fit(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1200,innerHeight/720))}
+addEventListener('resize',fit);fit();
+let updated=false, clock;
+function show(state){
+ clearTimeout(clock);
+ const map=state==='east'||state==='west';
+ if(!map) updated=state==='changed';
+ by('ticket').className=map?'map '+state:(updated?'update':'');
+ by('notice').textContent=map?(state==='west'?'West pier':'East pier'):(updated?'Pier change':'Last ferry');
+ by('message').textContent=map?(state==='west'?'4 minutes on foot.':'6 minutes on foot.'):(updated?'The ferry now leaves from the west pier.':'The ferry leaves from the east pier.');
+ by('west').setAttribute('aria-pressed',state==='west');by('east').setAttribute('aria-pressed',state==='east');
+ by('back').hidden=true;
+ by('refresh').textContent=updated?'Updated just now':'Check for updates';
+ by('switch').disabled=updated;by('label').textContent=map?'WALKING DIRECTIONS':'NORTH HARBOR LINE';
+ document.documentElement.dataset.state=state;
+}
+by('west').onclick=()=>show(document.documentElement.dataset.state==='west'?(updated?'changed':'start'):'west');by('east').onclick=()=>show(document.documentElement.dataset.state==='east'?(updated?'changed':'start'):'east');
+by('reset').onclick=()=>show('start');by('back').onclick=()=>show(updated?'changed':'start');
+by('switch').onclick=()=>show('changed');
+function cue(){show('start');clock=setTimeout(()=>show('changed'),6800)}
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+const k=e.key.toLowerCase();if(k==='u')show('changed');if(k==='r')show('start');if(k==='t')cue()});
+show('start');if(location.hash==='#timed')cue();
+</script>
+</body>
+</html>

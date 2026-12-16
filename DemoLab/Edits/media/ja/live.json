@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/ja/live-final-01/capture-demo.mov",
-  "cameraSHA256": "d566233dadc22b3c9e38a3c197acb11d01b6194e502ad14d9e00f173e8d7429c",
-  "encoderVersion": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-libqrencode --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "20.833008",
-    "height": 1200,
-    "nb_read_frames": "625",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "live",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/ja/live.mp4",
-  "movieSHA256": "45c483ef0e936f6ce359b054f378aa4038fb5945082af95ab9ff49c25794e9a0",
-  "narrationCatalogSHA256": "3589cdb9011f3ceea1ab85aaf618dde2dbb86941c6a263ec9a53eb7d5b5846a3",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "20.833333",
-    "height": 1200,
-    "nb_read_frames": "625",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/ja/live.jpg",
-  "posterSHA256": "b13b70478c3cd328938808977c0bcacf57c1a28c0af7869fb1b5926151823eba",
-  "posterSeconds": 18,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/ja/live.timeline.json",
-  "presentationTimelineSHA256": "119b07a20176b1b7a2933cf7e4157e967baf3289f2b75b70eb7e305b6d71c289",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 20.833333333,
-    "error": null,
-    "frames": 625,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 625,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/ja/live-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/ja/live.ass",
-  "subtitlesSHA256": "0d4ad9eb84b5f89118c22cf5a96df44468826129081c2c99734e3c14d4e81a98",
-  "translationLanguage": "ja-JP",
-  "uiLanguage": "ja",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "ja",
-    "film": "live",
-    "source": "en-US",
-    "target": "ja-JP",
-    "actualTranslationText": "物体が光を遮ると、影が形成されます。",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/ja/live-final-01/live-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=英語",
       "       AXPopUpButton AXValue=日本語"
-    ]
-  }
+    ],
+    "actualTranslationText" : "影は正午に最も短いです。",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-live-04/live-translated-ax.txt",
+    "evidenceSHA256" : "de2e3ea9af63074d62bd76280c0e04ec46237cf6703693cbbe4c59e16655a8c1",
+    "film" : "live",
+    "locale" : "ja",
+    "source" : "en-US",
+    "target" : "ja-JP",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/ja-live-04/capture-demo.mov",
+  "cameraSHA256" : "bff62f25029fce8e603a50e7a69a55d026051d7554f269eee77d4da6cd5f9545",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "14.466667",
+    "height" : 1200,
+    "nb_read_frames" : "434",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "live",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/ja/live.mp4",
+  "movieSHA256" : "55b6f6a4695234e0208b2d7406dd0f1ff5de3230d697a875158ec57bc4daa70b",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "14.466667",
+    "height" : 1200,
+    "nb_read_frames" : "434",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/ja/live.jpg",
+  "posterSHA256" : "d75e42594c2e7cdb2b1ae398cf6ff8cd2129002e099356b311313a243267de24",
+  "posterSeconds" : 8.0185,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/ja/live.timeline.json",
+  "presentationTimelineSHA256" : "49e0a03f0209a131fdb7dd8ea780153cda76b7267024dc7c249ee8b8075e56ff",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 14.466666666,
+    "error" : null,
+    "frames" : 434,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 434,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/ja-live-04/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英語",
+        "       AXPopUpButton AXValue=日本語"
+      ],
+      "actualTranslationText" : "影は正午に最も短いです。",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/ja-live-04/live-translated-ax.txt",
+      "evidenceSHA256" : "de2e3ea9af63074d62bd76280c0e04ec46237cf6703693cbbe4c59e16655a8c1",
+      "film" : "live",
+      "locale" : "ja",
+      "source" : "en-US",
+      "target" : "ja-JP",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/ja-live-04",
+    "film" : "live",
+    "hashes" : {
+      "capture-demo.json" : "3bf9dcca2961d65c2c6b4e7156243cbf89074dbd611cfc23808e21a15a82787f",
+      "capture-demo.mov" : "bff62f25029fce8e603a50e7a69a55d026051d7554f269eee77d4da6cd5f9545",
+      "capture-demo.ready.json" : "880b388c7b919af892a2407795be6190957943210ab798b617f2153cc7d978f3",
+      "live-translated-ax.txt" : "de2e3ea9af63074d62bd76280c0e04ec46237cf6703693cbbe4c59e16655a8c1",
+      "presentation.json" : "49e0a03f0209a131fdb7dd8ea780153cda76b7267024dc7c249ee8b8075e56ff",
+      "scene.json" : "aea64dcf4775068ec11ff47390072bb6da75501c44ca07496dabac774c1daf92"
+    },
+    "locale" : "ja",
+    "posterSeconds" : 8.0185,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/ja/live.ass",
+  "subtitlesSHA256" : "22287b14ab130ecacdd30e279b321eb835dbd8ea3c815a3ff114f78276eef087",
+  "translationLanguage" : "ja-JP",
+  "uiLanguage" : "ja",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

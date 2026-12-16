@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "film": "work",
+  "style": "story",
+  "uiLanguage": "ja",
+  "durationSeconds": 11.066666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 4925751009750,
+  "events": [
+    {
+      "track": "chapter",
+      "id": "work.chapter",
+      "start": 0,
+      "end": 11.066666666
+    },
+    {
+      "track": "caption",
+      "id": "work.intro",
+      "start": 0,
+      "end": 2.81
+    },
+    {
+      "track": "keys",
+      "chord": "shift + cmd - 1",
+      "start": 0.513089,
+      "end": 2.774932
+    },
+    {
+      "track": "caption",
+      "id": "work.select",
+      "start": 2.9,
+      "end": 5.71,
+      "highlight": "見出しと表"
+    },
+    {
+      "track": "caption",
+      "id": "work.read",
+      "start": 5.85,
+      "end": 10.886667,
+      "highlight": "色分けされた進捗状況"
+    }
+  ]
+}

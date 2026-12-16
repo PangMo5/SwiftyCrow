@@ -41,7 +41,7 @@ struct SwiftyCrowApp: App {
       // reliable place to receive "open settings" requests posted from detached
       // AppKit surfaces (e.g. the overlay's ⌘, affordance) and turn them into a
       // scene-level openWindow.
-      MenuBarLabel()
+      MenuBarLabel { store.send(.settingsScreen(.paneSelected($0))) }
     }
     .menuBarExtraStyle(.window)
 
@@ -265,10 +265,15 @@ private struct MenuBarLabel: View {
 
   // MARK: Internal
 
+  let selectPane: (SettingsPane) -> Void
+
   var body: some View {
     Image(nsImage: SwiftyCrowIcon.menuBarImage)
       .accessibilityLabel("SwiftyCrow")
-      .onReceive(NotificationCenter.default.publisher(for: .openSettingsWindow)) { _ in
+      .onReceive(NotificationCenter.default.publisher(for: .openSettingsWindow)) { request in
+        if let pane = request.object as? SettingsPane {
+          selectPane(pane)
+        }
         openWindow(id: settingsWindowID)
         NSApp.activate(ignoringOtherApps: true)
       }

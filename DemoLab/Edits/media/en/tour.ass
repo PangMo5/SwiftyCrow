@@ -15,16 +15,10 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:20.80,Chapter,,0,0,0,,{\fad(100,100)}Screen translation in action
-Dialogue: 0,0:00:00.00,0:00:02.46,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.46,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Translate text you cannot copy.
-Dialogue: 0,0:00:02.46,0:00:11.40,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:02.46,0:00:11.40,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}Drag over the part you want to read.
-Dialogue: 1,0:00:02.46,0:00:11.40,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}Translate the Korean text into English.
-Dialogue: 0,0:00:11.40,0:00:13.80,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:11.40,0:00:13.80,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Copy just the translation you need.
-Dialogue: 0,0:00:13.80,0:00:20.80,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:13.80,0:00:20.80,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Paste it into your notes and put it to use.
-Dialogue: 1,0:00:08.55,0:00:10.55,Keys,,0,0,0,,{\fad(100,100)}⌘0
-Dialogue: 1,0:00:11.40,0:00:13.40,Keys,,0,0,0,,{\fad(100,100)}⌘T
-Dialogue: 1,0:00:14.32,0:00:16.32,Keys,,0,0,0,,{\fad(100,100)}⌘V
+Dialogue: 1,0:00:00.00,0:00:15.50,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   Live translation
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}Where do I catch the last ferry?
+Dialogue: 1,0:00:00.53,0:00:02.85,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘2
+Dialogue: 1,0:00:02.90,0:00:05.63,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}Select the notice {\1c&H82D1FF&}once{\1c&HF8FEFE&}.
+Dialogue: 1,0:00:05.71,0:00:08.84,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}New text is translated {\1c&H82D1FF&}automatically{\1c&HF8FEFE&}.
+Dialogue: 1,0:00:08.91,0:00:11.67,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}Click {\1c&H82D1FF&}West pier{\1c&HF8FEFE&} without closing the translation.
+Dialogue: 1,0:00:11.83,0:00:15.42,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}Text recognition and translation run {\1c&H82D1FF&}on your Mac{\1c&HF8FEFE&}.

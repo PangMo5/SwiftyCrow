@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/compare-final-01/capture-demo.mov",
-  "cameraSHA256": "c645adcaca65108566ab24458733a3dc6a50c95278fe8f47947ab4f7dc864ccf",
-  "encoderVersion": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-libqrencode --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "29.100000",
-    "height": 1200,
-    "nb_read_frames": "873",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "compare",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/zh-Hant/compare.mp4",
-  "movieSHA256": "39f48ea78a71b36691c21ffd045cf8efafe09572b39f68aabe00cbc100be5a96",
-  "narrationCatalogSHA256": "3589cdb9011f3ceea1ab85aaf618dde2dbb86941c6a263ec9a53eb7d5b5846a3",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "29.100000",
-    "height": 1200,
-    "nb_read_frames": "873",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/zh-Hant/compare.jpg",
-  "posterSHA256": "a1cf6b6086b23c567a5caf4d3204337081408eaa3b5b2c335045e3d44caba8f2",
-  "posterSeconds": 27.1,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/zh-Hant/compare.timeline.json",
-  "presentationTimelineSHA256": "1c0fc25dcaff9a5f653509697f8ae1ff8804a415e511677bf69dbc1611ffd7d6",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 29.1,
-    "error": null,
-    "frames": 873,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 873,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/zh-Hant/compare-final-01/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "en-US",
-  "subtitles": "DemoLab/Edits/media/zh-Hant/compare.ass",
-  "subtitlesSHA256": "f04ee609d5a0f09714fe13e3992a9ec462ce705aafd4adfc5aebd41acf686db3",
-  "translationLanguage": "zh-Hant",
-  "uiLanguage": "zh-Hant",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "zh-Hant",
-    "film": "compare",
-    "source": "en-US",
-    "target": "zh-Hant",
-    "actualTranslationText": "天文學家\n你將需要黃銅鑰匙。\n在舊望遠鏡旁邊找它。",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/compare-final-01/compare-restored-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=英文",
       "       AXPopUpButton AXValue=中文（台灣）"
-    ]
-  }
+    ],
+    "actualTranslationText" : "你找到鑰匙了！ 門開著。",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-compare-03/compare-restored-ax.txt",
+    "evidenceSHA256" : "4596c04c81d74f1c75d7986158f233f745998147338a1b90efb3246bb4dc05d8",
+    "film" : "compare",
+    "locale" : "zh-Hant",
+    "source" : "en-US",
+    "target" : "zh-Hant",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-compare-03/capture-demo.mov",
+  "cameraSHA256" : "e3aa349c17df27a81c9a6cfaaced3f18839f3533a57ab78805e4b1a6e2966b78",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "13.066667",
+    "height" : 1200,
+    "nb_read_frames" : "392",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "compare",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/zh-Hant/compare.mp4",
+  "movieSHA256" : "c4639a5927f97368f2a7493b96395c02b1e2296816e3db064a1d0249d0ecbb20",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "13.066667",
+    "height" : 1200,
+    "nb_read_frames" : "392",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/zh-Hant/compare.jpg",
+  "posterSHA256" : "b5514f6676039f328092a1628346f50dd999ed6f85645b8d220444eb1093d607",
+  "posterSeconds" : 6.915,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/zh-Hant/compare.timeline.json",
+  "presentationTimelineSHA256" : "d6d8adf36565f6bb339e51bf03af2218581eba7a06e25a3dc6025fcad6d58cbe",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 13.066666666,
+    "error" : null,
+    "frames" : 392,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 392,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/zh-Hant-compare-03/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=英文",
+        "       AXPopUpButton AXValue=中文（台灣）"
+      ],
+      "actualTranslationText" : "你找到鑰匙了！ 門開著。",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-compare-03/compare-restored-ax.txt",
+      "evidenceSHA256" : "4596c04c81d74f1c75d7986158f233f745998147338a1b90efb3246bb4dc05d8",
+      "film" : "compare",
+      "locale" : "zh-Hant",
+      "source" : "en-US",
+      "target" : "zh-Hant",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/zh-Hant-compare-03",
+    "film" : "compare",
+    "hashes" : {
+      "capture-demo.json" : "d0662b8a078ad6994dd87ace390f31bc7831eee1c429af24d8a94c8a63c5252e",
+      "capture-demo.mov" : "e3aa349c17df27a81c9a6cfaaced3f18839f3533a57ab78805e4b1a6e2966b78",
+      "capture-demo.ready.json" : "5fcd20d206f1231841218d2376b3c9218dd2c44df32197f56d2f4d3c914d88cb",
+      "compare-restored-ax.txt" : "4596c04c81d74f1c75d7986158f233f745998147338a1b90efb3246bb4dc05d8",
+      "presentation.json" : "d6d8adf36565f6bb339e51bf03af2218581eba7a06e25a3dc6025fcad6d58cbe",
+      "scene.json" : "1e0fbd5daf8b25e085194636b207fb51d745148eacb3932efff20f48ca762a21"
+    },
+    "locale" : "zh-Hant",
+    "posterSeconds" : 6.915,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "en-US",
+  "subtitles" : "DemoLab/Edits/media/zh-Hant/compare.ass",
+  "subtitlesSHA256" : "f93647b8d27094345e861bb8d300d54596e486d3aa45033800f1013a71298a40",
+  "translationLanguage" : "zh-Hant",
+  "uiLanguage" : "zh-Hant",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }

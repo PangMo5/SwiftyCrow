@@ -18,34 +18,29 @@ struct WhatsNewView: View {
         VStack(alignment: .leading, spacing: 24) {
           VStack(alignment: .leading, spacing: 8) {
             Text("What's New in SwiftyCrow \(version)").font(.title.weight(.semibold))
-            Text("Better recognition, clearer translated layouts, and smoother capture and live translation.")
+            Text("Clearer captures and steadier live translations.")
               .font(.subheadline).foregroundStyle(.secondary)
           }
           Label("Highlights", systemImage: "sparkles").font(.headline)
           item(
-            "Read difficult text more clearly",
-            icon: "text.viewfinder",
-            detail: "Improved recognition for vertical text, ruby annotations, rotated text, and printed dialogue. Review indicators help you spot uncertain results.",
-          )
-          item(
-            "Translations that follow the page",
+            "Read dense pages more easily",
             icon: "text.alignleft",
-            detail: "Keep paragraphs, lists, labels, text styles, and alignment closer to the source. Vertical text is laid out for the language you read.",
+            detail: "Labels stay beside their icons. Lines in the same paragraph or speech bubble are translated together, while equations and footnotes keep their place.",
           )
           item(
-            "Capture, inspect, and reuse",
-            icon: "doc.on.clipboard",
-            detail: "Move the capture window and zoom or pan to inspect text. Copy or save the complete translated image at its original resolution.",
-          )
-          item(
-            "Keep reading as the screen changes",
+            "Follow live updates as you scroll",
             icon: "waveform",
-            detail: "Live translation follows text updates in the selected area. Hide it when you need to, then return to the same area and reading-window position.",
+            detail: "Repeated values in tables use the column heading for context. Text size and placement stay steadier as rows move or change.",
           )
           item(
-            "Get started in your language",
-            icon: "hand.wave",
-            detail: "Quick Setup helps with screen access, language downloads, and ⇧⌘1 / ⇧⌘2 shortcuts. The app, website, and guides now support five languages.",
+            "Less waiting after a break",
+            icon: "clock",
+            detail: "Turn on “Keep text recognition ready” in Settings → Translation. It reads sample text without capturing your screen. It’s off by default and may use more power.",
+          )
+          item(
+            "Check what your translation mode needs",
+            icon: "slider.horizontal.3",
+            detail: "Quick Setup checks your downloaded languages for Low latency. For High fidelity, it checks whether Apple Intelligence is ready.",
           )
         }
       }

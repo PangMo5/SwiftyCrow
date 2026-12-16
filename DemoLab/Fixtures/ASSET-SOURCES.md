@@ -3,6 +3,15 @@
 These are fictional examples for native screen-translation demonstrations.
 They contain no translation output and no borrowed product or game interface.
 
+The 2.11 inputs live in [Stories](Stories/). North Harbor uses original
+vector art and an interactive route map. The manual and meeting table use
+local HTML, CSS and vector icons. The magazine and observatory reuse the
+bookshop photograph and observatory artwork below. `Daylight.swift` draws
+the moving sun, tree shadow and original captioned lesson. The
+[specification](../Scenarios/stories-2.11.json) identifies the input files.
+
+## Earlier material and shared artwork
+
 | Asset | Source and intended use |
 | --- | --- |
 | `travel-leaflet.png` | Deterministic AppKit drawing from `GenerateScenarios.swift`; a fictional harbor itinerary and map. |
@@ -44,4 +53,4 @@ Source artwork is distinct from the final camera recording. Generators may
 prepare only the foreign-language source; they must not generate product output.
 Earlier `reading-guide.png` and `the-last-tram.png` assets are archived in
 `DerivedData/QA/diverse-demos-2026-09-11/previous-fixtures/`. They are not part of
-the current five scenarios or manifest.
+the 2.10 fixture manifest.

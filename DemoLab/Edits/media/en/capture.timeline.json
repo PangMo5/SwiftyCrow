@@ -1,76 +1,62 @@
 {
-  "captureEpochUptimeNanoseconds" : 1988994336833,
-  "durationSeconds" : 20.066666666,
-  "events" : [
+  "schemaVersion": 1,
+  "film": "capture",
+  "style": "story",
+  "uiLanguage": "en",
+  "durationSeconds": 13.633333333,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 1396718932833,
+  "events": [
     {
-      "end" : 13.481425958000045,
-      "id" : "capture.chapter",
-      "start" : 0,
-      "track" : "chapter"
+      "track": "chapter",
+      "id": "capture.chapter",
+      "start": 0,
+      "end": 13.633333
     },
     {
-      "end" : 20.066666666,
-      "id" : "capture.chapter",
-      "start" : 16.794598041999961,
-      "track" : "chapter"
+      "track": "caption",
+      "id": "capture.intro",
+      "start": 0,
+      "end": 2.81
     },
     {
-      "end" : 2.4303835829998661,
-      "id" : "capture.intro",
-      "start" : 0,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "shift + cmd - 1",
+      "start": 0.541421,
+      "end": 2.925719
     },
     {
-      "end" : 8.0733965829999761,
-      "id" : "capture.select",
-      "start" : 2.4303835829998661,
-      "track" : "caption"
+      "track": "caption",
+      "id": "capture.answer",
+      "start": 3.982302,
+      "end": 6.756614,
+      "highlight": "two seconds"
     },
     {
-      "end" : 11.382029916999954,
-      "id" : "capture.translated",
-      "start" : 8.0733965829999761,
-      "track" : "caption"
+      "track": "caption",
+      "id": "capture.copy",
+      "start": 6.816614,
+      "end": 9.573042,
+      "highlight": "translated image"
     },
     {
-      "end" : 16.794648124999867,
-      "id" : "capture.copy",
-      "start" : 11.382029916999954,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "cmd - c",
+      "start": 6.816614,
+      "end": 8.646614
     },
     {
-      "end" : 20.066666666,
-      "id" : "capture.pasted",
-      "start" : 16.794648124999867,
-      "track" : "caption"
+      "track": "keys",
+      "chord": "cmd - v",
+      "start": 9.653042,
+      "end": 11.483042
     },
     {
-      "chord" : "shift + cmd - 1",
-      "end" : 4.4304326249998667,
-      "start" : 2.4304326249998667,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - 0",
-      "end" : 9.5406210829999054,
-      "start" : 7.5406210829999054,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - c",
-      "end" : 13.382513625000001,
-      "start" : 11.382513625000001,
-      "track" : "keys"
-    },
-    {
-      "chord" : "cmd - n",
-      "end" : 15.481484541999862,
-      "start" : 13.481484541999862,
-      "track" : "keys"
+      "track": "caption",
+      "id": "capture.pasted",
+      "start": 9.729425,
+      "end": 13.553333,
+      "highlight": "the diagram and instructions"
     }
-  ],
-  "film" : "capture",
-  "scenariosSHA256" : "598e8f2cc3ad963a91f03a86a82cf41d10912c1661ebcbed9659a0e28d651257",
-  "schemaVersion" : 1,
-  "uiLanguage" : "en"
+  ]
 }

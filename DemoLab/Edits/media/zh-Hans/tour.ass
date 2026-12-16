@@ -15,16 +15,10 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:20.80,Chapter,,0,0,0,,{\fad(100,100)}这样使用屏幕翻译
-Dialogue: 0,0:00:00.00,0:00:02.51,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.51,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}无法复制的文字，也能翻译。
-Dialogue: 0,0:00:02.51,0:00:11.57,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:02.51,0:00:11.57,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}拖过想阅读的部分。
-Dialogue: 1,0:00:02.51,0:00:11.57,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}图片中的外语会翻译成中文。
-Dialogue: 0,0:00:11.57,0:00:13.98,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:11.57,0:00:13.98,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}只复制需要的译文。
-Dialogue: 0,0:00:13.98,0:00:20.80,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:13.98,0:00:20.80,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}粘贴到笔记中，立即使用。
-Dialogue: 1,0:00:08.71,0:00:10.71,Keys,,0,0,0,,{\fad(100,100)}⌘0
-Dialogue: 1,0:00:11.57,0:00:13.57,Keys,,0,0,0,,{\fad(100,100)}⌘T
-Dialogue: 1,0:00:14.50,0:00:16.50,Keys,,0,0,0,,{\fad(100,100)}⌘V
+Dialogue: 1,0:00:00.00,0:00:16.27,Chapter,,0,0,0,,{\an5\pos(386,47)\fs26\bord0\shad0\1c&HF8FEFE&\fad(120,140)}SwiftyCrow   ·   实时翻译
+Dialogue: 1,0:00:00.00,0:00:02.81,Caption,,0,0,0,,{\an5\pos(1084,47)\fs35\bord0\shad0\1c&HF8FEFE&\fad(120,140)}末班渡轮在哪儿上船？
+Dialogue: 1,0:00:00.53,0:00:02.87,Keys,,0,0,0,,{\an5\pos(1662,47)\fs34\bord0\shad0\1c&HF8FEFE&\fad(120,140)}⇧⌘2
+Dialogue: 1,0:00:02.90,0:00:06.10,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}{\1c&H82D1FF&}只需选一次{\1c&HF8FEFE&}通知区域。
+Dialogue: 1,0:00:06.18,0:00:09.57,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}新通知也会{\1c&H82D1FF&}自动翻译{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:09.64,0:00:12.45,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}不用关闭翻译，直接点击{\1c&H82D1FF&}“西码头”{\1c&HF8FEFE&}。
+Dialogue: 1,0:00:12.61,0:00:16.19,Caption,,0,0,0,,{\an5\pos(960,1131)\fs40\bord0\shad0\1c&HF8FEFE&\fad(120,140)}文字识别和翻译都在{\1c&H82D1FF&}这台 Mac 上{\1c&HF8FEFE&}完成。

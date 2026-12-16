@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "film": "work",
+  "style": "story",
+  "uiLanguage": "ko",
+  "durationSeconds": 10.866666666,
+  "scenariosSHA256": "9d2e60267ec62000b5cb160bf03715203fd82c4bfb87092ed119dce9754feb22",
+  "captureEpochUptimeNanoseconds": 4686559770416,
+  "events": [
+    {
+      "track": "chapter",
+      "id": "work.chapter",
+      "start": 0,
+      "end": 10.866666666
+    },
+    {
+      "track": "caption",
+      "id": "work.intro",
+      "start": 0,
+      "end": 2.81
+    },
+    {
+      "track": "keys",
+      "chord": "shift + cmd - 1",
+      "start": 0.526065,
+      "end": 2.800262
+    },
+    {
+      "track": "caption",
+      "id": "work.select",
+      "start": 2.9,
+      "end": 5.71,
+      "highlight": "제목과 표"
+    },
+    {
+      "track": "caption",
+      "id": "work.read",
+      "start": 5.85,
+      "end": 10.686667,
+      "highlight": "진행 상태"
+    }
+  ]
+}

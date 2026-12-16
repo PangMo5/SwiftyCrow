@@ -2,19 +2,19 @@
   "films": {
     "capture": {
       "caption": {
-        "en": "Capture the part of an instruction sheet or image you need. Translate its text, then copy an image containing both the diagram and translated instructions to keep or share.",
-        "ja": "説明書や画像の必要な部分をキャプチャ。文字を翻訳し、図と説明をまとめた画像としてコピーして、保存や共有に使えます。",
-        "ko": "설명서나 이미지에서 필요한 부분을 캡처하세요. 캡처한 이미지의 글을 번역하고, 그림과 설명이 함께 담긴 이미지를 복사해 보관하거나 공유할 수 있어요.",
-        "zh-Hans": "截取说明书或图片中需要的部分。翻译其中的文字，再复制包含图解和译文的图片，用于保存或分享。",
-        "zh-Hant": "擷取說明書或圖片中需要的部分。翻譯其中的文字，再複製包含圖解和譯文的圖片，用於儲存或分享。"
+        "en": "Capture the instructions to see which button to hold for two seconds. Paste the translated image into your notes to keep the diagram and instructions together.",
+        "ja": "カメラの説明書をキャプチャして、どのボタンを2秒間押すのか確認します。翻訳した画像をメモに貼り付ければ、図も説明も一緒に残せます。",
+        "ko": "카메라 설명서를 캡처하면 어떤 버튼을 2초 동안 눌러야 하는지 알 수 있어요. 번역된 이미지를 복사해 그림과 설명을 메모에 함께 남겨 보세요.",
+        "zh-Hans": "截取相机说明书，看看要按住哪个按钮两秒钟。把翻译后的图片粘贴到备忘录里，图示和说明就能一起保存。",
+        "zh-Hant": "擷取相機說明書，看看要按住哪個按鈕兩秒鐘。將翻譯後的圖片貼到備忘錄，就能一起保留圖示和說明。"
       },
-      "sourceFixture": "Fixtures/manifest.json",
+      "sourceFixture": "Fixtures/Stories/capture.html",
       "title": {
-        "en": "Save translated instructions as an image.",
-        "ja": "外国語の説明書を日本語の画像で残す。",
-        "ko": "외국어 설명서를 한국어 이미지로 보관해요.",
-        "zh-Hans": "将外语说明书保存为中文图片。",
-        "zh-Hant": "將外語說明書儲存為中文圖片。"
+        "en": "How long should I hold the power button?",
+        "ja": "電源ボタンは何秒押す？",
+        "ko": "전원 버튼을 몇 초 동안 눌러야 할까?",
+        "zh-Hans": "电源键要按住几秒？",
+        "zh-Hant": "電源鍵要按住幾秒？"
       },
       "languagePairs": {
         "en": {
@@ -41,19 +41,19 @@
     },
     "compare": {
       "caption": {
-        "en": "Place translation in a separate window beside the game to see the artwork and dialogue together. Keep reading as the conversation changes, and hide translation when you do not need it.",
-        "ja": "ゲームの隣に別の翻訳ウインドウを表示し、絵と会話を一緒に楽しめます。次の会話も続けて読み、不要なときは翻訳を隠せます。",
-        "ko": "번역을 게임 옆의 별도 창에 띄워 그림과 대사를 함께 보세요. 다음 대화의 번역도 이어서 읽고, 필요 없을 때는 잠시 숨길 수 있어요.",
-        "zh-Hans": "在游戏旁的独立窗口中显示翻译，同时欣赏画面并阅读对话。新对话会继续翻译，不需要时可以暂时隐藏。",
-        "zh-Hant": "在遊戲旁的獨立視窗中顯示翻譯，同時欣賞畫面並閱讀對話。新對話會繼續翻譯，不需要時可以暫時隱藏。"
+        "en": "Move the translation into a separate window. Read the clue, find the key beside the telescope, and keep playing as the next line appears.",
+        "ja": "訳文を別のウインドウに表示します。セリフを手がかりに望遠鏡のそばの鍵をクリックすると、次のセリフも同じウインドウに表示されます。",
+        "ko": "번역문을 별도 창에 띄워 두고 대사 속 단서를 찾아보세요. 망원경 옆 열쇠를 누르면 다음 대사도 같은 창에 나타나요.",
+        "zh-Hans": "把译文放到独立窗口。根据对白中的线索点击望远镜旁的钥匙，下一句译文就会出现在同一个窗口里。",
+        "zh-Hant": "在獨立視窗中閱讀譯文。依照對白中的線索點按望遠鏡旁的鑰匙，下一句譯文就會出現在同一個視窗。"
       },
-      "sourceFixture": "Fixtures/manifest.json",
+      "sourceFixture": "Fixtures/Stories/compare.html",
       "title": {
-        "en": "Read dialogue without covering the game.",
-        "ja": "ゲーム画面を隠さずに会話を読む。",
-        "ko": "게임 화면을 가리지 않고 대사를 읽어요.",
-        "zh-Hans": "阅读对话，不遮挡游戏画面。",
-        "zh-Hant": "閱讀對話，不遮擋遊戲畫面。"
+        "en": "Can I read the dialogue without covering the game?",
+        "ja": "ゲーム画面を隠さずにセリフを読むには？",
+        "ko": "게임 화면을 가리지 않고 대사를 읽으려면?",
+        "zh-Hans": "怎样看懂对白又不挡住游戏画面？",
+        "zh-Hant": "怎麼看懂對白又不擋住遊戲畫面？"
       },
       "languagePairs": {
         "en": {
@@ -80,19 +80,19 @@
     },
     "layout": {
       "caption": {
-        "en": "Translate a Japanese magazine mixing horizontal headings and vertical body text. Read the photo and its caption together, then copy any original text you need into notes in reading order.",
-        "ja": "横書きの見出しと縦書きの本文が混在する中国語の雑誌も翻訳できます。写真と説明を一緒に読み、必要な原文は読む順番でコピーしてメモに残せます。",
-        "ko": "가로 제목과 세로 본문이 섞인 일본어 잡지도 번역해요. 사진과 설명을 함께 읽고, 필요한 원문은 읽는 순서대로 복사해 메모에 남기세요.",
-        "zh-Hans": "横排标题与竖排正文混排的日文杂志也能翻译。结合照片和说明阅读，并按阅读顺序复制需要的原文，保存在笔记中。",
-        "zh-Hant": "橫排標題與直排內文混排的日文雜誌也能翻譯。結合照片和說明閱讀，並依閱讀順序複製需要的原文，保存在筆記中。"
+        "en": "Translate a Japanese travel magazine, then copy the original text into a study note. The vertical columns are pasted in reading order, from right to left.",
+        "ja": "中国語の旅行雑誌を日本語で読んだ後、原文をコピーします。縦書きの文章も、右から左への読み順でノートに貼り付けられます。",
+        "ko": "일본어로 된 여행 잡지에서 마음에 드는 구절을 찾았나요? 번역으로 뜻을 확인한 뒤 원문을 복사하면, 오른쪽 열부터 읽는 순서대로 메모에 붙여 넣을 수 있어요.",
+        "zh-Hans": "先翻译日文旅行杂志，再把原文复制到学习笔记中。竖排内容会按从右到左的阅读顺序粘贴。",
+        "zh-Hant": "先翻譯日文旅遊雜誌，再將原文複製到閱讀筆記。直排內文會依照由右至左的閱讀順序貼上。"
       },
-      "sourceFixture": "Fixtures/manifest.json",
+      "sourceFixture": "Fixtures/Stories/layout.html",
       "title": {
-        "en": "Translate and read vertical-text magazines.",
-        "ja": "縦書きの雑誌も翻訳して読む。",
-        "ko": "세로쓰기 잡지도 번역해서 읽어요.",
-        "zh-Hans": "竖排杂志也能翻译阅读。",
-        "zh-Hant": "直排雜誌也能翻譯閱讀。"
+        "en": "How can I save a passage written vertically?",
+        "ja": "中国語の縦書きをノートに残すには？",
+        "ko": "세로로 쓴 문장, 어떻게 옮겨 적지?",
+        "zh-Hans": "怎样把竖排日文记到笔记里？",
+        "zh-Hant": "怎麼把直排日文摘錄到筆記裡？"
       },
       "languagePairs": {
         "en": {
@@ -119,19 +119,19 @@
     },
     "live": {
       "caption": {
-        "en": "Choose the subtitle area once, and new subtitles keep translating as the video plays. You do not need to capture again for every sentence.",
-        "ja": "字幕の範囲を一度選ぶと、動画の再生中も新しい字幕を翻訳し続けます。文が変わるたびにキャプチャし直す必要はありません。",
-        "ko": "자막 영역을 한 번 지정하면, 영상이 재생되는 동안 새 자막을 계속 번역해요. 문장이 바뀔 때마다 다시 캡처할 필요가 없어요.",
-        "zh-Hans": "只需选定一次字幕区域，视频播放时就会持续翻译新字幕。无需每换一句就重新截图。",
-        "zh-Hant": "只需選定一次字幕區域，影片播放時就會持續翻譯新字幕。無須每換一句就重新擷取。"
+        "en": "Select the subtitle area once. Watch the shadow grow as the sun sets and read each new line in English while the video plays.",
+        "ja": "字幕の範囲を一度選ぶだけ。太陽が傾いて木の影が伸びていく様子を見ながら、動画を止めずに次の字幕も日本語で読めます。",
+        "ko": "빛과 그림자에 관한 영상에서 자막이 나오는 부분을 선택하세요. 영상을 멈추지 않아도 새 자막이 나올 때마다 한국어로 번역돼요.",
+        "zh-Hans": "选中字幕区域，看看太阳落山时树影有什么变化。每句新字幕都会自动翻译，不用暂停视频。",
+        "zh-Hant": "選取字幕範圍，看看太陽下山時樹影有什麼變化。每句新字幕都會自動翻譯，不必暫停影片。"
       },
-      "sourceFixture": "Fixtures/manifest.json",
+      "sourceFixture": "Fixtures/Stories/live.html",
       "title": {
-        "en": "Read translated subtitles without stopping the video.",
-        "ja": "動画を止めずに字幕を翻訳。",
-        "ko": "영상을 멈추지 않고 자막을 번역해요.",
-        "zh-Hans": "不暂停视频，也能阅读翻译字幕。",
-        "zh-Hant": "不暫停影片，也能閱讀翻譯字幕。"
+        "en": "Do I have to rewind to read the subtitles?",
+        "ja": "字幕を読むたびに巻き戻すの？",
+        "ko": "자막을 놓칠 때마다 되감아야 할까?",
+        "zh-Hans": "字幕没看懂，要倒回去吗？",
+        "zh-Hant": "字幕沒看懂，要倒回去嗎？"
       },
       "languagePairs": {
         "en": {
@@ -158,19 +158,58 @@
     },
     "tour": {
       "caption": {
-        "en": "Drag over text you cannot copy, even inside an image. Read the translation, then paste the parts you need into notes or another app.",
-        "ja": "画像の中など、コピーできない文字もドラッグして翻訳できます。必要な訳文はメモやほかのアプリに貼り付けて活用できます。",
-        "ko": "복사할 수 없는 이미지 속 글도 드래그해서 번역하세요. 필요한 번역문은 메모나 다른 앱에 바로 붙여넣을 수 있어요.",
-        "zh-Hans": "图片中无法复制的文字，也可以拖动选取并翻译。需要的译文可直接粘贴到笔记或其他应用中。",
-        "zh-Hant": "圖片中無法複製的文字，也可以拖曳選取並翻譯。需要的譯文可直接貼到筆記或其他 App 中。"
+        "en": "Select the ferry notice once. When the departure pier changes, the translation updates automatically. Click “West pier” to see the walking route.",
+        "ja": "案内板を一度選ぶと、乗り場が変わったときも新しい案内が自動で翻訳されます。翻訳された「西埠頭」をクリックすると、徒歩ルートが開きます。",
+        "ko": "안내판을 한 번만 선택하세요. 출발 부두가 바뀌면 새 안내도 자동으로 번역돼요. 번역된 ‘서쪽 부두’ 버튼을 누르면 걸어가는 길이 나와요.",
+        "zh-Hans": "选中渡轮公告。登船码头变更后，新公告也会自动翻译。直接点击翻译后的“西码头”按钮，就能查看步行路线。",
+        "zh-Hant": "選取渡輪公告。登船碼頭變更時，新公告也會自動翻譯。直接點按翻譯後的「西碼頭」按鈕，就能查看步行路線。"
       },
-      "sourceFixture": "Fixtures/manifest.json",
+      "sourceFixture": "Fixtures/Stories/harbor.html",
       "title": {
-        "en": "Translate foreign text right on your screen.",
-        "ja": "画面の外国語をそのまま翻訳。",
-        "ko": "화면의 외국어를 바로 번역해요.",
-        "zh-Hans": "直接翻译屏幕上的外语。",
-        "zh-Hant": "直接翻譯螢幕上的外語。"
+        "en": "Where does the last ferry leave from?",
+        "ja": "最終便の乗り場はどこ？",
+        "ko": "마지막 배, 어디서 타지?",
+        "zh-Hans": "末班渡轮在哪儿上船？",
+        "zh-Hant": "最後一班渡輪在哪裡搭？"
+      },
+      "languagePairs": {
+        "en": {
+          "sourceLanguage": "ko-KR",
+          "translationLanguage": "en-US"
+        },
+        "ko": {
+          "sourceLanguage": "en-US",
+          "translationLanguage": "ko-KR"
+        },
+        "ja": {
+          "sourceLanguage": "en-US",
+          "translationLanguage": "ja-JP"
+        },
+        "zh-Hans": {
+          "sourceLanguage": "en-US",
+          "translationLanguage": "zh-Hans"
+        },
+        "zh-Hant": {
+          "sourceLanguage": "en-US",
+          "translationLanguage": "zh-Hant"
+        }
+      }
+    },
+    "work": {
+      "caption": {
+        "en": "Capture the project update during a meeting. Read each task, its team and its color-coded status in the same row, even when you can’t select the text.",
+        "ja": "会議で共有された表をキャプチャ。文字を選択できなくても、タスク、担当チーム、色分けされた進捗状況を同じ行で確認できます。",
+        "ko": "회의 중 공유된 표를 캡처해 보세요. 작업과 담당 팀, 색으로 구분된 진행 상태를 같은 행에서 확인할 수 있어요.",
+        "zh-Hans": "截取会议中共享的表格。即使无法选中文字，也能在同一行查看任务、负责团队和进度，状态颜色也会保留。",
+        "zh-Hant": "擷取會議中共享的表格。即使無法選取文字，也能在同一列查看工作、負責團隊和進度，並保留原來的狀態顏色。"
+      },
+      "sourceFixture": "Fixtures/Stories/work.html",
+      "title": {
+        "en": "How do I read a table on a shared screen?",
+        "ja": "画面共有中の表をコピーできないときは？",
+        "ko": "공유 화면 속 표를 복사할 수 없다면?",
+        "zh-Hans": "共享屏幕上的表格没法复制？",
+        "zh-Hant": "共享畫面上的表格無法複製嗎？"
       },
       "languagePairs": {
         "en": {

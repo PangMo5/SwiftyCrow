@@ -1,11 +1,4 @@
 {
-  "0062b07f3198fc3e": {
-    "en": "Capture screen text and translate it.",
-    "ko": "화면의 글을 캡처해서 번역해요.",
-    "ja": "画面の文字をキャプチャして翻訳。",
-    "zh-Hans": "截取屏幕文字并翻译。",
-    "zh-Hant": "擷取螢幕文字並翻譯。"
-  },
   "021396e24b11af74": {
     "en": "Previous video",
     "ja": "前の動画",
@@ -13,61 +6,19 @@
     "zh-Hans": "上一个视频",
     "zh-Hant": "上一部影片"
   },
-  "02e6d6c6a946969c": {
-    "en": "Translate video subtitles",
-    "ja": "動画の字幕を翻訳",
-    "ko": "영상 자막 번역하기",
-    "zh-Hans": "翻译视频字幕",
-    "zh-Hant": "翻譯影片字幕"
+  "09918727725cf77e": {
+    "en": "Works offline",
+    "ja": "オフラインで翻訳",
+    "ko": "오프라인 번역",
+    "zh-Hans": "离线翻译",
+    "zh-Hant": "離線翻譯"
   },
-  "06fec0e1c2888415": {
-    "en": "Capture a region or a whole window. Read the translation, then copy the result as an image or text.",
-    "ja": "読みたい範囲やウインドウをキャプチャ。翻訳した結果を画像や文字としてコピーし、ほかのアプリで活用できます。",
-    "ko": "화면에서 읽고 싶은 영역이나 창을 캡처하세요. 번역한 결과는 이미지나 글자로 복사해 다른 앱에서 활용할 수 있어요.",
-    "zh-Hans": "截取想阅读的区域或整个窗口。阅读译文，再将结果复制为图片或文字，在其他应用中使用。",
-    "zh-Hant": "擷取想閱讀的區域或整個視窗。閱讀譯文，再將結果複製為圖片或文字，在其他 App 中使用。"
-  },
-  "0a181fdc48a85e0c": {
-    "en": "Every version of SwiftyCrow, newest first.",
-    "ja": "SwiftyCrowの全バージョンを新しい順に確認できます。",
-    "ko": "SwiftyCrow의 모든 버전을 최신순으로 확인해 보세요.",
-    "zh-Hans": "按从新到旧的顺序查看 SwiftyCrow 的所有版本。",
-    "zh-Hant": "依由新到舊的順序查看 SwiftyCrow 的所有版本。"
-  },
-  "0a917a482d35dae7": {
-    "en": "Your Mac's languages",
-    "ja": "Macが対応する言語",
-    "ko": "Mac에서 지원하는 언어",
-    "zh-Hans": "Mac 支持的语言",
-    "zh-Hant": "Mac 支援的語言"
-  },
-  "0b32db8cd5d55f36": {
-    "en": "Configuration: SwiftyCrow",
-    "ja": "設定ガイド：SwiftyCrow",
-    "ko": "설정 안내: SwiftyCrow",
-    "zh-Hans": "配置指南：SwiftyCrow",
-    "zh-Hant": "設定指南：SwiftyCrow"
-  },
-  "0d59cda0f99ec3b5": {
-    "en": "Drag to select any area, or press Space to highlight and click a whole window, like the macOS screenshot tool.",
-    "ja": "任意の範囲をドラッグするか、Spaceを押してウインドウ全体を選べます。macOSのスクリーンショットツールと同じ操作です。",
-    "ko": "원하는 영역을 드래그하거나 Space를 눌러 창 전체를 고를 수 있어요. macOS 스크린샷 도구와 같은 방식이에요.",
-    "zh-Hans": "拖动选择任意区域，或按 Space 选中整个窗口，操作方式与 macOS 截图工具相同。",
-    "zh-Hant": "拖移選取任意區域，或按 Space 選取整個視窗，操作方式與 macOS 螢幕截圖工具相同。"
-  },
-  "0d8247fb147bfff1": {
-    "en": "This page includes the configuration reference from the source version used to build the site. Not affiliated with Apple Inc.",
-    "ja": "サイトの作成に使ったソースバージョンの設定ガイドを同梱しています。Apple Inc.とは提携していません。",
-    "ko": "사이트를 만든 소스 버전의 설정 안내를 함께 제공해요. Apple Inc.와 제휴한 앱은 아니에요.",
-    "zh-Hans": "本页附带构建网站时所用源码版本的配置参考，与 Apple Inc. 无关联。",
-    "zh-Hant": "本頁附有建置網站時所用原始碼版本的設定參考，與 Apple Inc. 無關聯。"
-  },
-  "11d9c3022244e1cd": {
-    "en": "Read the translation in the captured image, with diagrams and instructions together.",
-    "ko": "캡처한 이미지에 번역을 표시해요. 그림과 설명을 함께 보면서 읽을 수 있어요.",
-    "ja": "キャプチャした画像に訳文を表示。図と説明を一緒に見ながら読めます。",
-    "zh-Hans": "在截图中显示译文，结合图解和说明一起阅读。",
-    "zh-Hant": "在擷取圖片中顯示譯文，結合圖解和說明一起閱讀。"
+  "09989dd95cc0516c": {
+    "en": "Couldn’t copy the command. Select it and copy it manually.",
+    "ja": "コマンドをコピーできませんでした。選択して手動でコピーしてください。",
+    "ko": "명령어를 복사하지 못했어요. 직접 선택해서 복사해 주세요.",
+    "zh-Hans": "无法复制命令，请选中命令并手动复制。",
+    "zh-Hant": "無法複製指令，請選取指令後手動複製。"
   },
   "1254829bd9996472": {
     "en": "Release notes",
@@ -78,31 +29,17 @@
   },
   "135e912e89054ffa": {
     "en": "What's new",
-    "ja": "新着情報",
-    "ko": "새로운 소식",
+    "ja": "新機能",
+    "ko": "새로운 기능",
     "zh-Hans": "更新内容",
     "zh-Hant": "更新內容"
   },
-  "151a1672693c528c": {
-    "en": "It reads the way you do.",
-    "ja": "読む順序と方向を理解します。",
-    "ko": "복잡한 지면도 읽는 순서대로 번역해요.",
-    "zh-Hans": "理解文字的阅读顺序。",
-    "zh-Hant": "理解文字的閱讀順序。"
-  },
-  "1571b1cce09c861f": {
-    "en": "Vertical, in place",
-    "ja": "縦書きも原文の位置で",
-    "ko": "세로 글도 원문 위치에서",
-    "zh-Hans": "竖排文字，原位翻译",
-    "zh-Hant": "直排文字，原位翻譯"
-  },
-  "177f1e17c291f345": {
-    "en": "Fully on-device",
-    "ja": "デバイス内で処理",
-    "ko": "기기 안에서 처리",
-    "zh-Hans": "完全在设备端处理",
-    "zh-Hant": "完全在裝置端處理"
+  "155fd10da48b25ba": {
+    "en": "Version {0} · macOS 26 or later · Free and open source",
+    "ja": "バージョン {0} · macOS 26以降 · 無料のオープンソースアプリ",
+    "ko": "버전 {0} · macOS 26 이상 · 무료 오픈 소스 앱",
+    "zh-Hans": "版本 {0} · macOS 26 或更高版本 · 免费开源",
+    "zh-Hant": "版本 {0} · macOS 26 或以上版本 · 免費且開放原始碼"
   },
   "1900b478a5860384": {
     "en": "Capture",
@@ -111,19 +48,19 @@
     "zh-Hans": "截图",
     "zh-Hant": "擷取"
   },
+  "19a899f83607d9f3": {
+    "en": "Translate as much as you like, right on your Mac.",
+    "ja": "Mac上で、何度でも翻訳。",
+    "ko": "내 Mac에서 원하는 만큼 번역하세요.",
+    "zh-Hans": "直接在 Mac 上翻译，次数不限。",
+    "zh-Hant": "直接在 Mac 上翻譯，次數不限。"
+  },
   "1a6f7cae06cc1fc9": {
     "en": "Releases",
     "ja": "リリース",
     "ko": "릴리스",
-    "zh-Hans": "版本发布",
-    "zh-Hant": "版本發布"
-  },
-  "1b24bbc734869d66": {
-    "en": "Free, open source, and lives in your menu bar.",
-    "ja": "メニューバーから使える、無料のオープンソースアプリです。",
-    "ko": "메뉴 막대에서 쓰는 무료 오픈 소스 앱이에요.",
-    "zh-Hans": "免费开源，常驻菜单栏。",
-    "zh-Hant": "免費開放原始碼，常駐選單列。"
+    "zh-Hans": "版本记录",
+    "zh-Hant": "版本記錄"
   },
   "1b5f4b9d6d77151b": {
     "en": "Live translation",
@@ -132,20 +69,6 @@
     "zh-Hans": "实时翻译",
     "zh-Hant": "即時翻譯"
   },
-  "1f6b5ac00e473ca0": {
-    "en": "Translate anything on your screen.{0}Entirely on your Mac.",
-    "ja": "画面のどんな文章も翻訳。{0}すべての処理をMacの中で。",
-    "ko": "화면의 어떤 글이든 번역해요.{0}모든 처리는 Mac 안에서.",
-    "zh-Hans": "翻译屏幕上的任何文字。{0}所有处理都在 Mac 上完成。",
-    "zh-Hant": "翻譯螢幕上的任何文字。{0}所有處理都在 Mac 上完成。"
-  },
-  "2214c7806a5e3fb5": {
-    "en": "On-device screen translator for macOS.",
-    "ja": "Mac上で処理する画面翻訳アプリです。",
-    "ko": "Mac에서 처리하는 화면 번역 앱이에요.",
-    "zh-Hans": "Mac 设备端屏幕翻译应用。",
-    "zh-Hant": "在 Mac 上處理的螢幕翻譯 App。"
-  },
   "22466b5a68ad045f": {
     "en": "Recognition",
     "ja": "文字認識",
@@ -153,47 +76,47 @@
     "zh-Hans": "文字识别",
     "zh-Hant": "文字辨識"
   },
-  "23c5fde63a7a797e": {
-    "en": "In place or in a window",
-    "ja": "原文の上でも別ウインドウでも",
-    "ko": "원문 위 또는 별도 창",
-    "zh-Hans": "原文上或独立窗口",
-    "zh-Hant": "原文上或獨立視窗"
+  "226fbe1207494c1c": {
+    "en": "Paragraph order",
+    "ja": "段落を読む順に",
+    "ko": "문단 순서 유지",
+    "zh-Hans": "按段落顺序阅读",
+    "zh-Hant": "依段落順序閱讀"
   },
-  "23f8002b77eb7130": {
-    "en": "Get SwiftyCrow.",
-    "ja": "SwiftyCrowを始めましょう。",
-    "ko": "SwiftyCrow를 시작해 보세요.",
-    "zh-Hans": "开始使用 SwiftyCrow。",
-    "zh-Hant": "開始使用 SwiftyCrow。"
+  "2665f2c9950250d3": {
+    "en": "Keep using the original app",
+    "ja": "元のアプリをそのまま操作",
+    "ko": "번역하면서 원래 앱 조작하기",
+    "zh-Hans": "继续操作原应用",
+    "zh-Hant": "繼續操作原來的 App"
   },
-  "2745ce08a9ae3315": {
-    "en": "Reads in order",
-    "ja": "順序どおりに読む",
-    "ko": "순서대로 읽기",
-    "zh-Hans": "按顺序阅读",
-    "zh-Hant": "依順序閱讀"
+  "28c3d1c8024d8735": {
+    "en": "Choose a capture translation video",
+    "ja": "キャプチャ翻訳の動画を選ぶ",
+    "ko": "캡처 번역 영상 선택",
+    "zh-Hans": "选择截图翻译视频",
+    "zh-Hant": "選擇擷取翻譯影片"
   },
-  "2b40b54b81d3c48e": {
-    "en": "SwiftyCrow: On-device screen translator for macOS",
-    "ja": "SwiftyCrow：Mac上で処理する画面翻訳",
-    "ko": "SwiftyCrow: Mac에서 처리하는 화면 번역",
-    "zh-Hans": "SwiftyCrow：Mac 设备端屏幕翻译",
-    "zh-Hant": "SwiftyCrow：在 Mac 上處理的螢幕翻譯"
+  "2b8d7284929883cc": {
+    "en": "SwiftyCrow for Mac · On-device screen translation",
+    "ja": "SwiftyCrow · Mac上で完結する画面翻訳",
+    "ko": "SwiftyCrow · Mac용 화면 번역 앱",
+    "zh-Hans": "SwiftyCrow · 在 Mac 本机翻译屏幕文字",
+    "zh-Hant": "SwiftyCrow · 在 Mac 上直接翻譯螢幕文字"
   },
-  "2da54f5f372dd9cd": {
-    "en": "Save a PNG, copy the image, or copy just the original or translated text.",
-    "ja": "PNGで保存したり、画像をコピーできます。原文や訳文だけのコピーもできます。",
-    "ko": "PNG로 저장하거나 이미지를 복사할 수 있어요. 원문이나 번역문만 복사해도 돼요.",
-    "zh-Hans": "保存为 PNG、复制图片，或只复制原文与译文。",
-    "zh-Hant": "儲存為 PNG、複製影像，或只複製原文與譯文。"
+  "2d7e983d4122db80": {
+    "en": "Capture translation videos",
+    "ja": "キャプチャ翻訳のデモ動画",
+    "ko": "캡처 번역 영상",
+    "zh-Hans": "截图翻译视频",
+    "zh-Hant": "擷取翻譯影片"
   },
   "34d74c049bededf8": {
     "en": "Image translation",
-    "ko": "캡처 이미지 번역",
+    "ko": "캡처한 이미지에서 읽기",
     "ja": "キャプチャ画像を翻訳",
-    "zh-Hans": "截图翻译",
-    "zh-Hant": "擷取圖片翻譯"
+    "zh-Hans": "在截图中阅读",
+    "zh-Hant": "直接在擷取畫面中閱讀"
   },
   "3acb5759dbb6b394": {
     "en": "Could not load this page.",
@@ -205,9 +128,9 @@
   "3b3efa44208acc4d": {
     "en": "Read on GitHub",
     "ja": "GitHubで読む",
-    "ko": "GitHub에서 읽기",
-    "zh-Hans": "在 GitHub 上阅读",
-    "zh-Hant": "在 GitHub 上閱讀"
+    "ko": "GitHub에서 보기",
+    "zh-Hans": "前往 GitHub 查看",
+    "zh-Hant": "前往 GitHub 查看"
   },
   "3b8c94fdc381d392": {
     "en": "All releases",
@@ -216,40 +139,47 @@
     "zh-Hans": "所有版本",
     "zh-Hant": "所有版本"
   },
-  "43526f4f4f5ea73f": {
-    "en": "Clicks and scrolling pass straight through to the app below. Move it by the top-left handle and resize from the edges. The LIVE badge pauses and resumes, and × closes it.",
-    "ja": "本文範囲のクリックやスクロールは背後のアプリに届きます。左上のハンドルで移動し、端でサイズを変えられます。ライブボタンで一時停止・再開し、×で閉じます。",
-    "ko": "본문 영역의 클릭과 스크롤은 뒤쪽 앱으로 전달돼요. 왼쪽 위 핸들로 영역을 옮기고 가장자리로 크기를 바꿀 수 있어요. 실시간 버튼으로 멈추거나 다시 시작하고 ×로 닫아요.",
-    "zh-Hans": "正文区域的点击和滚动会传递给下方应用。用左上角手柄移动区域，拖动边缘调整大小。实时按钮可暂停或继续，×可关闭。",
-    "zh-Hant": "本文區域的點按與捲動會傳遞給下方 App。用左上角把手移動區域，拖移邊緣調整大小。即時按鈕可暫停或繼續，×可關閉。"
+  "4114dd7e57d332df": {
+    "en": "Pause demo",
+    "ja": "一時停止",
+    "ko": "일시 정지",
+    "zh-Hans": "暂停",
+    "zh-Hant": "暫停"
   },
-  "43c98c625da69887": {
-    "en": "Translation that keeps up.",
-    "ja": "画面の変化に翻訳がついてくる。",
-    "ko": "화면이 바뀌어도 번역은 계속돼요.",
-    "zh-Hans": "画面变化，翻译随之更新。",
-    "zh-Hant": "畫面變更，翻譯隨之更新。"
+  "42e2bc67842a3310": {
+    "en": "Source code (main)",
+    "ja": "ソースコード（main）",
+    "ko": "소스 코드 (main)",
+    "zh-Hans": "源代码（main）",
+    "zh-Hant": "原始碼（main）"
   },
-  "485ca594ccc9003b": {
-    "en": "Private by design",
-    "ja": "プライバシーを守る設計",
-    "ko": "개인정보를 지키는 설계",
-    "zh-Hans": "隐私保护融入设计",
-    "zh-Hant": "隱私保護融入設計"
+  "43e3c3b1379bb838": {
+    "en": "Play video",
+    "ja": "動画を再生",
+    "ko": "영상 재생",
+    "zh-Hans": "播放视频",
+    "zh-Hant": "播放影片"
   },
-  "4f3a65d0c98270fc": {
-    "en": "Recognition follows the page's structure, so even busy and vertical layouts come out right.",
-    "ja": "文書構造に沿って読み取るので、複雑な画面や縦書きも適切に認識します。",
-    "ko": "세로쓰기 본문과 가로 제목, 사진 설명이 섞인 문서도 읽을 수 있어요. 번역으로 뜻을 이해하고, 필요한 원문은 복사해서 활용하세요.",
-    "zh-Hans": "遵循文档结构，识别复杂页面和竖排文字。",
-    "zh-Hant": "遵循文件結構，辨識複雜頁面與直排文字。"
+  "4d4cf2ad3c942708": {
+    "en": "Choose a language supported by macOS. With Auto (detect), SwiftyCrow identifies the language of each line, even on a multilingual page.",
+    "ja": "macOSが対応している言語を選べます。原文の言語を「自動検出」にすると、複数の言語が混じるページでも行ごとに言語を判別します。",
+    "ko": "macOS에서 지원하는 언어를 고르세요. 원문 언어를 ‘자동 감지’로 두면 여러 언어가 섞인 화면에서도 줄마다 언어를 구분해요.",
+    "zh-Hans": "从 macOS 支持的语言中选择。将源语言设为“自动检测”后，即使同一页面上有多种语言，也能逐行识别。",
+    "zh-Hant": "你可以選擇 macOS 支援的語言。將原文語言設為「自動偵測」後，即使同一頁面有多種語言，也能逐行辨識。"
+  },
+  "518e9b79bc91f7b1": {
+    "en": "Read comics and multi-column pages in sequence. SwiftyCrow groups related lines into paragraphs.",
+    "ja": "漫画の吹き出しや段組みの文章を読む順に整理し、つながりのある行を段落にまとめます。",
+    "ko": "만화의 말풍선이나 여러 단으로 나뉜 글도 읽는 순서에 맞게 묶어 줘요.",
+    "zh-Hans": "按阅读顺序识别漫画对白和多栏文章，将相连的文字合并为段落。",
+    "zh-Hant": "依閱讀順序辨識漫畫對白和多欄文章，將相連的文字合併成段落。"
   },
   "5255c85f0f92c650": {
     "en": "Choose a live translation video",
-    "ja": "ライブ翻訳の動画を選ぶ",
+    "ja": "ライブ翻訳のデモ動画を選択",
     "ko": "실시간 번역 영상 선택",
-    "zh-Hans": "选择实时翻译视频",
-    "zh-Hant": "選擇即時翻譯影片"
+    "zh-Hans": "选择实时翻译演示视频",
+    "zh-Hant": "選擇即時翻譯示範影片"
   },
   "5259ae65614671c4": {
     "en": "In development",
@@ -265,19 +195,12 @@
     "zh-Hans": "隐私",
     "zh-Hant": "隱私權"
   },
-  "5668bb2f2acc019f": {
-    "en": "Pick a region or a window and the overlay lands right on it, translating live from the first frame. It remembers that spot, so a shortcut can bring it back later without re-selecting.",
-    "ja": "範囲やウインドウを選ぶと、その位置でライブ翻訳を始めます。前回の位置を覚えているので、次はショートカットですぐ再表示できます。",
-    "ko": "영역이나 창을 고르면 그 위치에서 실시간 번역을 시작해요. 마지막 위치를 기억하므로 다음에는 단축키로 바로 다시 표시할 수 있어요.",
-    "zh-Hans": "选择区域或窗口后，立即在该位置开始实时翻译。应用会记住位置，下次可用快捷键直接恢复，无需重新选择。",
-    "zh-Hant": "選取區域或視窗後，即可在該位置開始即時翻譯。App 會記住位置，下次能用快速鍵直接還原，不必重新選取。"
-  },
-  "56ae37c4667d212b": {
-    "en": "Could not copy. Select the command and copy it manually.",
-    "ja": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
-    "ko": "복사하지 못했어요. 명령을 선택해 직접 복사해 주세요.",
-    "zh-Hans": "无法复制，请选中命令后手动复制。",
-    "zh-Hant": "無法複製，請選取指令後手動複製。"
+  "54e0b77aff458448": {
+    "en": "SwiftyCrow configuration guide",
+    "ja": "SwiftyCrow 設定ガイド",
+    "ko": "SwiftyCrow 설정 안내",
+    "zh-Hans": "SwiftyCrow 配置指南",
+    "zh-Hant": "SwiftyCrow 設定指南"
   },
   "5910c059eabab457": {
     "en": "Download for macOS",
@@ -286,47 +209,61 @@
     "zh-Hans": "下载 macOS 版",
     "zh-Hant": "下載 macOS 版"
   },
-  "5e961456c9783ebe": {
-    "en": "Groups text into reading-order paragraphs, so comics and multi-column pages don't get scrambled.",
-    "ja": "読む順序に合わせて段落をまとめ、漫画や段組みのページの順序が混ざらないようにします。",
-    "ko": "읽는 순서에 맞춰 문단을 묶어 만화나 여러 단으로 된 페이지가 뒤섞이지 않도록 해요.",
-    "zh-Hans": "按阅读顺序组织段落，避免漫画或多栏页面的文字顺序混乱。",
-    "zh-Hant": "依閱讀順序組織段落，避免漫畫或多欄頁面的文字順序混亂。"
-  },
-  "609990c2bb30813d": {
-    "en": "Snaps into place",
-    "ja": "選んだ場所ですぐに開始",
-    "ko": "고른 위치에서 바로 시작",
-    "zh-Hans": "选定位置即可开始",
-    "zh-Hant": "選定位置即可開始"
+  "623bb53bc829c70b": {
+    "en": "Vertical text",
+    "ja": "縦書きの翻訳",
+    "ko": "세로쓰기 번역",
+    "zh-Hans": "竖排文字翻译",
+    "zh-Hant": "直排文字翻譯"
   },
   "6837b22879b7a1e1": {
     "en": "Live translation videos",
-    "ja": "ライブ翻訳の動画",
+    "ja": "ライブ翻訳のデモ動画",
     "ko": "실시간 번역 영상 모음",
-    "zh-Hans": "实时翻译视频",
-    "zh-Hant": "即時翻譯影片"
+    "zh-Hans": "实时翻译演示视频",
+    "zh-Hant": "即時翻譯示範影片"
   },
-  "6a7e0e816ae69273": {
-    "en": "Read game dialogue beside the game",
-    "ja": "ゲームの隣で会話を読む",
-    "ko": "게임 옆에서 대사 읽기",
-    "zh-Hans": "在游戏旁阅读对话",
-    "zh-Hant": "在遊戲旁閱讀對話"
+  "706a1e665bd0307f": {
+    "en": "Return to the same area",
+    "ja": "前回の範囲を再表示",
+    "ko": "이전 영역 다시 열기",
+    "zh-Hans": "再次显示上次选择的区域",
+    "zh-Hant": "再次顯示上次選取的範圍"
   },
   "71bf90935fc231d2": {
     "en": "Reference",
     "ja": "リファレンス",
-    "ko": "참조",
-    "zh-Hans": "参考",
-    "zh-Hant": "參考"
+    "ko": "설정 가이드",
+    "zh-Hans": "配置参考",
+    "zh-Hant": "設定參考"
   },
-  "74181ed04b2f702a": {
-    "en": "Release notes and unreleased changes come from the changelog bundled with this site. Not affiliated with Apple Inc.",
-    "ja": "同梱の変更履歴からリリースノートと未リリースの変更を確認できます。Apple Inc.とは提携していません。",
-    "ko": "사이트에 포함된 변경 기록에서 릴리스 노트와 출시 예정 변경을 확인할 수 있어요. Apple Inc.와 제휴한 앱은 아니에요.",
-    "zh-Hans": "发布说明和未发布更改来自网站附带的更新日志，与 Apple Inc. 无关联。",
-    "zh-Hant": "發布說明與未發布變更來自網站附帶的更新紀錄，與 Apple Inc. 無關聯。"
+  "734fa46c6e5ae814": {
+    "en": "Translate images, subtitles, game dialogue and shared screens without switching apps. Text recognition and translation run on your Mac.",
+    "ja": "アプリを切り替えずに画像や動画の字幕、ゲームのセリフ、共有画面の文字を翻訳。文字認識も翻訳もMac上で行います。",
+    "ko": "앱을 전환하지 않고 이미지, 영상 자막, 게임 대사, 공유 화면 속 글을 번역하세요. 글자 인식과 번역은 모두 Mac에서 처리해요.",
+    "zh-Hans": "不用切换应用，就能翻译图片、视频字幕、游戏对白和共享屏幕上的文字。文字识别和翻译都在 Mac 上完成。",
+    "zh-Hant": "不用切換 App，就能翻譯圖片、影片字幕、遊戲對白和共享畫面上的文字。文字辨識與翻譯都在 Mac 上完成。"
+  },
+  "7537523af691c8e7": {
+    "en": "See what changed in each version of SwiftyCrow, starting with the latest.",
+    "ja": "SwiftyCrowの各バージョンの変更点を、新しい順に紹介します。",
+    "ko": "최신 버전부터 SwiftyCrow의 변경 내역을 확인하세요.",
+    "zh-Hans": "从最新版本开始，查看 SwiftyCrow 各版本的更新内容。",
+    "zh-Hant": "從最新版本開始，查看 SwiftyCrow 各版本的更新內容。"
+  },
+  "758349cd06e82194": {
+    "en": "Translate text you can’t copy.",
+    "ja": "コピーできない文字も翻訳。",
+    "ko": "복사할 수 없는 글도 번역해요.",
+    "zh-Hans": "无法复制的文字也能翻译。",
+    "zh-Hant": "無法複製的文字也能翻譯。"
+  },
+  "7586c4ec42612d2e": {
+    "en": "Keep small annotations separate",
+    "ja": "ふりがなと本文を区別",
+    "ko": "본문과 작은 글자 구분",
+    "zh-Hans": "区分注音与正文",
+    "zh-Hant": "區分注音與內文"
   },
   "76250eb91058e0d8": {
     "en": "Usage examples",
@@ -342,33 +279,26 @@
     "zh-Hans": "下一个视频",
     "zh-Hant": "下一部影片"
   },
-  "782a2322c714f3bb": {
-    "en": "Draw the translation over the source, or send it to a separate window while the overlay stays a thin frame.",
-    "ja": "原文に訳文を重ねるか、範囲の枠だけを残して別ウインドウで読めます。",
-    "ko": "원문 위에 번역을 표시하거나, 영역 테두리만 남기고 별도 창에서 읽을 수 있어요.",
-    "zh-Hans": "将译文显示在原文上，或只保留区域边框，在独立窗口中阅读。",
-    "zh-Hant": "將譯文顯示在原文上，或只保留區域邊框，在獨立視窗中閱讀。"
-  },
-  "79f80b6bd01a58ab": {
-    "en": "Separates ruby (furigana) from the body text it annotates and handles dense layouts without jumbling lines.",
-    "ja": "ルビを本文から分け、文字が詰まった文書も行が混ざらないように処理します。",
-    "ko": "후리가나를 본문에서 분리하고 촘촘한 문서도 줄이 뒤섞이지 않도록 처리해요.",
-    "zh-Hans": "将注音与正文分离，处理密集布局时不打乱行序。",
-    "zh-Hant": "將注音與本文分離，處理密集配置時不打亂行序。"
+  "7d265bb561d1b74a": {
+    "en": "Play demo",
+    "ja": "デモを再生",
+    "ko": "데모 재생",
+    "zh-Hans": "播放演示",
+    "zh-Hant": "播放示範"
   },
   "7ebae4c927a096cd": {
     "en": "SwiftyCrow release notes and version history.",
     "ja": "SwiftyCrowのリリースノートとバージョンごとの変更履歴です。",
-    "ko": "SwiftyCrow 릴리스 노트와 버전별 변경 기록이에요.",
+    "ko": "SwiftyCrow의 버전별 변경 내역을 확인하세요.",
     "zh-Hans": "SwiftyCrow 发布说明与版本历史。",
     "zh-Hant": "SwiftyCrow 發布說明與版本歷程。"
   },
-  "7fb07236a7380d1a": {
-    "en": "Press play to watch",
-    "ja": "再生ボタンでご覧ください",
-    "ko": "재생 버튼을 눌러주세요",
-    "zh-Hans": "点击播放按钮观看",
-    "zh-Hant": "點選播放按鈕觀看"
+  "815969ac62b516ac": {
+    "en": "Translate text on your screen using on-device models for macOS.",
+    "ja": "Mac上で画面の文字を読み取り、その場で翻訳します。",
+    "ko": "화면 속 글자를 Mac에서 인식하고 번역해요.",
+    "zh-Hans": "直接在 Mac 上识别并翻译屏幕文字。",
+    "zh-Hant": "直接在 Mac 上辨識並翻譯螢幕文字。"
   },
   "847e62fa1710e5d1": {
     "en": "Region or window",
@@ -377,19 +307,19 @@
     "zh-Hans": "选择区域或窗口",
     "zh-Hant": "選取區域或視窗"
   },
-  "8d30d704956ddc8b": {
-    "en": "No cloud. No keys. No quotas.",
-    "ja": "クラウドもAPIキーも、利用回数の制限もありません。",
-    "ko": "클라우드도, 키도, 사용량 제한도 없어요.",
-    "zh-Hans": "无需云端、密钥或配额。",
-    "zh-Hant": "不需要雲端、金鑰或使用額度。"
-  },
   "8d525e5f158b9afe": {
     "en": "Copied",
     "ja": "コピーしました",
     "ko": "복사했어요",
     "zh-Hans": "已复制",
     "zh-Hant": "已複製"
+  },
+  "8f5ad742d6a4ca23": {
+    "en": "No release notes yet.",
+    "ja": "リリースノートはまだありません。",
+    "ko": "아직 릴리스 노트가 없어요.",
+    "zh-Hans": "暂无发布说明。",
+    "zh-Hant": "目前沒有發布說明。"
   },
   "8fadbc8de2733658": {
     "en": "Third-party notices",
@@ -405,6 +335,13 @@
     "zh-Hans": "在 GitHub 上查看 ›",
     "zh-Hant": "在 GitHub 上查看 ›"
   },
+  "9707ac571b2065c2": {
+    "en": "Click and scroll through the translation to use the original app. For a selected area, drag the top-left handle to move it or an edge to resize it. Click LIVE to pause or resume, or × to close.",
+    "ja": "訳文の上から元のアプリをクリックしたり、スクロールしたりできます。ドラッグで選んだ範囲は左上のハンドルで移動し、端をドラッグしてサイズを変えられます。「ライブ」で一時停止・再開、×で終了できます。",
+    "ko": "번역문 위에서도 원래 앱을 클릭하고 스크롤할 수 있어요. 직접 선택한 영역은 왼쪽 위 손잡이를 끌어 옮기고 가장자리를 끌어 크기를 조절하세요. ‘실시간’을 누르면 잠시 멈추거나 다시 시작하고, ×를 누르면 닫혀요.",
+    "zh-Hans": "点按译文或滚动时，仍可操作原应用。手动选择区域后，拖动左上角的手柄可移动区域，拖动边缘可调整大小。点按“实时”暂停或继续翻译，点按 × 关闭。",
+    "zh-Hant": "在譯文上點按或捲動，仍可操作原來的 App。手動選取範圍後，拖移左上角的控點可移動範圍，拖移邊緣可調整大小。點按「即時」暫停或繼續翻譯，點按 × 關閉。"
+  },
   "99af6606ff9d6cd5": {
     "en": "Menu",
     "ja": "メニュー",
@@ -412,19 +349,12 @@
     "zh-Hans": "菜单",
     "zh-Hant": "選單"
   },
-  "9cb1c2f19456fa1e": {
-    "en": "Source (main)",
-    "ja": "ソース（main）",
-    "ko": "소스 (main)",
-    "zh-Hans": "源码（main）",
-    "zh-Hant": "原始碼（main）"
-  },
-  "a24576ecf7473d60": {
-    "en": "Choose from the languages supported by macOS and download the models you need. Set the source to Auto to detect it per line.",
-    "ja": "macOSが対応する言語を選び、必要なモデルをダウンロードしてください。原文を自動検出にすると行ごとに言語を判別します。",
-    "ko": "macOS가 지원하는 언어를 고르고 필요한 모델을 다운로드해 주세요. 원문을 자동 감지로 두면 줄마다 언어를 알아내요.",
-    "zh-Hans": "选择 macOS 支持的语言并下载所需模型，将源语言设为自动检测即可逐行识别。",
-    "zh-Hant": "選擇 macOS 支援的語言並下載所需模型，將原文語言設為自動偵測即可逐行辨識。"
+  "9c533847af49f2d8": {
+    "en": "Supported languages",
+    "ja": "対応言語",
+    "ko": "Mac에서 지원하는 언어",
+    "zh-Hans": "支持的语言",
+    "zh-Hant": "支援的語言"
   },
   "a4fe65264ef7dbb3": {
     "en": "Language",
@@ -433,12 +363,26 @@
     "zh-Hans": "语言",
     "zh-Hant": "語言"
   },
-  "af0cdfffdc037c83": {
-    "en": "Recognition and translation run on-device with Apple's Vision and Translation frameworks. Nothing leaves your Mac.",
-    "ja": "AppleのVisionと翻訳機能で認識と翻訳をデバイス内で処理します。キャプチャした内容をMacの外へ送りません。",
-    "ko": "Apple의 Vision과 번역 기능으로 인식과 번역을 기기 안에서 처리해요. 캡처한 내용은 Mac 밖으로 보내지 않아요.",
-    "zh-Hans": "通过 Apple Vision 和翻译框架在设备上识别和翻译，截图内容不会离开 Mac。",
-    "zh-Hant": "透過 Apple Vision 與翻譯框架在裝置上辨識和翻譯，擷取內容不會離開 Mac。"
+  "aa1a23e87c72d6e2": {
+    "en": "This guide matches the source revision used to build this site. SwiftyCrow is not affiliated with Apple Inc.",
+    "ja": "このガイドは、サイトの作成に使用したソースコードのバージョンに対応しています。SwiftyCrowはApple Inc.と提携していません。",
+    "ko": "이 안내는 사이트를 만들 때 사용한 소스 코드 버전을 기준으로 해요. SwiftyCrow는 Apple Inc.와 제휴 관계가 없어요.",
+    "zh-Hans": "本指南对应构建此网站时所用的源代码版本。SwiftyCrow 与 Apple Inc. 无关联。",
+    "zh-Hant": "本指南對應建置此網站時使用的原始碼版本。SwiftyCrow 與 Apple Inc. 並無關聯。"
+  },
+  "ae93f582e88d5b3e": {
+    "en": "Your screen stays private",
+    "ja": "画面のプライバシーを保護",
+    "ko": "화면 속 정보 보호",
+    "zh-Hans": "保护屏幕内容的隐私",
+    "zh-Hant": "保護螢幕內容的隱私"
+  },
+  "b2e98f208e63ebab": {
+    "en": "Copy a vertical passage from a magazine. The original text follows the reading order of the columns when you paste it into your notes.",
+    "ja": "雑誌の縦書きの文章をコピーしてメモに貼り付けると、右の行から順に原文が並びます。",
+    "ko": "잡지에서 세로로 쓴 문장을 복사해 메모에 붙여 넣어 보세요. 오른쪽 열부터 읽는 순서대로 옮겨져요.",
+    "zh-Hans": "从杂志中复制竖排原文，粘贴到笔记后，文字会按从右到左的阅读顺序排列。",
+    "zh-Hant": "從雜誌複製直排原文，貼到筆記後，文字會依照由右至左的閱讀順序排列。"
   },
   "b332c3492d5eb10a": {
     "en": "Configuration",
@@ -447,6 +391,13 @@
     "zh-Hans": "配置指南",
     "zh-Hant": "設定指南"
   },
+  "b4dfec2e10c2d5ce": {
+    "en": "Select the subtitles or dialogue once. SwiftyCrow translates each new line while you watch or play.",
+    "ja": "字幕やセリフの範囲を一度選べば、動画やゲームを楽しみながら、新しい訳文をそのまま読み続けられます。",
+    "ko": "자막이나 대사가 나오는 영역을 한 번만 선택하세요. 영상을 보거나 게임을 하는 동안 새로 뜨는 문장도 자동으로 번역돼요.",
+    "zh-Hans": "选取一次字幕或对白区域。继续看视频或玩游戏时，新出现的每句话都会自动翻译。",
+    "zh-Hant": "只要選取一次字幕或對白範圍。繼續看影片或玩遊戲時，新出現的每句話都會自動翻譯。"
+  },
   "b64ac05f17e64d03": {
     "en": "Live",
     "ja": "ライブ翻訳",
@@ -454,16 +405,16 @@
     "zh-Hans": "实时翻译",
     "zh-Hant": "即時翻譯"
   },
-  "b6eaca12f532195b": {
-    "en": "Choose a region or window once. New text keeps translating while you click and scroll in the original app.",
-    "ko": "영역이나 창을 한 번 지정하면, 그 안의 글이 바뀔 때마다 이어서 번역해요. 원래 앱을 클릭하고 스크롤하면서 계속 읽을 수 있어요.",
-    "ja": "範囲やウインドウを一度選ぶと、その中の文字が変わるたびに翻訳を続けます。元のアプリをクリックしたりスクロールしたりしながら読めます。",
-    "zh-Hans": "选定一次区域或窗口，里面的文字变化时就会继续翻译。你仍可在原应用中点击和滚动，同时阅读译文。",
-    "zh-Hant": "選定一次區域或視窗，裡面的文字變化時就會繼續翻譯。你仍可在原 App 中點選和捲動，同時閱讀譯文。"
+  "bab3cdb90064afe0": {
+    "en": "Live translation starts in the area or window you select. Use a shortcut to show the last area again without dragging to select it.",
+    "ja": "範囲やウインドウを選ぶと、その場でライブ翻訳が始まります。前回の範囲は、選び直さずにショートカットで再表示できます。",
+    "ko": "영역이나 창을 선택하면 그 자리에서 번역이 시작돼요. 마지막으로 선택한 영역은 다시 드래그할 필요 없이 단축키로 불러올 수 있어요.",
+    "zh-Hans": "选好区域或窗口，实时翻译就会开始。用快捷键可以再次显示上次所选区域的译文，无需重新拖动选择。",
+    "zh-Hant": "選好範圍或視窗後就會開始即時翻譯。使用快速鍵就能再次顯示上次選取範圍的譯文，不必重新拖移選取。"
   },
   "bc8fd86dcffdd94e": {
     "en": "Loading configuration…",
-    "ja": "設定ガイドを読み込み中…",
+    "ja": "設定ガイドを読み込んでいます…",
     "ko": "설정 안내를 불러오는 중…",
     "zh-Hans": "正在加载配置指南…",
     "zh-Hant": "正在載入設定指南…"
@@ -475,12 +426,12 @@
     "zh-Hans": "发布说明 ›",
     "zh-Hant": "發布說明 ›"
   },
-  "c002116abeef378c": {
-    "en": "Release Notes: SwiftyCrow",
-    "ja": "リリースノート：SwiftyCrow",
-    "ko": "릴리스 노트: SwiftyCrow",
-    "zh-Hans": "发布说明：SwiftyCrow",
-    "zh-Hant": "發布說明：SwiftyCrow"
+  "bd08a62d43173b56": {
+    "en": "This site includes the changelog for released versions and upcoming changes. SwiftyCrow is not affiliated with Apple Inc.",
+    "ja": "このサイトの変更履歴で、リリース済みの各バージョンと今後の変更点を確認できます。SwiftyCrowはApple Inc.と提携していません。",
+    "ko": "이 사이트에 포함된 변경 내역에서 버전별 업데이트와 출시 예정인 기능을 확인할 수 있어요. SwiftyCrow는 Apple Inc.와 제휴 관계가 없어요.",
+    "zh-Hans": "网站上的更新日志列出了各版本的更新内容和即将发布的改动。SwiftyCrow 与 Apple Inc. 无关联。",
+    "zh-Hant": "網站上的更新記錄列出各版本的更新內容和預計推出的變更。SwiftyCrow 與 Apple Inc. 並無關聯。"
   },
   "c011d6097bfbc8e9": {
     "en": "License",
@@ -489,19 +440,33 @@
     "zh-Hans": "许可证",
     "zh-Hant": "授權條款"
   },
-  "c01ae0045a7c6c26": {
-    "en": "SwiftyCrow translates any text on your Mac's screen fully on-device with Apple's Vision and Translation frameworks. No cloud, no keys, no quotas.",
-    "ja": "SwiftyCrowはAppleのVisionと翻訳機能を使い、Macの画面上の文字をデバイス内で翻訳します。クラウド、APIキー、利用回数の制限はありません。",
-    "ko": "SwiftyCrow는 Apple의 Vision과 번역 기능으로 Mac 화면의 글자를 기기 안에서 번역해요. 클라우드 API, 키, 사용량 제한 없이 사용할 수 있어요.",
-    "zh-Hans": "SwiftyCrow 通过 Apple Vision 和翻译框架，完全在 Mac 上翻译屏幕文字，无需云端、密钥或配额。",
-    "zh-Hant": "SwiftyCrow 透過 Apple Vision 與翻譯框架，完全在 Mac 上翻譯螢幕文字，不需要雲端、金鑰或使用額度。"
+  "c07fff209db307b5": {
+    "en": "SwiftyCrow distinguishes small pronunciation guides, such as Japanese furigana, from the main text and keeps closely spaced lines separate.",
+    "ja": "ふりがなと本文を区別して読み取ります。行間が狭いページでも、隣の行と混ざりにくくなります。",
+    "ko": "일본어 한자 옆에 작게 적힌 후리가나를 본문과 구분해요. 줄 간격이 좁은 글도 각 줄을 구분해서 읽어요.",
+    "zh-Hans": "SwiftyCrow 会区分正文和日文假名等注音小字，行距较窄时也能分辨相邻的行。",
+    "zh-Hant": "SwiftyCrow 會區分內文和日文假名等注音小字，即使行距較窄，也能辨別相鄰的文字行。"
   },
   "c7074b42c22d9089": {
     "en": "Current SwiftyCrow source is available under the GNU Affero General Public License v3.0 only. Earlier releases retain the license published with their source. Built with Apple's Vision, Translation, and ScreenCaptureKit. Not affiliated with Apple Inc.",
-    "ja": "現在のSwiftyCrowソースはGNU Affero General Public License v3のみで提供しています。以前のリリースには、そのソースと一緒に公開されたライセンスが適用されます。AppleのVision、Translation、ScreenCaptureKitを使っており、Apple Inc.とは提携していません。",
-    "ko": "현재 SwiftyCrow 소스는 GNU Affero General Public License v3 전용으로 제공돼요. 이전 릴리스에는 해당 소스와 함께 공개된 라이선스가 적용돼요. Apple의 Vision, Translation, ScreenCaptureKit으로 만들었으며 Apple Inc.와 제휴한 앱은 아니에요.",
-    "zh-Hans": "当前 SwiftyCrow 源码仅按 GNU Affero General Public License v3 提供。旧版本仍适用随其源码发布的许可证。使用 Apple Vision、Translation 和 ScreenCaptureKit 构建，与 Apple Inc. 无关联。",
-    "zh-Hant": "目前 SwiftyCrow 原始碼僅依 GNU Affero General Public License v3 提供。舊版本仍適用隨其原始碼發布的授權條款。使用 Apple Vision、Translation 與 ScreenCaptureKit 建置，與 Apple Inc. 無關聯。"
+    "ja": "現在のSwiftyCrowのソースコードにはGNU Affero General Public License v3.0のみが適用されます。過去のバージョンには、各ソースコードとともに公開されたライセンスが適用されます。AppleのVision、Translation、ScreenCaptureKitを使用しています。Apple Inc.と提携していません。",
+    "ko": "현재 SwiftyCrow 소스 코드에는 GNU Affero General Public License v3.0만 적용돼요. 이전 버전에는 해당 소스 코드와 함께 공개된 라이선스가 적용돼요. Apple의 Vision, Translation, ScreenCaptureKit을 사용하며 Apple Inc.와 제휴 관계는 없어요.",
+    "zh-Hans": "SwiftyCrow 当前的源代码仅按 GNU Affero General Public License v3.0 授权。旧版本仍适用随源代码发布的许可证。SwiftyCrow 使用 Apple 的 Vision、Translation 和 ScreenCaptureKit，与 Apple Inc. 无关联。",
+    "zh-Hant": "SwiftyCrow 目前的原始碼僅依 GNU Affero General Public License v3.0 授權。舊版本仍適用隨原始碼發布的授權條款。SwiftyCrow 使用 Apple 的 Vision、Translation 和 ScreenCaptureKit，與 Apple Inc. 並無關聯。"
+  },
+  "cb0006c0629fa7d4": {
+    "en": "Drag to select an area. To capture a whole window, press Space and click the window, just like taking a macOS screenshot.",
+    "ja": "macOSのスクリーンショットと同じように、ドラッグで範囲を選びます。ウインドウ全体を撮るには、Spaceキーを押してからウインドウをクリックします。",
+    "ko": "macOS에서 스크린샷을 찍을 때처럼 원하는 부분을 드래그하세요. 창 전체를 캡처하려면 Space를 누른 뒤 창을 클릭하세요.",
+    "zh-Hans": "操作方式与 macOS 截图相同。拖动选择区域，或按下空格键后点按窗口，截取整个窗口。",
+    "zh-Hant": "操作方式和 macOS 截圖一樣。拖移選取範圍，或按下空白鍵後點按視窗，擷取整個視窗。"
+  },
+  "cbb165f259b1f73d": {
+    "en": "Keep watching. Keep playing.",
+    "ja": "動画もゲームも、止めずに翻訳。",
+    "ko": "영상도 게임도 멈출 필요 없어요.",
+    "zh-Hans": "看视频、玩游戏，不用暂停。",
+    "zh-Hant": "看影片、玩遊戲，不必暫停。"
   },
   "cbcdb0b46d7cbfc8": {
     "en": "Support development on Buy Me a Coffee",
@@ -510,33 +475,75 @@
     "zh-Hans": "在 Buy Me a Coffee 上支持开发",
     "zh-Hant": "前往 Buy Me a Coffee 贊助開發"
   },
-  "d010d4344cd8c620": {
-    "en": "Recognizes vertical Japanese and Chinese in reading order and places the translation over the source.",
-    "ja": "縦書きの日本語・中国語を読む順序で認識し、原文の位置に訳文を表示します。",
-    "ko": "세로로 쓰인 일본어·중국어를 읽는 순서대로 인식하고 원문 위치에 번역을 표시해요.",
-    "zh-Hans": "按阅读顺序识别竖排日文和中文，在原文位置显示译文。",
-    "zh-Hant": "依閱讀順序辨識直排日文與中文，在原文位置顯示譯文。"
+  "cc7330963e272c89": {
+    "en": "Download SwiftyCrow.",
+    "ja": "SwiftyCrowをダウンロード。",
+    "ko": "SwiftyCrow를 다운로드하세요.",
+    "zh-Hans": "下载 SwiftyCrow。",
+    "zh-Hant": "下載 SwiftyCrow。"
   },
-  "d767e73566b2627e": {
-    "en": "No notes.",
-    "ja": "記載はありません。",
-    "ko": "작성된 내용이 없어요.",
-    "zh-Hans": "暂无说明。",
-    "zh-Hant": "尚無說明。"
+  "cd1141ca352e576c": {
+    "en": "Loading release notes…",
+    "ja": "リリースノートを読み込んでいます…",
+    "ko": "릴리스 노트를 불러오는 중…",
+    "zh-Hans": "正在加载发布说明…",
+    "zh-Hant": "正在載入發布說明…"
+  },
+  "cfff724890488aa0": {
+    "en": "Save the translated image as a PNG, copy it, or copy just the original text or translation.",
+    "ja": "翻訳した画像はPNGで保存したり、コピーしたりできます。原文や訳文だけのコピーも可能です。",
+    "ko": "번역된 이미지를 PNG로 저장하거나 복사하세요. 원문이나 번역문만 복사할 수도 있어요.",
+    "zh-Hans": "将翻译后的图片保存为 PNG 或复制图片，也可以只复制原文或译文。",
+    "zh-Hant": "將翻譯後的影像儲存成 PNG 或複製影像，也可以只複製原文或譯文。"
+  },
+  "d0cfe132d1856266": {
+    "en": "SwiftyCrow uses Apple’s Vision and Translation frameworks on your Mac. Your captures and text stay on your device. You don’t need an API key.",
+    "ja": "AppleのVisionとTranslationを使い、文字認識も翻訳もMac上で行います。画像や文章を翻訳サーバーに送信することはありません。APIキーも不要です。",
+    "ko": "Apple의 Vision과 Translation으로 글자 인식부터 번역까지 Mac에서 처리해요. 캡처한 화면과 글을 번역 서버에 보내지 않아요. API 키도 필요 없어요.",
+    "zh-Hans": "SwiftyCrow 使用 Apple 的 Vision 和 Translation 框架，在 Mac 上识别和翻译文字。截图和文字不会发送到翻译服务器，也不需要 API 密钥。",
+    "zh-Hant": "SwiftyCrow 使用 Apple 的 Vision 和 Translation 框架，在 Mac 上辨識和翻譯文字。擷取的畫面和文字不會傳送到翻譯伺服器，也不需要 API 金鑰。"
+  },
+  "d2f2d61b16925726": {
+    "en": "Find every SwiftyCrow config.toml setting, its default value, and how to write keyboard shortcuts.",
+    "ja": "SwiftyCrowのconfig.tomlの設定項目、初期値、ショートカットの書式を確認できます。",
+    "ko": "SwiftyCrow의 config.toml 설정 항목과 기본값, 단축키 표기법을 확인하세요.",
+    "zh-Hans": "查看 SwiftyCrow 的 config.toml 配置项、默认值和快捷键写法。",
+    "zh-Hant": "查看 SwiftyCrow 的 config.toml 設定項目、預設值和快速鍵寫法。"
+  },
+  "db8565a46fa9f800": {
+    "en": "Once the models you need are installed, you can translate without an internet connection.",
+    "ja": "必要なモデルのインストールが済めば、インターネットに接続していなくても翻訳できます。",
+    "ko": "필요한 모델을 미리 설치하면 인터넷에 연결하지 않아도 번역할 수 있어요.",
+    "zh-Hans": "安装所需的模型后，即使没有网络连接也能翻译。",
+    "zh-Hant": "安裝所需的模型後，即使沒有網路連線也能翻譯。"
   },
   "dc4a8f7575ebc649": {
     "en": "SwiftyCrow app icon",
     "ja": "SwiftyCrowのアプリアイコン",
     "ko": "SwiftyCrow 앱 아이콘",
     "zh-Hans": "SwiftyCrow 应用图标",
-    "zh-Hant": "SwiftyCrow App 圖示"
+    "zh-Hant": "SwiftyCrow App 圖像"
+  },
+  "dcb938b4ae1b420c": {
+    "en": "Read the translation over the original or in a separate window. The game demo uses ⌃⌥M to switch views. Assign your own shortcut in Settings → Shortcuts.",
+    "ja": "原文に訳文を重ねるか、別のウインドウに表示できます。ゲームの動画で使った⌃⌥Mは、表示を切り替えるために割り当てたキーです。「設定」→「ショートカット」で好きなキーを選べます。",
+    "ko": "번역문을 원문 위에 표시하거나 별도 창에 띄울 수 있어요. 게임 영상에서 쓴 ⌃⌥M은 직접 지정한 단축키예요. 설정 → 단축키에서 원하는 키로 바꿔 보세요.",
+    "zh-Hans": "可将译文显示在原文上，也可以在独立窗口中阅读。游戏演示用自定义快捷键 ⌃⌥M 切换显示方式。你可以在“设置”→“快捷键”中指定喜欢的组合键。",
+    "zh-Hant": "你可以在原文上顯示譯文，也能在獨立視窗閱讀。遊戲示範使用自訂快速鍵 ⌃⌥M 切換顯示方式。你可以在「設定」→「快速鍵」中指定喜歡的組合鍵。"
   },
   "dde83db7774f47c4": {
     "en": "Apps by {0}: {1} · {2} · {3}",
-    "ja": "{0}のアプリ：{1} · {2} · {3}",
-    "ko": "앱 제작 {0}: {1} · {2} · {3}",
-    "zh-Hans": "{0} 的应用：{1} · {2} · {3}",
-    "zh-Hant": "{0} 的 App：{1} · {2} · {3}"
+    "ja": "{0}のアプリ · {1} · {2} · {3}",
+    "ko": "{0}의 앱 · {1} · {2} · {3}",
+    "zh-Hans": "{0} 开发的应用 · {1} · {2} · {3}",
+    "zh-Hant": "{0} 開發的 App · {1} · {2} · {3}"
+  },
+  "e01fa9ca80f5749b": {
+    "en": "Drag over a camera manual or a table in a meeting. Read it where you found it, or keep a translated image for later.",
+    "ja": "カメラの説明書や会議で共有された表から、読みたい部分をドラッグして選びます。その場で訳文を読んだり、画像として保存したりできます。",
+    "ko": "카메라 설명서나 회의 중 공유된 표에서 필요한 부분만 드래그하세요. 그 자리에서 번역을 확인하고 이미지로 남길 수 있어요.",
+    "zh-Hans": "在相机说明书或会议中共享的表格上拖动，选取想读的部分。可以立即查看译文，也可以保存翻译后的图片。",
+    "zh-Hant": "在相機說明書或會議中共享的表格上拖移，選取想讀的部分。可以直接查看譯文，也能儲存翻譯後的圖片。"
   },
   "e21f935f11d7e966": {
     "en": "Copy",
@@ -545,33 +552,40 @@
     "zh-Hans": "复制",
     "zh-Hant": "複製"
   },
-  "e83858f758ab23fe": {
-    "en": "Stays out of the way",
-    "ja": "作業を妨げません",
-    "ko": "작업을 가리지 않아요",
-    "zh-Hans": "不打断原来的操作",
-    "zh-Hant": "不中斷原本的操作"
+  "e6c16dd7795cce6a": {
+    "en": "Translate text on your screen.{0}Entirely on your Mac.",
+    "ja": "画面の文字をその場で翻訳。{0}文字認識も翻訳もMac上で完結。",
+    "ko": "보고 있는 화면에서 바로 번역하세요.{0}글자 인식과 번역은 모두 내 Mac에서.",
+    "zh-Hans": "直接翻译屏幕上的文字。{0}识别和翻译都在 Mac 上完成。",
+    "zh-Hant": "直接翻譯螢幕上的文字。{0}辨識和翻譯都在 Mac 上完成。"
   },
-  "e93eade6a8847cb5": {
-    "en": "Version {0} · Requires macOS 26 · Free & open source",
-    "ja": "バージョン{0} · macOS 26以降 · 無料のオープンソース",
-    "ko": "버전 {0} · macOS 26 이상 · 무료 오픈 소스",
-    "zh-Hans": "版本 {0} · 需要 macOS 26 · 免费开源",
-    "zh-Hant": "版本 {0} · 需要 macOS 26 · 免費開放原始碼"
+  "ed3554b01f1fca55": {
+    "en": "Keep the diagram beside the instructions and each task in the same row as its status.",
+    "ja": "説明書では図と手順を並べて、表ではタスクと進捗状況を同じ行で確認できます。",
+    "ko": "설명서에서는 그림과 사용법을 나란히 보고, 표에서는 작업과 진행 상태를 같은 행에서 읽을 수 있어요.",
+    "zh-Hans": "在说明书中对照图示阅读操作步骤，在表格中查看同一行的任务和进度。",
+    "zh-Hant": "在說明書中對照圖示閱讀操作步驟，在表格中查看同一列的工作和進度。"
   },
-  "eea11a93e678c44b": {
-    "en": "Loading releases…",
-    "ja": "リリースを読み込み中…",
-    "ko": "릴리스를 불러오는 중…",
-    "zh-Hans": "正在加载版本…",
-    "zh-Hant": "正在載入版本…"
+  "ef76b14de5f13005": {
+    "en": "Free and open source. Start translating from the menu bar.",
+    "ja": "メニューバーから使える無料のオープンソースアプリです。",
+    "ko": "메뉴 막대에서 바로 번역할 수 있는 무료 오픈 소스 앱이에요.",
+    "zh-Hans": "免费开源，从菜单栏就能开始翻译。",
+    "zh-Hant": "免費且開放原始碼，從選單列就能開始翻譯。"
   },
-  "f9fd59ce6b9f81f4": {
-    "en": "Powered by Apple's on-device models. Works offline, with nothing sent to a server.",
-    "ja": "Appleのオンデバイスモデルを使います。内容をサーバーへ送らず、オフラインでも動作します。",
-    "ko": "Apple의 기기 내 모델을 사용해요. 서버로 내용을 보내지 않고 오프라인에서도 동작해요.",
-    "zh-Hans": "使用 Apple 的设备端模型，可离线运行，不向服务器发送内容。",
-    "zh-Hant": "使用 Apple 的裝置端模型，可離線運作，不向伺服器傳送內容。"
+  "f208efdacb40c9f6": {
+    "en": "SwiftyCrow release notes",
+    "ja": "SwiftyCrow リリースノート",
+    "ko": "SwiftyCrow 릴리스 노트",
+    "zh-Hans": "SwiftyCrow 发布说明",
+    "zh-Hant": "SwiftyCrow 發布說明"
+  },
+  "fa4843e4f894bd25": {
+    "en": "Over the original or in a separate window",
+    "ja": "原文に重ねて表示、または別のウインドウで表示",
+    "ko": "원문 위에 표시하거나 별도 창에서 읽기",
+    "zh-Hans": "覆盖原文或在独立窗口中显示",
+    "zh-Hant": "顯示在原文上或獨立視窗中"
   },
   "fb1b85ac48e069fe": {
     "en": "Save or copy",
@@ -579,19 +593,5 @@
     "ko": "저장 또는 복사",
     "zh-Hans": "保存或复制",
     "zh-Hant": "儲存或複製"
-  },
-  "feff74f6443868e0": {
-    "en": "Clean on busy pages",
-    "ja": "複雑なページもすっきり",
-    "ko": "복잡한 페이지도 깔끔하게",
-    "zh-Hans": "复杂页面也清晰",
-    "zh-Hant": "複雜頁面也清楚"
-  },
-  "ff7886c8c08de573": {
-    "en": "SwiftyCrow configuration reference: every config.toml key, its default, and the shortcut syntax.",
-    "ja": "SwiftyCrowの設定リファレンス。config.tomlのすべてのキー、初期値、ショートカットの書式を確認できます。",
-    "ko": "SwiftyCrow 설정 참조: config.toml의 모든 키, 기본값, 단축키 표기법을 확인할 수 있어요.",
-    "zh-Hans": "SwiftyCrow 配置参考：查看 config.toml 的所有键、默认值和快捷键语法。",
-    "zh-Hant": "SwiftyCrow 設定參考：查看 config.toml 的所有鍵、預設值與快速鍵語法。"
   }
 }

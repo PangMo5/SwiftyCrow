@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><title>The Glass Observatory</title>
+<link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+body{background:#101a28;color:#f1deaf;font-family:Baskerville,Georgia,serif}
+#world{position:absolute;inset:0 590px 0 0;overflow:hidden;background:#081728}
+#vista{position:absolute;left:0;right:0;top:86px;height:571px;overflow:hidden;background:linear-gradient(#34465c,#163953)}
+#vista img{width:100%;height:745px;object-fit:cover;object-position:68% 5%;display:block;}
+#world:after{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid #b6925b55}
+header{height:86px;display:flex;justify-content:space-between;align-items:center;background:#101d2d;padding:0 45px;letter-spacing:2px;font-size:27px}
+header small{font:600 16px -apple-system;color:#e4be7a;letter-spacing:4px}
+#box{position:absolute;inset:638px 32px 42px;background:#101b2e;box-shadow:0 0 0 6px #081626,0 0 0 7px #94744d;border:1.5px solid #c39a5d;border-radius:14px;padding:0 22px;}
+#speaker{position:absolute;top:-25px;left:43px;font:620 22px/46px -apple-system;letter-spacing:2px;color:#2a2837;padding:0 27px;background:#e9c283;border-radius:4px;}
+#target{position:absolute;inset:34px 18px 18px;background:#101b2e;display:flex;align-items:center;justify-content:center;padding:0 22px;}
+#speech{font:510 43px/1.43 -apple-system;color:#fff9e5;letter-spacing:-.55px;text-wrap:balance;text-align:center;word-break:keep-all}
+#key{position:absolute;left:60%;top:61%;width:106px;height:96px;display:grid;place-items:center;background:radial-gradient(circle,#ffe49455 0%,#ffd23c18 45%,transparent 66%);border-radius:50%;transition:transform .18s}
+#key:hover{transform:scale(1.16)}
+#key svg{height:62px;filter:drop-shadow(0 0 7px #ffd978) drop-shadow(0 2px 2px #301409)}
+#key:before{content:'✧';font-size:24px;color:#fbeaa9;position:absolute;top:1px;left:16px;animation:shine 1.6s ease-in-out alternate infinite}
+@keyframes shine{0%{opacity:.35;transform:scale(.8)}100%{opacity:1;transform:scale(1.12)}}
+#journal{position:absolute;top:0;right:0;width:590px;height:100%;background:radial-gradient(circle at 48% 32%,#244064,#15253c 42%,#101928 82%);border-left:1px solid #cba36766}
+#journal:before{content:'';position:absolute;inset:20px;border:1px solid #cba36733}
+#atlas{position:absolute;top:100px;left:87px;width:416px}
+#journal h1{position:absolute;width:100%;text-align:center;top:46px;letter-spacing:7px;font:600 18px -apple-system;color:#dabc83}
+#inventory{position:absolute;top:536px;left:95px;width:400px;display:flex;gap:21px;justify-content:center}
+.slot{width:68px;height:68px;border-radius:10px;background:#10192a;border:1px solid #e2c2835c;display:grid;place-items:center}
+.slot svg{width:40px;height:40px}
+#constellation{opacity:.22;transition:opacity .5s;}
+#light{position:absolute;inset:0;background:radial-gradient(ellipse 95px 140px at 83% 69%,#fff3a9cc 0%,#ffd78980 22%,#ffbb5f38 48%,transparent);opacity:0;transition:opacity .52s}
+html[data-state="found"] #constellation,html[data-state="found"] #light{opacity:1}
+html[data-state="found"] #vault{box-shadow:0 0 25px #f3b8504d;background:#64462966;border-color:#f5c470}
+html[data-state="found"] #key{display:none}
+#portal{height:224px;position:absolute;top:656px;left:28px;right:28px;display:grid;place-items:center;}
+#enter{font:600 25px -apple-system;border-radius:8px;border:1px solid #edce83;background:#e6be78;color:#213141;padding:16px 44px}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="brass" transform="rotate(38 32 32)" stroke-linejoin="round" stroke-linecap="round"><path d="M30 23v36m2-9h11m-11 8h7" fill="none" stroke="#804411" stroke-width="10"/>
+<path d="M30 22v36m2-9h11m-11 8h8" stroke="#f4b84a" stroke-width="7" fill="none"/>
+<path d="M28 25v31" stroke="#fff5b0" stroke-width="2"/>
+<circle cx="30" cy="16" r="13" stroke="#723706" stroke-width="10" fill="none"/>
+<circle cx="30" cy="16" r="13" stroke="#ffc657" stroke-width="7" fill="none"/>
+<circle cx="30" cy="16" r="15" stroke="#fffac1" stroke-width="2" fill="none"/></g>
+<path id="spark" d="M0 -11L2 -2 10 0 2 2 0 10 -2 2 -11 0 -2 -2Z" fill="#ffdfa1"/>
+</defs></svg>
+<main id="world">
+<header><small>IV</small><span>The Glass Observatory</span><span>✧</span></header>
+<div id="vista"><img src="../glass-observatory.png" alt=""><div id="light"></div>
+<button id="key" hidden><svg viewBox="0 -6 64 74"><use href="#brass"/></svg></button></div>
+<div id="box"><div id="speaker">MIRA</div><div id="target"><p id="speech"></p></div></div>
+</main>
+<aside id="journal">
+<h1>STAR ATLAS</h1>
+<svg id="atlas" viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#d6b478" stroke-width="1.3" opacity=".75"><circle cx="230" cy="230" r="203"/><circle cx="230" cy="230" r="196" stroke-width="5" stroke-dasharray="1.6 10"/><circle cx="230" cy="230" r="187"/><circle cx="230" cy="230" r="143" opacity=".45"/><circle cx="230" cy="230" r="86" opacity=".4"/><path d="M16 230H444M230 16V444M95 95L365 365M365 95L95 365" stroke-dasharray="1 8"/>
+<ellipse cx="230" cy="230" rx="87" ry="183" transform="rotate(57 230 230)" opacity=".5"/></g>
+<g id="stars"></g>
+<g transform="translate(225 230)" stroke="#f2c888"><path d="M23 -67Q-23 -32 0 8Q21 43 68 29A72 72 0 1 1 23 -67" fill="#eecf92"/><path d="M7 -47Q-30 14 43 42A64 64 0 0 1 7 -47" fill="#c19a5c" opacity=".5"/></g>
+<g id="constellation"><path d="M65 212L117 132L225 113L280 167L371 147L343 215L280 167M343 215L298 320L216 360L117 311" stroke="#ffde91" stroke-width="2.5" fill="none"/>
+<use href="#spark" x="65" y="212"/><use href="#spark" x="117" y="132"/><use href="#spark" x="225" y="113"/><use href="#spark" x="280" y="167"/><use href="#spark" x="371" y="147"/><use href="#spark" x="343" y="215"/><use href="#spark" x="298" y="320"/><use href="#spark" x="216" y="360"/><use href="#spark" x="117" y="311"/></g>
+<g fill="#ebbd76"><circle cx="230" cy="27" r="5"/><circle cx="230" cy="433" r="5"/><circle cx="27" cy="230" r="5"/><circle cx="433" cy="230" r="5"/></g></svg>
+<div id="inventory"><span class="slot"><svg viewBox="0 0 44 44" stroke="#cfac75" stroke-width="2" fill="none"><circle cx="22" cy="22" r="16"/><path d="M13 32L18 17 31 12 26 27Z"/><path d="M18 17L31 12 26 27Z" fill="#f1cc8f"/></svg></span><span id="vault" class="slot"></span><span class="slot"></span><span class="slot"></span></div>
+<div id="portal"><button id="enter">Start</button></div>
+</aside>
+<script>
+const lines=english?['The observatory is locked.','Look for the key beside the telescope.','You found the key! The door is open.']:['천문대 문이 잠겨 있어요.','망원경 옆에서 열쇠를 찾아보세요.','열쇠를 찾았어요! 문이 열렸어요.'];
+const makeStars=()=>{let content='';for(let i=1;i<=120;i++){const angle=i*2.39996,r=178*Math.sqrt(i/121);content+='<circle cx="'+(230+r*Math.cos(angle))+'" cy="'+(230+r*Math.sin(angle))+'" r="'+(i%4==1?2.4:1.2)+'" opacity="'+(0.3+0.13*(i%5))+'" fill="#d4dfed"/>'}by('stars').innerHTML=content};
+makeStars();
+by('speech').textContent=lines[0];by('enter').textContent=english?'Begin':'시작';
+by('enter').onclick=()=>{by('enter').hidden=true;by('speech').textContent=lines[1];by('key').hidden=false;report('clue')};
+by('key').onclick=()=>{by('vault').innerHTML='<svg viewBox="0 -4 64 72"><use href="#brass"/></svg>';by('speech').textContent=lines[2];report('found')};
+addEventListener('load',()=>report('ready',{enter:by('enter').getBoundingClientRect().toJSON()}));
+</script></body></html>

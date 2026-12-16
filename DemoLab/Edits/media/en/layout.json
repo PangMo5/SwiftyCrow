@@ -1,73 +1,104 @@
 {
-  "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/en/layout-final-02/capture-demo.mov",
-  "cameraSHA256": "05155a59dd7435e1cf736803f4a900f691a207f61f93093595b9cd3ad1216f29",
-  "encoderVersion": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-libqrencode --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
-  "exportVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "h264",
-    "duration": "22.866016",
-    "height": 1200,
-    "nb_read_frames": "686",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "film": "layout",
-  "hostClockEvidence": null,
-  "movie": "DemoLab/Edits/media/en/layout.mp4",
-  "movieSHA256": "87de2f867791204ff8a17d78b06ddaf91d8ee77bdde434640b805bcabafc1b68",
-  "narrationCatalogSHA256": "3589cdb9011f3ceea1ab85aaf618dde2dbb86941c6a263ec9a53eb7d5b5846a3",
-  "originalVideo": {
-    "avg_frame_rate": "30/1",
-    "codec_name": "hevc",
-    "duration": "22.866667",
-    "height": 1200,
-    "nb_read_frames": "686",
-    "pix_fmt": "yuv420p",
-    "width": 1920
-  },
-  "poster": "DemoLab/Edits/media/en/layout.jpg",
-  "posterSHA256": "a4cd5633bbe7bed958cc948ad02800c0156d20a3dc11f13037d5824177721201",
-  "posterSeconds": 14,
-  "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
-  "presentationTimeline": "DemoLab/Edits/media/en/layout.timeline.json",
-  "presentationTimelineSHA256": "c6acfe54f6241facb7b8130129d28940573e99920f01c337152e0a792a52b430",
-  "recorder": {
-    "code": 0,
-    "dropped": 0,
-    "durationSeconds": 22.866666666,
-    "error": null,
-    "frames": 686,
-    "outputStatistics": {
-      "capture-demo.mov": {
-        "dropped": 0,
-        "frames": 686,
-        "height": 1200,
-        "width": 1920
-      }
-    },
-    "outputs": [
-      "/Users/admin/SwiftyCrowQA/locale-output-2.10/en/layout-final-02/capture-demo.mov"
-    ],
-    "status": "ok",
-    "stopReason": "SIGINT"
-  },
-  "sourceLanguage": "ja-JP",
-  "subtitles": "DemoLab/Edits/media/en/layout.ass",
-  "subtitlesSHA256": "7e630a43f49e1453224827ba3f5196cf7156c2b6f3ce512ab48ee52a580f6a18",
-  "translationLanguage": "en-US",
-  "uiLanguage": "en",
-  "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",
-  "actualLanguageEvidence": {
-    "locale": "en",
-    "film": "layout",
-    "source": "ja-JP",
-    "target": "en-US",
-    "actualTranslationText": "Walk around the town\nA small weekend trip\nThe scenery of an old bookstore that remains along the river.\nMemo for a walk\nFrom the station to the river, fifteen minutes slowly.\nWhen I walked through the town after the rain, I saw a light in the window of an old bookstore. The owner prepared warm tea and listened to the story of the trip. On the way back, I crossed the bridge along the river. The evening sky was reflected on the quiet water. There is a small coffee shop across the bridge. I spread the map at the window seat and decided on the next way to walk. If you walk without rushing, there will be new discoveries in your usual town.\nText and photos: Editorial Department",
-    "evidenceFile": "DerivedData/QA/tart-share/locale-output-2.10/en/layout-final-02/layout-translated-ax.txt",
-    "targetMatchesUI": true,
-    "actualLanguagePickerValues": [
+  "actualLanguageEvidence" : {
+    "actualLanguagePickerValues" : [
       "       AXPopUpButton AXValue=Japanese",
       "       AXPopUpButton AXValue=English"
-    ]
-  }
+    ],
+    "actualTranslationText" : "A small bookstore and a white cat\nWhen I was walking along the river after the rain, I found a small bookstore. A white cat was sleeping by the window.",
+    "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-layout-06/layout-translated-ax.txt",
+    "evidenceSHA256" : "9a0f148d2293831798ac41be5df258f530bd9b4840bc335a1b70ae226a595650",
+    "film" : "layout",
+    "locale" : "en",
+    "source" : "ja-JP",
+    "target" : "en-US",
+    "targetMatchesUI" : true
+  },
+  "cameraOriginal" : "DerivedData/QA/film-211/guest-share/takes/en-layout-06/capture-demo.mov",
+  "cameraSHA256" : "97d0764cea689573b24112126b3a983937ddc8ffb67e36abed24887224f6300f",
+  "encoderVersion" : "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg/9.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --disable-vulkan --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
+  "exportVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "h264",
+    "duration" : "14.300000",
+    "height" : 1200,
+    "nb_read_frames" : "429",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "film" : "layout",
+  "hostClockEvidence" : null,
+  "movie" : "DemoLab/Edits/media/en/layout.mp4",
+  "movieSHA256" : "e55eab0915ac8cc86be815744b0f7a0be7eb1b89c603f72f3cd6b46d6e2dd9dc",
+  "narrationCatalogSHA256" : "2efe129d65720d2007ad90e6820a6139c8fad9974aaf14c57c9bceae5821d8e6",
+  "originalVideo" : {
+    "avg_frame_rate" : "30/1",
+    "codec_name" : "hevc",
+    "duration" : "14.300000",
+    "height" : 1200,
+    "nb_read_frames" : "429",
+    "pix_fmt" : "yuv420p",
+    "width" : 1920
+  },
+  "poster" : "DemoLab/Edits/media/en/layout.jpg",
+  "posterSHA256" : "59b824e45b4ea8f2f904c78c7c50dc34451f3dec8c08ba0abbc5dd2aad080a63",
+  "posterSeconds" : 5.9828,
+  "presentation" : "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
+  "presentationTimeline" : "DemoLab/Edits/media/en/layout.timeline.json",
+  "presentationTimelineSHA256" : "3d3b7efc6bd0b795c66276ec39b68bbabedcbcdaa7f51106791bffa5fa241f47",
+  "recorder" : {
+    "code" : 0,
+    "dropped" : 0,
+    "durationSeconds" : 14.3,
+    "error" : null,
+    "frames" : 429,
+    "outputStatistics" : {
+      "capture-demo.mov" : {
+        "dropped" : 0,
+        "frames" : 429,
+        "height" : 1200,
+        "width" : 1920
+      }
+    },
+    "outputs" : [
+      "/Users/admin/HarborPilot.9o6RmL/en-layout-06/capture-demo.mov"
+    ],
+    "status" : "ok",
+    "stopReason" : "SIGINT"
+  },
+  "selection" : {
+    "actualLanguageEvidence" : {
+      "actualLanguagePickerValues" : [
+        "       AXPopUpButton AXValue=Japanese",
+        "       AXPopUpButton AXValue=English"
+      ],
+      "actualTranslationText" : "A small bookstore and a white cat\nWhen I was walking along the river after the rain, I found a small bookstore. A white cat was sleeping by the window.",
+      "evidenceFile" : "DerivedData/QA/film-211/guest-share/takes/en-layout-06/layout-translated-ax.txt",
+      "evidenceSHA256" : "9a0f148d2293831798ac41be5df258f530bd9b4840bc335a1b70ae226a595650",
+      "film" : "layout",
+      "locale" : "en",
+      "source" : "ja-JP",
+      "target" : "en-US",
+      "targetMatchesUI" : true
+    },
+    "directory" : "DerivedData/QA/film-211/guest-share/takes/en-layout-06",
+    "film" : "layout",
+    "hashes" : {
+      "capture-demo.json" : "d880792a9f9ee843ed1bc4381711d575cfd4477b9d9cc0b70f2ee6ca4360ef40",
+      "capture-demo.mov" : "97d0764cea689573b24112126b3a983937ddc8ffb67e36abed24887224f6300f",
+      "capture-demo.ready.json" : "2bda6e40b3e18af2a657c97be1d15be99dff22ced9e6f172e973339afade69ed",
+      "layout-translated-ax.txt" : "9a0f148d2293831798ac41be5df258f530bd9b4840bc335a1b70ae226a595650",
+      "presentation.json" : "3d3b7efc6bd0b795c66276ec39b68bbabedcbcdaa7f51106791bffa5fa241f47",
+      "scene.json" : "884d10964ce39cb74a7589e773742a36c6f10e0d1c21ddea1e9173779dc9cf0e"
+    },
+    "locale" : "en",
+    "posterSeconds" : 5.9828,
+    "review" : "DemoLab/docs/STORIES-2.11-REVIEW.md",
+    "reviewSHA256" : "864204db1026133af777192d27735feb5e7d1e21e7ca86802e77a14fcb67cfd0"
+  },
+  "sourceLanguage" : "ja-JP",
+  "subtitles" : "DemoLab/Edits/media/en/layout.ass",
+  "subtitlesSHA256" : "f7d20c8d96f2540a532a9b326f1beddf16dc6fdf6d911b8a0ec59651325e7b50",
+  "translationLanguage" : "en-US",
+  "uiLanguage" : "en",
+  "visualReviewEvidence" : "DemoLab/docs/STORIES-2.11-REVIEW.md"
 }
