@@ -5,6 +5,6 @@
 <a id="third-party-notices"></a>
 # 第三方聲明
 
-SwiftyCrow App 相依項目的版本與修訂記錄在 `Package.resolved` 中；網站相依項目的版本固定在頁面範本中。
+SwiftyCrow 使用的套件版本和修訂版本記錄在 `Package.resolved` 中。網站使用的套件版本則固定在各頁面的範本中。
 
-請閱讀[完整的授權條款與著作權聲明](../../THIRD_PARTY_NOTICES.md)原文，本頁僅翻譯說明概述。
+本頁僅翻譯概要。請參閱[完整的授權條款與著作權聲明原文](../../THIRD_PARTY_NOTICES.md)。

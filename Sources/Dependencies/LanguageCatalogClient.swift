@@ -3,6 +3,7 @@
 
 import ComposableArchitecture
 import DependenciesMacros
+import Foundation
 import Translation
 
 // MARK: - LanguageCatalogClient
@@ -30,6 +31,21 @@ extension LanguageCatalogClient: DependencyKey {
       if source.localeLanguage.usesSameWritingSystem(as: target.localeLanguage) {
         return .sameLanguage
       }
+      if strategy == .highFidelity {
+        // A downloaded language pair alone says nothing about Apple Intelligence readiness.
+        do {
+          try await TranslationModelResolver.validateSelection(
+            source: source.localeLanguage,
+            target: target.localeLanguage,
+            strategy: strategy,
+          )
+          return .installed
+        } catch is CancellationError {
+          return .unchecked
+        } catch {
+          return .unavailable(error.localizedDescription)
+        }
+      }
       if #available(macOS 26.4, *) {
         let status = await LanguageAvailability(preferredStrategy: strategy.sessionStrategy)
           .status(from: source.localeLanguage, to: target.localeLanguage)
@@ -56,6 +72,7 @@ enum LanguageReadiness: Equatable, Sendable {
   case checking
   case installed
   case downloadRequired
+  case unavailable(String)
   case unsupported
   case sameLanguage
 

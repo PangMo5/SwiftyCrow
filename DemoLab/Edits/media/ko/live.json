@@ -1,7 +1,7 @@
 {
   "cameraOriginal": "DerivedData/QA/tart-share/korean-retake-20260915/ko/live-final-01/capture-demo.mov",
   "cameraSHA256": "a9a8c2e5a93ccb710ac220d601ef6a22f5223f242c2033247cdef463769533bb",
-  "encoderVersion": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-libqrencode --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
+  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
   "exportVideo": {
     "avg_frame_rate": "30/1",
     "codec_name": "h264",
@@ -14,8 +14,8 @@
   "film": "live",
   "hostClockEvidence": null,
   "movie": "DemoLab/Edits/media/ko/live.mp4",
-  "movieSHA256": "2c5aba94db0c415c600485a2fcba8c29b82c2ee2b78c82405a015f1efbd2242c",
-  "narrationCatalogSHA256": "55e7938056c273a3e922aedc7d75dbd48621651c4a79c999cc22c9bb24392702",
+  "movieSHA256": "0490dcd4f38c0d5b836cecc72074e19c830c41431fdba55d4f174e8158d41323",
+  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
   "originalVideo": {
     "avg_frame_rate": "30/1",
     "codec_name": "hevc",
@@ -26,7 +26,7 @@
     "width": 1920
   },
   "poster": "DemoLab/Edits/media/ko/live.jpg",
-  "posterSHA256": "15ad56afd17b79acf9177015e4ad4fdfe44616ad0d4c8e68c655e525b201482d",
+  "posterSHA256": "4aa451865231c04da5a33466d38f54b2eee3da067c8253e07d62ce39f95c5a5a",
   "posterSeconds": 18,
   "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
   "presentationTimeline": "DemoLab/Edits/media/ko/live.timeline.json",
@@ -53,7 +53,7 @@
   },
   "sourceLanguage": "en-US",
   "subtitles": "DemoLab/Edits/media/ko/live.ass",
-  "subtitlesSHA256": "b0fee0049ea14bff4b3c8cb7399c720cfcb0a9d1bd3961a37da1bb94b74a3d30",
+  "subtitlesSHA256": "e69d62913d9b78b343692dd206ac7445b2706580afc22dc4ea6e07dcc275021c",
   "translationLanguage": "ko-KR",
   "uiLanguage": "ko",
   "visualReviewEvidence": "DemoLab/Edits/korean-2.10-review.md",

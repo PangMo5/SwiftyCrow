@@ -26,7 +26,9 @@ enum TranslationModelResolver {
     // models. Check Apple Intelligence separately before trusting pair status.
     guard strategy == .highFidelity else { return }
     guard #available(macOS 26.4, *) else {
-      throw modelError(source: source, target: target, unsupported: true)
+      throw ModelError(
+        message: String(localized: "High fidelity requires macOS 26.4 or later. Choose Low latency in Translation settings.")
+      )
     }
     try validateAppleIntelligence(SystemLanguageModel.default.availability)
     let status = await LanguageAvailability(preferredStrategy: strategy.sessionStrategy).status(from: source, to: target)
@@ -34,7 +36,7 @@ enum TranslationModelResolver {
     if status == .installed {
       return
     }
-    throw modelError(source: source, target: target, unsupported: status == .unsupported)
+    throw modelError(source: source, target: target, reason: status == .unsupported ? .unsupported : .missing(strategy))
   }
 
   static func validateAppleIntelligence(_ availability: SystemLanguageModel.Availability) throws {
@@ -63,36 +65,52 @@ enum TranslationModelResolver {
     }
   }
 
-  static func explaining(_ error: any Error, source: Locale.Language, target: Locale.Language) -> any Error {
+  static func explaining(
+    _ error: any Error,
+    source: Locale.Language,
+    target: Locale.Language,
+    strategy: TranslationStrategy,
+  ) -> any Error {
     if TranslationError.notInstalled ~= error {
-      return modelError(source: source, target: target, unsupported: false)
+      return modelError(source: source, target: target, reason: .missing(strategy))
     }
     if
       TranslationError.unsupportedSourceLanguage ~= error || TranslationError.unsupportedTargetLanguage ~= error
       || TranslationError.unsupportedLanguagePairing ~= error
     {
-      return modelError(
-        source: source,
-        target: target,
-        unsupported: true,
-      )
+      return modelError(source: source, target: target, reason: .unsupported)
     }
     return error
   }
 
   // MARK: Private
 
-  private static func modelError(source: Locale.Language, target: Locale.Language, unsupported: Bool) -> ModelError {
+  private enum ModelFailure {
+    case unsupported
+    case missing(TranslationStrategy)
+  }
+
+  private static func modelError(source: Locale.Language, target: Locale.Language, reason: ModelFailure) -> ModelError {
     let sourceName = Locale.current
       .localizedString(forLanguageCode: source.languageCode?.identifier ?? source.maximalIdentifier) ?? source.maximalIdentifier
     let targetName = Locale.current
       .localizedString(forLanguageCode: target.languageCode?.identifier ?? target.maximalIdentifier) ?? target.maximalIdentifier
-    return ModelError(message: unsupported
-      ? String(localized: "The selected translation mode does not support \(sourceName) → \(targetName).")
-      :
-      String(
-        localized: "The selected translation mode has no installed model for \(sourceName) → \(targetName). Download these languages in System Settings."
-      ))
+    let message =
+      switch reason {
+      case .unsupported:
+        String(localized: "The selected translation mode does not support \(sourceName) → \(targetName).")
+
+      case .missing(.lowLatency):
+        String(
+          localized: "The selected translation mode has no installed model for \(sourceName) → \(targetName). Download these languages in System Settings."
+        )
+
+      case .missing(.highFidelity):
+        String(
+          localized: "High fidelity is unavailable for \(sourceName) → \(targetName). Check Apple Intelligence or choose Low latency in Translation settings."
+        )
+      }
+    return ModelError(message: message)
   }
 
 }

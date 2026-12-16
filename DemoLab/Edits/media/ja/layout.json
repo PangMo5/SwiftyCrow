@@ -1,7 +1,7 @@
 {
   "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/ja/layout-final-02/capture-demo.mov",
   "cameraSHA256": "089724e72d8ff45c35efc6172791737cf3f9d6aaaa6413a607f9006e0e2db3d5",
-  "encoderVersion": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-libqrencode --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
+  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
   "exportVideo": {
     "avg_frame_rate": "30/1",
     "codec_name": "h264",
@@ -14,8 +14,8 @@
   "film": "layout",
   "hostClockEvidence": null,
   "movie": "DemoLab/Edits/media/ja/layout.mp4",
-  "movieSHA256": "1568dcc2d7a37f5e48b39d06bac7226f3498809c36df5fcfa019687cc26e5e2d",
-  "narrationCatalogSHA256": "3589cdb9011f3ceea1ab85aaf618dde2dbb86941c6a263ec9a53eb7d5b5846a3",
+  "movieSHA256": "1d5eefd4775365688dfb58e079148855d4d4edf189403a8ddec82339205146e1",
+  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
   "originalVideo": {
     "avg_frame_rate": "30/1",
     "codec_name": "hevc",
@@ -26,7 +26,7 @@
     "width": 1920
   },
   "poster": "DemoLab/Edits/media/ja/layout.jpg",
-  "posterSHA256": "09e234e6306de18970d945fdc5b912528008c0fe1a5af2e81587d5a9b6fbc663",
+  "posterSHA256": "f06b7bc6f1e294e67304c5507566978d6464e6973c0d3fa33a2c420f864edf67",
   "posterSeconds": 14,
   "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
   "presentationTimeline": "DemoLab/Edits/media/ja/layout.timeline.json",
@@ -53,7 +53,7 @@
   },
   "sourceLanguage": "zh-Hant",
   "subtitles": "DemoLab/Edits/media/ja/layout.ass",
-  "subtitlesSHA256": "125907bb1862d086fb87ba387337bf6a82a185865d34526a3b2c8de9e7004a74",
+  "subtitlesSHA256": "f6ffb0a181bca3f078da1a55f212854a25eedcd5b33e4410aa0a71f961cddd41",
   "translationLanguage": "ja-JP",
   "uiLanguage": "ja",
   "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",

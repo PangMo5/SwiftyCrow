@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SwiftyCrow: On-device screen translator for macOS</title>
-<meta name="description" content="SwiftyCrow translates any text on your Mac's screen fully on-device with Apple's Vision and Translation frameworks. No cloud, no keys, no quotas." />
+<title>SwiftyCrow for Mac · On-device screen translation</title>
+<meta name="description" content="Translate text in images, videos, and apps on your Mac with SwiftyCrow. Apple’s Vision and Translation frameworks process everything on your device. No API key or usage limit." />
 <meta name="theme-color" content="#000000" />
 <link rel="icon" type="image/png" href="./icon.png" />
 <link rel="stylesheet" href="./style.css" />
 <meta property="og:title" content="SwiftyCrow" />
-<meta property="og:description" content="On-device screen translator for macOS." />
+<meta property="og:description" content="Translate text on your screen using on-device models for macOS." />
 <meta property="og:image" content="./icon.png" />
 <meta property="og:type" content="website" />
 </head>
@@ -37,16 +37,16 @@
   <div class="wrap">
     <img class="hero-icon" src="./icon.png" alt="SwiftyCrow app icon" />
     <h1>SwiftyCrow</h1>
-    <p class="sub">Translate anything on your screen.<br />Entirely on your Mac.</p>
+    <p class="sub">Translate text on your screen.<br />Entirely on your Mac.</p>
     <div class="cta">
       <a class="btn btn-primary download-link" href="https://github.com/PangMo5/SwiftyCrow/releases/download/v__VERSION__/SwiftyCrow-__VERSION__.dmg">Download for macOS</a>
       <a class="btn btn-link" href="https://github.com/PangMo5/SwiftyCrow">View on GitHub&nbsp;&rsaquo;</a>
     </div>
     <div class="brew">
       <code id="brew-cmd">brew install --cask PangMo5/tap/swiftycrow</code>
-      <button data-copy-command="brew install --cask PangMo5/tap/swiftycrow" data-copied-label="Copied" data-copy-error="Could not copy. Select the command and copy it manually.">Copy</button>
+      <button type="button" aria-live="polite" data-copy-command="brew install --cask PangMo5/tap/swiftycrow" data-copied-label="Copied" data-copy-error="Couldn’t copy the command. Select it and copy it manually.">Copy</button>
     </div>
-    <p class="meta">Version <span id="version">__VERSION__</span> · Requires macOS 26 · Free &amp; open source</p>
+    <p class="meta">Version <span id="version">__VERSION__</span> · macOS 26 or later · Free and open source</p>
   </div>
 </section>
 
@@ -62,8 +62,8 @@
 <section id="capture">
   <div class="wrap">
     <p class="eyebrow">Capture</p>
-    <h2>Capture screen text and translate it.</h2>
-    <p class="sub" id="capture-description">Capture a region or a whole window. Read the translation, then copy the result as an image or text.</p>
+    <h2>Capture once. Keep the translation.</h2>
+    <p class="sub" id="capture-description">Capture an area or a window. Read the translation, then copy the image or just the text.</p>
     <figure class="feature-demo" id="demo-capture">
       <div class="demo-frame"><video data-film="capture" controls muted playsinline preload="none" aria-describedby="capture-description"></video></div>
     </figure>
@@ -71,17 +71,17 @@
       <div class="feature">
         <div class="ico">✂️</div>
         <h3>Region or window</h3>
-        <p>Drag to select any area, or press Space to highlight and click a whole window, like the macOS screenshot tool.</p>
+        <p>Drag to select an area. To capture a whole window, press Space and click the window, just like taking a macOS screenshot.</p>
       </div>
       <div class="feature">
         <div class="ico">🖼️</div>
         <h3>Image translation</h3>
-        <p>Read the translation in the captured image, with diagrams and instructions together.</p>
+        <p>Read the translated instructions alongside the diagrams in your capture.</p>
       </div>
       <div class="feature">
         <div class="ico">💾</div>
         <h3>Save or copy</h3>
-        <p>Save a PNG, copy the image, or copy just the original or translated text.</p>
+        <p>Save the translated image as a PNG, copy it, or copy just the original text or translation.</p>
       </div>
     </div>
   </div>
@@ -90,9 +90,9 @@
 <section id="live" class="section-gray">
   <div class="wrap">
     <p class="eyebrow">Live translation</p>
-    <h2>Translation that keeps up.</h2>
-    <p class="sub">Choose a region or window once. New text keeps translating while you click and scroll in the original app.</p>
-    <div class="demo-gallery" data-count="2" aria-label="Live translation videos" data-play-hint="Press play to watch">
+    <h2>Translate new text as it appears.</h2>
+    <p class="sub">Select an area or window once. SwiftyCrow translates new text as you click and scroll in the original app.</p>
+    <div class="demo-gallery" data-count="2" aria-label="Live translation videos" data-play-hint="Play video">
       <div class="demo-gallery-heading"><p class="eyebrow">Usage examples</p>
         <div class="demo-paging"><span class="demo-count" aria-live="polite">1 / 2</span>
           <button type="button" class="demo-prev" aria-label="Previous video">‹</button>
@@ -120,25 +120,25 @@
         </button>
         <button class="demo-tab" type="button" role="tab" id="tab-compare" aria-controls="demo-compare" aria-selected="false" tabindex="-1">
           <span class="demo-thumb"><img data-film-poster="compare" loading="lazy" alt="" /><span class="demo-duration" data-film-duration="compare"></span></span>
-          <span class="demo-tab-title">Read game dialogue beside the game</span>
+          <span class="demo-tab-title">Read game dialogue in a separate window</span>
         </button>
       </div>
     </div>
     <div class="features">
       <div class="feature">
         <div class="ico">🪟</div>
-        <h3>Snaps into place</h3>
-        <p>Pick a region or a window and the overlay lands right on it, translating live from the first frame. It remembers that spot, so a shortcut can bring it back later without re-selecting.</p>
+        <h3>Return to the same area</h3>
+        <p>Live translation starts in the area or window you select. Use a shortcut to show the last area again without dragging to select it.</p>
       </div>
       <div class="feature">
         <div class="ico">👆</div>
-        <h3>Stays out of the way</h3>
-        <p>Clicks and scrolling pass straight through to the app below. Move it by the top-left handle and resize from the edges. The LIVE badge pauses and resumes, and × closes it.</p>
+        <h3>Keep using the original app</h3>
+        <p>Click and scroll through the translation to use the original app. For a selected area, drag the top-left handle to move it or an edge to resize it. Click LIVE to pause or resume, or × to close.</p>
       </div>
       <div class="feature">
         <div class="ico">↔️</div>
-        <h3>In place or in a window</h3>
-        <p>Draw the translation over the source, or send it to a separate window while the overlay stays a thin frame.</p>
+        <h3>Over the original or in a separate window</h3>
+        <p>Read translations over the original text or in a separate window. With a separate window, only a thin border marks the source area.</p>
       </div>
     </div>
   </div>
@@ -147,26 +147,26 @@
 <section id="layout">
   <div class="wrap">
     <p class="eyebrow">Recognition</p>
-    <h2>It reads the way you do.</h2>
-    <p class="sub" id="layout-description">Recognition follows the page's structure, so even busy and vertical layouts come out right.</p>
+    <h2>Read complex pages in order.</h2>
+    <p class="sub" id="layout-description">SwiftyCrow uses the layout to tell headings, paragraphs, and captions apart, even on pages with vertical text.</p>
     <figure class="feature-demo" id="demo-layout">
       <div class="demo-frame"><video data-film="layout" controls muted playsinline preload="none" aria-describedby="layout-description"></video></div>
     </figure>
     <div class="features">
       <div class="feature">
         <div class="ico">📑</div>
-        <h3>Reads in order</h3>
-        <p>Groups text into reading-order paragraphs, so comics and multi-column pages don't get scrambled.</p>
+        <h3>Paragraph order</h3>
+        <p>Read comics and multi-column pages in sequence. SwiftyCrow groups related lines into paragraphs.</p>
       </div>
       <div class="feature">
         <div class="ico">↕️</div>
-        <h3>Vertical, in place</h3>
-        <p>Recognizes vertical Japanese and Chinese in reading order and places the translation over the source.</p>
+        <h3>Vertical text</h3>
+        <p>SwiftyCrow reads vertical Japanese and Chinese text in column order and places the translation over the original.</p>
       </div>
       <div class="feature">
         <div class="ico">🔎</div>
-        <h3>Clean on busy pages</h3>
-        <p>Separates ruby (furigana) from the body text it annotates and handles dense layouts without jumbling lines.</p>
+        <h3>Keep small annotations separate</h3>
+        <p>SwiftyCrow distinguishes small pronunciation guides, such as Japanese furigana, from the main text and keeps closely spaced lines separate.</p>
       </div>
     </div>
   </div>
@@ -174,19 +174,19 @@
 
 <section id="privacy" class="section-gray">
   <div class="wrap">
-    <p class="eyebrow">Private by design</p>
-    <h2>No cloud. No keys. No quotas.</h2>
-    <p class="sub">Recognition and translation run on-device with Apple's Vision and Translation frameworks. Nothing leaves your Mac.</p>
+    <p class="eyebrow">Your screen stays private</p>
+    <h2>Translate as much as you like, right on your Mac.</h2>
+    <p class="sub">SwiftyCrow uses Apple’s Vision and Translation frameworks on your Mac. Your captures and text stay on your device. You don’t need an API key.</p>
     <div class="features features-two">
       <div class="feature">
         <div class="ico">🔒</div>
-        <h3>Fully on-device</h3>
-        <p>Powered by Apple's on-device models. Works offline, with nothing sent to a server.</p>
+        <h3>Works offline</h3>
+        <p>Once the models you need are installed, you can translate without an internet connection.</p>
       </div>
       <div class="feature">
         <div class="ico">🌐</div>
-        <h3>Your Mac's languages</h3>
-        <p>Choose from the languages supported by macOS and download the models you need. Set the source to Auto to detect it per line.</p>
+        <h3>Supported languages</h3>
+        <p>Choose a language supported by macOS. With Auto (detect), SwiftyCrow identifies the language of each line, even on a multilingual page.</p>
       </div>
 </div>
   </div>
@@ -196,8 +196,8 @@
 
 <section class="section-dark" id="download">
   <div class="wrap">
-    <h2>Get SwiftyCrow.</h2>
-    <p class="sub">Free, open source, and lives in your menu bar.</p>
+    <h2>Download SwiftyCrow.</h2>
+    <p class="sub">Free and open source. Start translating from the menu bar.</p>
     <div class="cta">
       <a class="btn btn-primary download-link" href="https://github.com/PangMo5/SwiftyCrow/releases/download/v__VERSION__/SwiftyCrow-__VERSION__.dmg">Download for macOS</a>
       <a class="btn btn-link" href="./releases.html">Release notes&nbsp;&rsaquo;</a>
@@ -205,7 +205,7 @@
     </div>
     <div class="brew">
       <code id="brew-cmd-2">brew install --cask PangMo5/tap/swiftycrow</code>
-      <button data-copy-command="brew install --cask PangMo5/tap/swiftycrow" data-copied-label="Copied" data-copy-error="Could not copy. Select the command and copy it manually.">Copy</button>
+      <button type="button" aria-live="polite" data-copy-command="brew install --cask PangMo5/tap/swiftycrow" data-copied-label="Copied" data-copy-error="Couldn’t copy the command. Select it and copy it manually.">Copy</button>
     </div>
   </div>
 </section>

@@ -7,31 +7,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwiftyCrow captures the selected screen region to recognize and translate text."
+            "value": "SwiftyCrow captures the area or window you select to recognize and translate its text."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "선택한 화면 영역의 글자를 읽고 번역하기 위해 캡처해요."
+            "value": "선택한 영역이나 창을 캡처해 화면 속 글자를 읽고 번역해요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "選択した画面の範囲をキャプチャして、文字を読み取り翻訳します。"
+            "value": "選択した範囲やウインドウをキャプチャして、文字を読み取り、翻訳します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwiftyCrow 会截取所选屏幕区域，以识别并翻译文字。"
+            "value": "SwiftyCrow 会截取你选择的区域或窗口，以识别并翻译其中的文字。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "SwiftyCrow 會擷取所選螢幕區域，以辨識並翻譯文字。"
+            "value": "SwiftyCrow 會擷取你選取的範圍或視窗，辨識並翻譯其中的文字。"
           }
         }
       }

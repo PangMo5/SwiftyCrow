@@ -146,14 +146,14 @@ h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 600; line-height: 1.07; let
 /* Code pill */
 .brew {
   margin: 22px auto 0; max-width: 520px;
-  display: flex; align-items: center; gap: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
   background: var(--pill-bg); border-radius: 12px; padding: 12px 16px;
   font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px;
   color: var(--text); letter-spacing: 0;
 }
 .section-dark .brew { background: rgba(255,255,255,0.08); color: #f5f5f7; }
-.brew code { flex: 1; text-align: left; overflow-x: auto; white-space: nowrap; }
-.brew button { border: 0; background: transparent; color: var(--blue); cursor: pointer; font-size: 13px; font-family: inherit; padding: 2px 4px; }
+.brew code { flex: 1 1 16ch; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.brew button { margin-left: auto; border: 0; background: transparent; color: var(--blue); cursor: pointer; font-size: 13px; font-family: inherit; padding: 2px 4px; }
 .section-dark .brew button { color: #2997ff; }
 
 /* Footer */

@@ -1,12 +1,10 @@
 # SwiftyCrow Localization and UX Writing
 
-English-only guidance for agents and contributors. This is not a localized user guide.
-
-SwiftyCrow keeps one product model across languages, but it does not translate
-English word for word. Each locale should make the next action obvious while
-preserving the app's core concepts: a capture is a snapshot of a selected area,
-live translation follows changes in that area, and the translated text remains
-distinct from the original source text.
+This guide is for contributors. Keep the meaning and available actions
+consistent across languages. Choose wording that sounds natural in each
+locale. A capture translates a snapshot of an area or window. Live translation
+updates the translation when text in the selection changes. Always distinguish
+the original text from the translation.
 
 ## Supported locales
 
@@ -37,16 +35,21 @@ this locale. Add `zh-HK` separately if SwiftyCrow supports Hong Kong later.
 | Concept | `en` | `ko` | `ja` | `zh-Hans` | `zh-Hant` |
 | --- | --- | --- | --- | --- | --- |
 | Capture | Capture | 캡처 | キャプチャ | 截图 | 擷取 |
-| Capture Region | Capture Region | 영역 캡처 | 範囲をキャプチャ | 截取区域 | 擷取區域 |
-| Live translation | Live Translation | 실시간 번역 | ライブ翻訳 | 实时翻译 | 即時翻譯 |
-| Original text | Original Text | 원문 | 原文 | 原文 | 原文 |
+| Capture region | Capture region | 영역 캡처 | 範囲をキャプチャ | 截取区域 | 擷取區域 |
+| Capture translation | Capture translation | 캡처 번역 | キャプチャ翻訳 | 截图翻译 | 擷取翻譯 |
+| Live translation | Live translation | 실시간 번역 | ライブ翻訳 | 实时翻译 | 即時翻譯 |
+| Original text | Original text | 원문 | 原文 | 原文 | 原文 |
 | Translated text | Translation | 번역문 | 訳文 | 译文 | 譯文 |
-| In-place display | Over the Original | 원문 위에 표시 | 原文に重ねて表示 | 在原文上显示 | 顯示在原文上 |
-| Separate window | Separate Window | 별도 창 | 別のウインドウ | 独立窗口 | 獨立視窗 |
-| Fit image | Fit Image | 창에 맞추기 | ウインドウに合わせる | 适合窗口 | 配合視窗 |
-| Language model | Language Model | 언어 모델 | 言語モデル | 语言模型 | 語言模型 |
-| Source language | Source Language | 원문 언어 | 原文の言語 | 源语言 | 原文語言 |
-| Target language | Translation Language | 번역 언어 | 翻訳先の言語 | 目标语言 | 翻譯語言 |
+| In-place display | Over the original | 원문 위에 표시 | 原文に重ねて表示 | 在原文上显示 | 顯示在原文上 |
+| Separate window | Separate window | 별도 창 | 別のウインドウ | 独立窗口 | 獨立視窗 |
+| Fit image | Fit image | 창에 맞추기 | ウインドウに合わせる | 适合窗口 | 配合視窗 |
+| Language model | Language model | 언어 모델 | 言語モデル | 语言模型 | 語言模型 |
+| Source language | Source language | 원문 언어 | 原文の言語 | 源语言 | 原文語言 |
+| Target language | Target language | 번역 언어 | 翻訳先の言語 | 目标语言 | 翻譯語言 |
+| Translation mode | Translation mode | 번역 방식 | 翻訳方式 | 翻译模式 | 翻譯模式 |
+| Low latency | Low latency | 빠르게 | 速度優先 | 快速 | 快速 |
+| High fidelity | High fidelity | 자연스럽게 | 品質優先 | 高质量 | 高品質 |
+| Quick Setup | Quick Setup | 빠른 시작 | クイック設定 | 快速设置 | 快速設定 |
 | Settings | Settings | 설정 | 設定 | 设置 | 設定 |
 | Keyboard shortcut | Shortcut | 단축키 | ショートカット | 快捷键 | 快速鍵 |
 
@@ -159,9 +162,10 @@ The same terminology and writing rules apply outside the app.
   Shared helpers pass `LocalizedStringResource`; saved fixture data resolves
   complete strings in the language selected for that recording. Captured sample
   text stays in its declared source language, independently of the app UI locale.
-- Film captions, titles and human input share `DemoLab/Localization/Films.json`.
-  Generate input assertions from those same values. Prefer stable accessibility
-  identifiers over translated labels, which may legitimately be identical.
+- Set film titles and descriptions in `DemoLab/Localization/Films.json`.
+  Edit chapter titles and on-screen captions in `DemoLab/Localization/Narration.json`,
+  then re-export each affected movie and verify the review bundle. Prefer stable
+  accessibility identifiers when more than one control has the same label.
 - Record and validate each app language. Translated subtitles over English UI
   do not establish that a localized app was exercised.
 - Inspect appearance, scrolling, zoom, resizing, and dismissal transitions in

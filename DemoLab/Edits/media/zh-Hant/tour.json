@@ -1,7 +1,7 @@
 {
   "cameraOriginal": "DerivedData/QA/tart-share/locale-output-2.10/zh-Hant/tour-final-01/capture-demo.mov",
   "cameraSHA256": "49976e78983ff87bcf34dbc44d1bd19ab17a628da7ca5931b604632b5b96268c",
-  "encoderVersion": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.1.1.101)\nconfiguration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/9.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-libqrencode --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.101 / 61.  1.101\nlibavcodec     63.  1.101 / 63.  1.101\nlibavformat    63.  1.101 / 63.  1.101\nlibavdevice    63.  1.101 / 63.  1.101\nlibavfilter    12.  1.101 / 12.  1.101\nlibswscale     10.  1.101 / 10.  1.101\nlibswresample   7.  1.101 /  7.  1.101\n\nExiting with exit code 0\n",
+  "encoderVersion": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --disable-doc --disable-debug --disable-ffplay --disable-ffprobe --disable-network --disable-autodetect --disable-everything --enable-gpl --enable-libx264 --enable-libass --enable-zlib --enable-pthreads --enable-encoder='libx264,wrapped_avframe' --enable-decoder='hevc,h264,png' --enable-parser='hevc,h264' --enable-demuxer='mov,ass' --enable-muxer='mp4,mov,null' --enable-protocol=file --enable-filter='ass,format,scale,null,color,fps,buffer,buffersink' --enable-bsf='extract_extradata,h264_mp4toannexb' --disable-indevs --disable-outdevs\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
   "exportVideo": {
     "avg_frame_rate": "30/1",
     "codec_name": "h264",
@@ -14,8 +14,8 @@
   "film": "tour",
   "hostClockEvidence": null,
   "movie": "DemoLab/Edits/media/zh-Hant/tour.mp4",
-  "movieSHA256": "87abffc13b67d59c372fef2d58b00056ae124a1938b499cd27b39b0118cec54e",
-  "narrationCatalogSHA256": "3589cdb9011f3ceea1ab85aaf618dde2dbb86941c6a263ec9a53eb7d5b5846a3",
+  "movieSHA256": "b4d2f95d7426f300f7491145ae0c7b7ed9be211a5ab193f590f9914107581503",
+  "narrationCatalogSHA256": "df888ec426250eee92941e8a760e8eaecc20ea278d1dbbc332db8a2e82a4d970",
   "originalVideo": {
     "avg_frame_rate": "30/1",
     "codec_name": "hevc",
@@ -26,7 +26,7 @@
     "width": 1920
   },
   "poster": "DemoLab/Edits/media/zh-Hant/tour.jpg",
-  "posterSHA256": "3cec882920e89a6e150d402481b56981f62bbacbef9c28e25900704f27b5e669",
+  "posterSHA256": "b3b8e7bd9163fbb4dcf4350a40378b9e1e6bd64baa8586acd2e5522ae156cb78",
   "posterSeconds": 10,
   "presentation": "Localized chapter, stage captions, and actual recorded input chords burned over the complete camera take; no cuts, speed changes, or replacement app pixels.",
   "presentationTimeline": "DemoLab/Edits/media/zh-Hant/tour.timeline.json",
@@ -53,7 +53,7 @@
   },
   "sourceLanguage": "en-US",
   "subtitles": "DemoLab/Edits/media/zh-Hant/tour.ass",
-  "subtitlesSHA256": "5c9ce23ee9a96de14d6316c029b4a9f1d72f3f61329f8fabc102a69ea3198eff",
+  "subtitlesSHA256": "84d861b86127013a028e7674669699f9335deebcf2140430dc0fda7c2183ef36",
   "translationLanguage": "zh-Hant",
   "uiLanguage": "zh-Hant",
   "visualReviewEvidence": "DemoLab/Edits/page-language-2.10-review.md",

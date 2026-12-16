@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import AppKit
+import Sharing
 import SwiftUI
 
 // MARK: - Open Language Settings
@@ -65,6 +66,9 @@ struct TranslationModelHint: View {
 /// Shared by failure banners and the overlay popover. An old preference to
 /// dismiss setup advice must never suppress an active failure's recovery action.
 struct TranslationFailureDetails: View {
+
+  // MARK: Internal
+
   var message: String? = nil
 
   var body: some View {
@@ -76,10 +80,31 @@ struct TranslationFailureDetails: View {
         "Add the required language model in System Settings → General → Language & Region → Translation Languages, then capture again."))
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
-      Button("Open Settings", action: openLanguageSettings)
+      TranslationSettingsButton()
         .controlSize(.small)
     }
   }
+
+}
+
+// MARK: - TranslationSettingsButton
+
+struct TranslationSettingsButton: View {
+  var body: some View {
+    switch settings.translation.strategy {
+    case .lowLatency:
+      Button("Open Language & Region…", action: openLanguageSettings)
+
+    case .highFidelity:
+      Button("Open Settings") {
+        NotificationCenter.default.post(name: .openSettingsWindow, object: SettingsPane.translation)
+      }
+    }
+  }
+
+  // MARK: Private
+
+  @Shared(.settings) private var settings
 }
 
 // MARK: - CaptureStatusNote

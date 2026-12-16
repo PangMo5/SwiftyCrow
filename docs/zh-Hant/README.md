@@ -12,50 +12,50 @@ SPDX-License-Identifier: MPL-2.0 OR AGPL-3.0-only
 
 [![最新版本](https://img.shields.io/github/v/release/PangMo5/SwiftyCrow?sort=semver)](https://github.com/PangMo5/SwiftyCrow/releases/latest) [![下載](https://img.shields.io/github/downloads/PangMo5/SwiftyCrow/total)](https://github.com/PangMo5/SwiftyCrow/releases) ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-blue) [![授權條款：AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](../../LICENSE)
 
-一款完全在本機處理的 macOS 螢幕翻譯 App。
+直接在 Mac 上辨識和翻譯螢幕文字的 App。
 
-SwiftyCrow 能辨識並翻譯所選螢幕區域或視窗中的文字。擷取靜態圖片，閱讀並運用譯文；也可以使用即時翻譯，持續閱讀不斷變化的內容。辨識與翻譯使用 Mac 上的語言模型，不需要雲端 API 或帳號。
+選取螢幕上的範圍或視窗，就能翻譯其中的文字。使用擷取翻譯來儲存或複製結果，或開啟即時翻譯，閱讀不斷更新的內容。SwiftyCrow 直接在 Mac 上辨識和翻譯文字，不需要帳號或雲端 API。
 
 <a id="see-swiftycrow-in-action"></a>
-## 看看 SwiftyCrow 如何使用
+## SwiftyCrow 使用範例
 
-[![觀看完整閱讀流程](../../DemoLab/Edits/media/zh-Hant/tour.jpg)](https://swiftycrow.pangmo5.dev/zh-Hant/#demo-tour)
+[![觀看如何翻譯圖片中的文字並將譯文貼到筆記裡](../../DemoLab/Edits/media/zh-Hant/tour.jpg)](https://swiftycrow.pangmo5.dev/zh-Hant/#demo-tour)
 
-概覽影片展示如何擷取螢幕文字、翻譯並將結果複製到筆記中。下方的功能影片分別示範圖片複製、即時更新、獨立翻譯視窗和直排文字辨識。
+看看如何擷取旅遊指南中的文字，再將譯文貼到筆記裡。下方影片也會示範如何複製翻譯後的影像、即時翻譯字幕、在獨立視窗閱讀遊戲對白，以及翻譯直排文字。
 
 <a id="why-swiftycrow"></a>
-## 為什麼選擇 SwiftyCrow？
+## 什麼時候適合使用 SwiftyCrow？
 
-網頁、圖片或 App 中的文字並不總能方便地選取和複製。SwiftyCrow 從螢幕讀取文字，讓你在查看原 App 的同時翻譯。
+圖片裡的文字、影片字幕或 App 中的部分內容，常常無法直接選取和複製。SwiftyCrow 直接讀取螢幕上的文字，讓你在原來的 App 裡就能閱讀譯文。
 
-- **從螢幕翻譯：** 直接選取相關區域，無須先儲存檔案或將文字移入其他 App。
-- **選擇合適的模式：** 用擷取翻譯一次螢幕內容，或用即時翻譯持續閱讀變化的文字。
-- **運用翻譯結果：** 儲存或複製翻譯後的圖片，也可以只複製原文或譯文。
+- **直接翻譯螢幕文字** 選取要翻譯的範圍即可，不必先儲存檔案或將文字複製到其他 App。
+- **依需求選擇** 翻譯目前的畫面時用擷取翻譯。想閱讀不斷更新的內容，就用即時翻譯。
+- **儲存與複製** 可以儲存或複製翻譯後的影像，也可以只複製原文或譯文。
 
 <a id="features"></a>
 ## 主要功能
 
 <a id="capture-and-reuse"></a>
-### 擷取後用於自己的工作
+### 擷取翻譯
 
 <a href="https://swiftycrow.pangmo5.dev/zh-Hant/#demo-capture"><img align="right" src="../../DemoLab/Edits/media/zh-Hant/capture.jpg" width="160" alt="" /></a>
 
-- **區域或視窗：** 拖曳選取螢幕區域，或按**空白鍵**反白並選取整個視窗。
-- **擷取圖片翻譯：** 在獨立的結果視窗中閱讀譯文，同時保留圖片及其版面。
-- **縮放與符合視窗：** 放大圖片，或使其符合結果視窗大小。100% 時，一個擷取像素對應一個螢幕像素。
-- **儲存與複製：** 儲存為 PNG、複製翻譯後的圖片，或將辨識的原文和譯文複製為文字。不論如何縮放或平移，圖片輸出均維持完整擷取畫面的原始解析度。
+- **選取範圍或視窗** 拖移選取範圍。若要擷取整個視窗，請先按下**空白鍵**，再點按視窗。
+- **在擷取畫面中閱讀** 擷取視窗會依原圖的版面顯示譯文。
+- **縮放與配合視窗** 可以放大查看小字，也可以讓整張影像配合視窗大小。縮放比例為 100% 時，一個影像像素對應一個螢幕像素。
+- **儲存與複製** 將翻譯後的影像儲存為 PNG，或複製影像、原文或譯文。即使放大或移動影像，儲存和複製的仍是原始解析度的完整影像。
 
 <br clear="right" />
 
 <a id="follow-changing-content"></a>
-### 跟隨畫面變化繼續閱讀
+### 即時翻譯
 
 <a href="https://swiftycrow.pangmo5.dev/zh-Hant/#demo-live"><img align="right" src="../../DemoLab/Edits/media/zh-Hant/live.jpg" width="160" alt="" /></a>
 
-- **持續翻譯：** 選定一次區域或視窗，其中的文字變化時就會重新辨識並翻譯。
-- **操作原 App：** 內容區域的點選和捲動會直接傳遞給下方的 App。
-- **暫停與繼續：** 使用 **即時** 按鈕暫停或繼續翻譯，使用 **×** 關閉浮動翻譯。
-- **記住所選區域：** 無須重新選取，即可顯示或隱藏上次區域的翻譯。隱藏時會停止擷取和翻譯；再次遇到相同文字時可重用先前的譯文。
+- **自動更新譯文** 只要選取一次範圍或視窗，新出現的文字也會自動翻譯。
+- **繼續操作原來的 App** 在譯文上點按或捲動，仍然可以操作原來的 App。
+- **暫停與繼續** 點按「**即時**」即可暫停或繼續翻譯。點按 **×** 即可關閉。
+- **回到上次選取的範圍** 隱藏譯文後，擷取和翻譯都會停止。再次顯示時不必重新選取範圍。遇到相同文字時，SwiftyCrow 可以沿用先前的譯文。
 
 <br clear="right" />
 
@@ -64,8 +64,8 @@ SwiftyCrow 能辨識並翻譯所選螢幕區域或視窗中的文字。擷取靜
 
 <a href="https://swiftycrow.pangmo5.dev/zh-Hant/#demo-compare"><img align="right" src="../../DemoLab/Edits/media/zh-Hant/compare.jpg" width="160" alt="" /></a>
 
-- **顯示方式：** 在原文上方顯示翻譯，或在旁邊的獨立視窗中閱讀。
-- **獨立翻譯視窗：** 在原 App 旁閱讀譯文，不遮擋其內容。文字變化時，同一個翻譯視窗會隨之更新。
+- **選擇顯示位置** 可以將譯文顯示在原文上，也可以在獨立視窗中閱讀。
+- **對照原文閱讀** 把翻譯視窗放在原來的 App 旁邊，就不會遮住原文。新的譯文也會出現在同一個視窗。
 
 <br clear="right" />
 
@@ -75,48 +75,48 @@ SwiftyCrow 能辨識並翻譯所選螢幕區域或視窗中的文字。擷取靜
 <a href="https://swiftycrow.pangmo5.dev/zh-Hant/#demo-layout"><img align="right" src="../../DemoLab/Edits/media/zh-Hant/layout.jpg" width="160" alt="" /></a>
 
 - **閱讀順序：** 依閱讀順序辨識直排日文、中文和多欄文字。
-- **文件結構：** 辨識擷取頁面中的標題、內文、圖片說明和側欄文字。
-- **原文文字：** 直接複製辨識出的文字，用於筆記或其他用途，無須手動抄寫。
+- **頁面結構** 分辨標題、內文、圖片說明和側欄文字。
+- **複製原文** 將辨識出的文字直接複製到筆記裡，不必逐字輸入。
 
 <br clear="right" />
 
 <a id="languages-and-translation"></a>
 ### 語言與翻譯
 
-- **Mac 支援的語言：** 可選擇 macOS 支援的原文語言與翻譯語言。翻譯前請下載所需模型。將原文語言設為**自動偵測**，即可逐行辨識混合語言的內容。
-- **兩種翻譯方式：** 選擇**快速**以速度優先，或在執行 macOS 26.4 以上版本的支援裝置上選擇**高品質**，使用 Apple Intelligence。
+- **選擇語言** 從 macOS 支援的語言中選擇原文語言和翻譯語言，再下載所需的模型。若畫面中有多種語言，可將原文語言設為「**自動偵測**」，逐行辨識語言。
+- **選擇翻譯模式** 想快點看到譯文，可以選擇「**快速**」。如果 Mac 使用 macOS 26.4 或以上版本且已啟用 Apple Intelligence，也可以選擇「**高品質**」，讓譯文更自然。
 
 <a id="interface-and-settings"></a>
 ### 介面與設定
 
-- **選單列控制：** 從選單列啟動擷取或即時翻譯，並在設定中配置快速鍵。
-- **啟動與更新：** 設定登入時啟動，以及自動檢查更新。
-- **設定檔：** App 內設定與 TOML 設定檔保持同步。
+- **選單列** 從選單列啟動擷取翻譯或即時翻譯。你可以在設定中分別指定快速鍵。
+- **啟動與更新** 可以設定是否在登入時啟動，並選擇自動檢查更新的頻率。
+- **設定檔** 在 App 中更改的設定會儲存到 TOML 檔案。直接編輯檔案也會更新 App 中的設定。
 
 <a id="install"></a>
 ## 安裝
 
 需要 **macOS 26 或以上版本**。
 
-**Homebrew**（建議）：
+**使用 Homebrew 安裝**（建議）
 
 ```sh
 brew install --cask PangMo5/tap/swiftycrow
 ```
 
-**直接下載：** 從[發布頁面](https://github.com/PangMo5/SwiftyCrow/releases/latest)取得最新的 `.dmg`，開啟後將 App 拖到「應用程式」檔案夾。每個版本也提供對應原始碼封存檔的連結。
+**直接下載** 從[發布頁面](https://github.com/PangMo5/SwiftyCrow/releases/latest)下載並打開最新的 `.dmg` 檔案，再將 SwiftyCrow 拖到「應用程式」檔案夾。每個版本都附有對應的原始碼下載連結。
 
-首次啟動時，快速設定會引導你允許螢幕錄製、下載語言並完成首次擷取。開啟系統設定前會儲存目前步驟和所選語言，因此即使 macOS 結束並重新開啟 App，也能繼續設定。還可在設定 → 一般 → 權限中查看目前狀態。
+第一次開啟 App 時，「快速設定」會引導你允許螢幕錄製、下載語言，並完成第一次擷取。開啟「系統設定」前，SwiftyCrow 會儲存目前進度和選取的語言。即使 App 重新啟動，也能接著設定。你可以在「設定」→「一般」→「權限」檢查螢幕錄製權限。
 
 <a id="usage"></a>
 ## 使用方式
 
-1. 在設定（`⌘,`）中選擇**原文語言**與**翻譯語言**。
-2. **擷取區域：** 從彈出面板或快速鍵啟動**擷取翻譯**，然後拖曳文字範圍。也可按**空白鍵**反白並點選整個視窗。拖曳預覽的標題區域可移動視窗。使用 `⌘+` / `⌘−` 縮放，點選百分比或按 `⌘0` 符合視窗大小；100% 表示一個圖片像素對應一個螢幕像素。預覽支援 `⌘S` 儲存、`⌘C` 複製圖片、`⌘O` 複製原文、`⌘T` 複製譯文，以及 `Esc` 關閉。儲存和複製始終包含原始解析度的完整圖片，與縮放或平移無關。
-3. **使用即時翻譯：** 點選**即時翻譯**按鈕選取區域或視窗，再次點選可選取新區域。旁邊的**顯示浮動翻譯**開關控制所選區域的顯示和隱藏；選取區域前處於停用狀態。使用浮動翻譯中的 **即時** 暫停或繼續，使用 `⌘C` 複製完整譯文，使用 **×** 關閉。
-4. **顯示或隱藏翻譯：** **顯示浮動翻譯**開關控制所選區域的翻譯。隱藏時停止擷取和翻譯，再次顯示時在同一區域繼續。
+1. 開啟「設定」（`⌘,`）→「語言」，選擇**原文語言**與**翻譯語言**。
+2. 在選單列選擇「**擷取翻譯**」或使用快速鍵。拖移選取文字，或按下**空白鍵**後點按視窗。拖移標題列可移動預覽視窗。按 `⌘+` 和 `⌘−` 縮放，點按百分比或按 `⌘0` 讓影像配合視窗大小。按 `⌘S` 儲存、`⌘C` 複製影像、`⌘O` 複製原文、`⌘T` 複製譯文、`Esc` 關閉。儲存或複製影像時，會保留完整畫面和原始解析度。
+3. 點按「**即時翻譯**」，選取範圍或視窗。再點按一次即可重新選取。點按「**即時**」暫停或繼續翻譯，按 `⌘C` 複製全部譯文，點按 **×** 關閉。
+4. 選取範圍後，即可使用「即時翻譯」旁的「**顯示譯文**」開關。關閉後會停止擷取和翻譯，再次開啟時會在同一範圍繼續翻譯。
 
-全新安裝預設使用 ⇧⌘1 擷取、⇧⌘2 選取即時翻譯區域。可在快速設定中設定這些快捷鍵，或在設定 → 快捷鍵中修改所有擷取、覆蓋層及儲存/複製快捷鍵。
+初次安裝後，按 ⇧⌘1 啟動擷取翻譯，按 ⇧⌘2 選取即時翻譯範圍。可以在「快速設定」中更改這兩組快速鍵。若要更改儲存、複製等其他快速鍵，請前往「設定」→「快速鍵」。
 
 <a id="troubleshooting"></a>
 ## 疑難排解
@@ -124,25 +124,25 @@ brew install --cask PangMo5/tap/swiftycrow
 <a id="unable-to-translate-or-a-missing-model-hint"></a>
 ### 翻譯失敗或提示缺少模型
 
-SwiftyCrow 使用 Apple 的裝置端翻譯框架。出現**「無法翻譯」**訊息時，請開啟詳情，確認所選模式是否需要下載語言，或 High Fidelity 是否需要 Apple Intelligence 準備就緒。
+如果看到「**無法翻譯**」，請查看詳細資訊。選擇「**快速**」時，確認是否已下載所需語言。選擇「**高品質**」時，確認 Apple Intelligence 是否已就緒。
 
-**安裝翻譯模型：**
+**下載「快速」模式所需的語言**
 
 1. 開啟**系統設定** → **一般** → **語言與地區**。
-2. 向下捲動並選擇**翻譯語言…**。
-3. 為原文語言與翻譯語言**分別**點按**下載**。使用**自動偵測**時，請安裝擷取內容中可能出現的所有語言。
+2. 向下捲動，選擇「**翻譯語言⋯**」。
+3. 點按原文語言與翻譯語言旁邊的「**下載**」。使用「**自動偵測**」時，請下載螢幕上可能出現的所有原文語言。
 4. 重新啟動 SwiftyCrow 後再試。
 
-**開啟設定**操作可在擷取結果、即時覆蓋視窗的警告彈出視窗與選單列中使用。點選即時覆蓋視窗的警告符號可查看訊息與處理步驟。模型由 macOS 管理並儲存在本機；可在語言設定面板中移除不使用的下載。
+在擷取視窗或選單列查看錯誤訊息。即時翻譯時，點按警告圖像即可查看詳細內容。點按「**開啟語言與地區設定**」可以在 Mac 的「翻譯語言」中下載所需語言或移除不再使用的語言。點按「**開啟設定**」則可更改 SwiftyCrow 的翻譯模式。
 
 詳細資訊請參閱 [docs/LANGUAGE_MODELS.md](LANGUAGE_MODELS.md)。
 
 <a id="configuration"></a>
 ## 設定
 
-設定儲存在 `~/.config/SwiftyCrow/config.toml`，依 App 的設定頁分為 `[languages]`、`[overlay]`、`[shortcuts]`、`[translation]` 和 `[updates]` 資料表。App 內的修改與手動編輯檔案的變更會保持同步。
+設定儲存在 `~/.config/SwiftyCrow/config.toml` 中。`[languages]`、`[overlay]`、`[shortcuts]`、`[translation]` 和 `[updates]` 這幾個資料表對應 App 中的設定項目。不論在 App 中更改設定或直接編輯檔案，變更都會同步到另一邊。
 
-所有鍵、預設值與快速鍵語法請查看 [docs/CONFIGURATION.md](CONFIGURATION.md)。
+如需完整的設定項目、預設值和快速鍵寫法，請參閱[設定指南](CONFIGURATION.md)。
 
 <a id="development"></a>
 ## 開發
@@ -166,16 +166,16 @@ mise run test              # runs the app tests through SwiftPM
 open Package.swift         # opens the package in Xcode
 ```
 
-`.xcode-version` 選擇 Xcode 27.2。mise 為此專案設定對應的 `DEVELOPER_DIR`，不會更改整台機器的 Xcode 選擇。無法啟用 mise shell 整合時，請使用 `mise exec -- swift ...`。SDK 依所選 Xcode 而定，App 支援的最低 macOS 版本仍為 26.0。
+專案使用 `.xcode-version` 指定的 Xcode 27.2。mise 只為這個專案設定 `DEVELOPER_DIR`，不會更改系統預設的 Xcode。若 shell 未自動啟用 mise，請使用 `mise exec -- swift ...`。建置時使用所選 Xcode 隨附的 SDK，App 最低支援 macOS 26.0。
 
 執行 `mise run format` 套用 Airbnb 樣式，執行 `mise run format:check` 進行檢查。上游設定的修訂版本記錄於 `.swiftformat`。
 
 <a id="version-control"></a>
 ### 版本控制
 
-在與 Git 共用工作目錄的儲存庫中使用 `jj`。現有 Git 歷史與 GitHub 遠端儲存庫仍可使用。對於新複製的儲存庫，先執行一次 `jj git init --colocate`，再執行 `jj bookmark track main@origin`。使用 `jj status` 與 `jj diff` 查看變更，使用 `jj new -m "description"` 開始新工作，工作書籤名稱使用 `pangmo5/` 前綴。使用 `jj git fetch` 更新遠端資訊。
+在同一個工作目錄中搭配使用 Git 和 `jj`，保留既有的 Git 歷程與 GitHub 遠端儲存庫設定。複製儲存庫後，先執行一次 `jj git init --colocate`，再執行 `jj bookmark track main@origin`。用 `jj status` 和 `jj diff` 查看變更，用 `jj new -m "description"` 開始新工作。工作書籤的名稱以 `pangmo5/` 開頭。用 `jj git fetch` 取得遠端更新。
 
-Debug 建置使用 Apple Development 簽章。請將 `SWIFTYCROW_DEVELOPMENT_IDENTITY` 設為開發憑證的名稱或指紋。一致的簽章與獨立的 Debug bundle ID 可在重新建置後保留螢幕錄製授權。將這些值寫入 shell 設定或本機 `.mise.local.toml`：
+Debug 版本使用 Apple Development 憑證簽署。將 `SWIFTYCROW_DEVELOPMENT_IDENTITY` 設為憑證名稱或指紋。為 Debug 版本使用獨立的套件識別碼，並維持相同的簽署身分，有助於在重新建置後保留螢幕錄製權限。請將設定儲存到 shell 設定檔或本機的 `.mise.local.toml` 檔案。
 
 ```toml
 [env]
@@ -184,14 +184,14 @@ SWIFTYCROW_DEVELOPMENT_IDENTITY = "Apple Development: YOUR_NAME (CERTIFICATE_ID)
 # SWIFTYCROW_DISTRIBUTION_IDENTITY = "Developer ID Application: YOUR_NAME (TEAM_ID)"
 ```
 
-`App/Info.plist` 包含官方更新來源的公開驗證金鑰。分支版本需要自己的更新來源與相符的公開金鑰；設定 `SWIFTYCROW_SPARKLE_PUBLIC_ED_KEY` 可在封裝 App 時替換金鑰。私密簽章金鑰保存在儲存庫之外。
+`App/Info.plist` 中的公開金鑰用來驗證官方更新。若你維護自己的分支版本，請使用獨立的更新來源，並在封裝 App 時將 `SWIFTYCROW_SPARKLE_PUBLIC_ED_KEY` 設為對應的公開金鑰。簽署用的私密金鑰應存放在儲存庫之外。
 
-`VERSION` 是 App 與網站版本的統一來源。`mise run build release` 建置使用 Developer ID 簽章的 arm64/x86_64 通用 App。Debug 與 Release App 分別輸出至 `DerivedData/Build/Products/Debug` 和 `DerivedData/Build/Products/Release`。
+App 和網站都從 `VERSION` 讀取版本號。執行 `mise run build release` 可建置支援 arm64 和 x86_64、以 Developer ID 簽署的通用 App。Debug 版本輸出到 `DerivedData/Build/Products/Debug`，Release 版本輸出到 `DerivedData/Build/Products/Release`。
 
 <a id="localization-and-site-previews"></a>
 ### 在地化與網站預覽
 
-術語與寫作風格請遵循 [docs/LOCALIZATION.md](../LOCALIZATION.md)。App 目錄、文件與網站使用相同的五種語言，每次建置 App 前都會檢查產生檔案與目錄是否一致。
+用語和寫作風格請參閱 [docs/LOCALIZATION.md](../LOCALIZATION.md)。App、文件和網站支援相同的五種語言。每次建置 App 時都會核對產生的檔案是否與翻譯資源一致。
 
 ```sh
 swift run --package-path Tools swiftycrow-tools check
@@ -203,10 +203,10 @@ swift run --package-path Tools swiftycrow-tools serve --output DerivedData/Site 
 <a id="tech-stack"></a>
 ### 技術組成
 
-- **Swift Package Manager** 管理 App 模組、相依項目與測試；Apple 工具不需 Xcode 專案即可封裝與簽署 App。
+- 使用 **Swift Package Manager** 管理 App 模組、相依項目和測試。使用 Apple 工具封裝和簽署 App，不需要 Xcode 專案。
 - 使用 **TCA**（`swift-composable-architecture`）管理 App 與擷取狀態，透過 `@DependencyClient` 注入相依項目。
-- 透過 **swift-sharing** 的 `fileStorage` 方式連接 **swift-toml**。
-- 使用 **Magnet** 註冊全域快速鍵，並提供小型自訂快速鍵輸入控制項。
+- 使用 **swift-sharing** 的 `fileStorage` 儲存設定，並使用 **swift-toml** 讀寫 TOML 檔案。
+- 使用 **Magnet** 註冊全域快速鍵，透過自訂輸入欄位設定按鍵組合。
 - App 內更新使用 **Sparkle**。
 - 使用 **Apple Vision** 辨識文字、**Apple 翻譯**進行翻譯、**ScreenCaptureKit** 擷取螢幕。
 - 使用 `.swiftformat` 中的 [Airbnb SwiftFormat](https://github.com/airbnb/swift) 設定統一原始碼格式。

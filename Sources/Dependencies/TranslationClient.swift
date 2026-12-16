@@ -347,7 +347,7 @@ extension TranslationClient: DependencyKey {
               continuation.finish()
             } onCancel: { session.cancel() }
           } catch {
-            let explained = TranslationModelResolver.explaining(error, source: source, target: target)
+            let explained = TranslationModelResolver.explaining(error, source: source, target: target, strategy: strategy)
             if !(error is CancellationError) {
               Log.translation
                 .error("Batch failed for \(pair, privacy: .public): \(explained.localizedDescription, privacy: .public)")

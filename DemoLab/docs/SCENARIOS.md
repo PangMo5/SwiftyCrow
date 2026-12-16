@@ -1,16 +1,15 @@
 # Distinct uses of SwiftyCrow
 
-The current Korean editorial review is defined in `../Edits/korean-review.json`.
-The contracts below describe the preserved camera originals. The Korean review
-uses only the capture/copy/paste prefix of `tour` and ends `live` after the second
-caption; the website groups `compare` under Live. Other language edits wait for
-Korean approval. Keep these original fixture contracts intact for provenance.
+For the current videos, use the [page-language matrix](../Fixtures/README.md)
+and [review bundle](../Edits/review-bundle.json). The original Korean review
+in `../Edits/korean-review.json` used the capture, copy and paste sequence
+from `tour` and ended `live` after the second caption. The scenarios below
+document the preserved recordings, including scenes outside those edits.
 
-Product copy should define capabilities before introducing these scenarios.
-Live translation applies to changing text in a selected screen region or window;
-subtitles and game dialogue are two examples. Capture applies to a selected
-region or window, including webpages and app interfaces, not only image files.
-Keep the concrete source descriptions below as recording instructions.
+Introduce the feature before giving an example. Live translation updates
+changing text in a selected area or window. Subtitles and game dialogue are
+two common uses. Capture works with an area or window, including web pages
+and app interfaces. The scene descriptions below guide the recording.
 
 ## Product point of view
 
@@ -38,10 +37,9 @@ and an interactive game. Zoom and Fit remain preparation details.
 selection geometry, expected content and native window arrangement for each
 film. Geometry is finalized from native accessibility and screenshots during
 rehearsal. `Fixtures/scenario-content.json` retains the complete Japanese source
-body for a character-level comparison. The recognition film translates Japanese
-to Korean; the other films translate English to Korean. App interface languages
-are independently recorded for English, Korean, Japanese, Simplified Chinese
-and Traditional Chinese for Taiwan.
+body for a character-level comparison. The original Korean recordings
+translate Japanese in the magazine and English in the other four scenes.
+For the other locales, see [Page-language outputs](#page-language-outputs).
 
 ## Honest source content
 
@@ -99,8 +97,9 @@ preparing the isolated review exports.
 
 ## Page-language outputs
 
-`localized-2.10.json` supersedes the fixed Korean-target matrix for additional
-locales. Each locale has its own source/target pair and note headings. English
-uses Korean originals; Japanese uses a Chinese magazine for the vertical-text
-example. Other pages use English or Japanese originals. Actual translated results
+[The page-language scenarios](../Scenarios/localized-2.10.json) specify
+each language pair and the heading of each note. The English page uses
+Korean sources for four demos and a Japanese magazine for the fifth. The
+Japanese page uses a Traditional Chinese magazine. Other pages use English
+and Japanese originals. Actual translated results
 must match the page language, including Simplified versus Traditional Chinese.

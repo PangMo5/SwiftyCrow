@@ -1,19 +1,17 @@
-# 2.10.0 multilingual review checkpoint
+# SwiftyCrow demo exports
 
-`media/` contains the movie, poster, ASS captions, metadata, and narration timeline
-for five demos in each of English, Korean, Japanese, Simplified Chinese, and
-Traditional Chinese. `multilingual-review.json` covers all 25 videos. The approved
-Korean movies are preserved exactly; the other 20 were freshly recorded with the
-localized app UI, editorial captions, and actual translation output matching
-each page language. The scenario matrix is in `../Scenarios/localized-2.10.json`.
+The site uses [review-bundle.json](review-bundle.json) and the files in
+[media/](media/). Each of the five page languages has five videos, with a
+poster, ASS captions, metadata and a narration timeline for each video.
 
-The Korean and multilingual app archives are distinct resource builds from the
-same application source. Each recording retains its own archive/catalog hashes.
-Korean app strings and narration values were compared and remain unchanged. See
-[the page-language review](page-language-2.10-review.md) and
-[the Korean review](korean-2.10-review.md) for evidence and scope.
+The current exports use revised captions over the original recordings. They
+preserve the recorded app interface, translation results, interactions and
+timing. When reviewing new wording, distinguish the captions added during
+export from labels visible in the recorded app.
 
-Rebuild and serve this checkpoint from the repository root:
+## Preview the current videos
+
+Run these commands from the repository root.
 
 ```sh
 swift run --package-path Tools swiftycrow-tools docs
@@ -22,26 +20,33 @@ swift run --package-path Tools swiftycrow-tools site --output DerivedData/PageLa
 swift run --package-path Tools swiftycrow-tools serve --output DerivedData/PageLanguageReview --port 8765
 ```
 
-Use an available port if another server is running. FFmpeg/ffprobe must be
-available. English is at `/`; other pages are at `/ko/`, `/ja/`, `/zh-Hans/`, and
-`/zh-Hant/`. All locales have the two-video Live gallery with desktop side
-navigation and mobile tabs. The README retains factual feature groups while the
-website introduces usage examples.
+Choose another port if 8765 is in use. The tools require FFmpeg and ffprobe.
+Open `/` for English, `/ko/` for Korean, `/ja/` for Japanese, `/zh-Hans/` for
+Simplified Chinese or `/zh-Hant/` for Traditional Chinese (Taiwan). The live
+translation gallery shows two examples, with side navigation on desktop and
+tabs on smaller screens.
 
-This approved bundle is now the default media source for local previews, CI, and
-release/site deployment. The older `web/media/` and `DemoLab/media-manifest.json`
-files are historical evidence and are no longer consumed by site assembly. No
-release has been published.
-Camera originals and detailed runtime evidence remain in ignored QA storage.
+## Original 2.10.0 review
 
-Validation for this correction: 27 tool tests pass, and catalogs and generated
-localized documents validate. All 20 replacement takes passed runtime assertions,
-full decoding, and visual review. All 25 demos passed 100 playback checks across
-Chromium/WebKit and desktop/mobile sizes, including per-page output-language and
-media hash checks. Earlier app validation passed 230 tests; app tests were not
-rerun for this media/tooling correction.
+`multilingual-review.json` records the earlier review. That review kept the
+five approved Korean videos and replaced the other 20 with recordings whose
+app interface, captions and translations matched each page language. The
+Korean and multilingual builds used the same app source and different resources.
+Each recording retains the hashes of its own app archive and string catalog.
 
-See [the maintained Swift batch workflow](../docs/SWIFT-WORKFLOW.md) for recording/resume, explicit
-take selection, contact sheets, export, review bundle merging, and verified asset
-installation. The current complete bundle is `DemoLab/Edits/review-bundle.json`;
+See the [scenario matrix](../Scenarios/localized-2.10.json),
+[page-language review](page-language-2.10-review.md) and
+[Korean review](korean-2.10-review.md) for the scope of those checks.
+The original review covered 27 tool tests, the generated documents, the
+catalogs, the 20 replacement takes and 100 playback checks across browsers
+and screen sizes. The 230 app tests had run separately. These results apply
+to the exports reviewed at that time.
+
+Camera originals and detailed runtime evidence stay in ignored QA storage.
+`web/media/` and `DemoLab/media-manifest.json` describe earlier exports.
+The site builder no longer uses them.
+
+The [Swift batch workflow](../docs/SWIFT-WORKFLOW.md) covers recording,
+take selection, contact sheets, export and verified installation. Merge the
+selected exports into `DemoLab/Edits/review-bundle.json` before validation.
 CI checks its portable evidence without requiring local camera originals.

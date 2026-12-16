@@ -2,19 +2,19 @@
   "films": {
     "capture": {
       "caption": {
-        "en": "Capture the part of an instruction sheet or image you need. Translate its text, then copy an image containing both the diagram and translated instructions to keep or share.",
-        "ja": "説明書や画像の必要な部分をキャプチャ。文字を翻訳し、図と説明をまとめた画像としてコピーして、保存や共有に使えます。",
-        "ko": "설명서나 이미지에서 필요한 부분을 캡처하세요. 캡처한 이미지의 글을 번역하고, 그림과 설명이 함께 담긴 이미지를 복사해 보관하거나 공유할 수 있어요.",
-        "zh-Hans": "截取说明书或图片中需要的部分。翻译其中的文字，再复制包含图解和译文的图片，用于保存或分享。",
-        "zh-Hant": "擷取說明書或圖片中需要的部分。翻譯其中的文字，再複製包含圖解和譯文的圖片，用於儲存或分享。"
+        "en": "Capture a page of the camera manual. Copy the translated image so you can see where each button is as you read the instructions.",
+        "ja": "カメラの説明書をキャプチャして、翻訳した画像をコピーします。ほかのアプリに貼り付けても、図でボタンの位置を確かめながら使い方を読めます。",
+        "ko": "카메라 설명서를 캡처하고 번역된 이미지를 복사해 보세요. 다른 앱에 붙여 넣어도 버튼의 위치와 사용법을 함께 볼 수 있어요.",
+        "zh-Hans": "截取相机说明书，再复制翻译后的图片。粘贴到其他应用后，仍能对照图示查看按钮位置和操作步骤。",
+        "zh-Hant": "擷取相機說明書，再複製翻譯後的影像。貼到其他 App 後，還是能對照圖示查看按鈕位置和操作步驟。"
       },
       "sourceFixture": "Fixtures/manifest.json",
       "title": {
-        "en": "Save translated instructions as an image.",
-        "ja": "外国語の説明書を日本語の画像で残す。",
-        "ko": "외국어 설명서를 한국어 이미지로 보관해요.",
-        "zh-Hans": "将外语说明书保存为中文图片。",
-        "zh-Hant": "將外語說明書儲存為中文圖片。"
+        "en": "Keep the diagram and the translation together.",
+        "ja": "図と訳文を1枚の画像に。",
+        "ko": "그림과 번역문을 한 장에 담아요.",
+        "zh-Hans": "把图示和译文保存在同一张图片里。",
+        "zh-Hant": "把圖示和譯文存成一張圖片。"
       },
       "languagePairs": {
         "en": {
@@ -41,19 +41,19 @@
     },
     "compare": {
       "caption": {
-        "en": "Place translation in a separate window beside the game to see the artwork and dialogue together. Keep reading as the conversation changes, and hide translation when you do not need it.",
-        "ja": "ゲームの隣に別の翻訳ウインドウを表示し、絵と会話を一緒に楽しめます。次の会話も続けて読み、不要なときは翻訳を隠せます。",
-        "ko": "번역을 게임 옆의 별도 창에 띄워 그림과 대사를 함께 보세요. 다음 대화의 번역도 이어서 읽고, 필요 없을 때는 잠시 숨길 수 있어요.",
-        "zh-Hans": "在游戏旁的独立窗口中显示翻译，同时欣赏画面并阅读对话。新对话会继续翻译，不需要时可以暂时隐藏。",
-        "zh-Hant": "在遊戲旁的獨立視窗中顯示翻譯，同時欣賞畫面並閱讀對話。新對話會繼續翻譯，不需要時可以暫時隱藏。"
+        "en": "Open a translation window beside the game. As the dialogue advances, the next line appears in the same window. Hide it and bring it back without selecting the area again.",
+        "ja": "ゲームの横に翻訳ウインドウを開くと、次のセリフの訳文も同じ場所に表示されます。ウインドウをいったん隠しても、範囲を選び直さずに再表示できます。",
+        "ko": "게임 옆에 별도 창을 열어 번역문을 읽어 보세요. 다음 대사도 같은 창에 표시돼요. 창을 숨겼다가 다시 열어도 영역을 새로 선택할 필요가 없어요.",
+        "zh-Hans": "在游戏旁打开独立的翻译窗口。对话继续时，下一句的译文也会显示在同一窗口。隐藏后再显示，无需重新选择区域。",
+        "zh-Hant": "在遊戲旁開啟獨立的翻譯視窗。對話繼續時，下一句的譯文也會出現在同一個視窗。隱藏後再顯示，不必重新選取範圍。"
       },
       "sourceFixture": "Fixtures/manifest.json",
       "title": {
-        "en": "Read dialogue without covering the game.",
-        "ja": "ゲーム画面を隠さずに会話を読む。",
+        "en": "Read dialogue beside the game.",
+        "ja": "ゲーム画面を隠さずにセリフを読む。",
         "ko": "게임 화면을 가리지 않고 대사를 읽어요.",
-        "zh-Hans": "阅读对话，不遮挡游戏画面。",
-        "zh-Hant": "閱讀對話，不遮擋遊戲畫面。"
+        "zh-Hans": "把译文放在游戏旁边，画面一览无余。",
+        "zh-Hant": "在遊戲視窗旁閱讀譯文，保留完整畫面。"
       },
       "languagePairs": {
         "en": {
@@ -80,19 +80,19 @@
     },
     "layout": {
       "caption": {
-        "en": "Translate a Japanese magazine mixing horizontal headings and vertical body text. Read the photo and its caption together, then copy any original text you need into notes in reading order.",
-        "ja": "横書きの見出しと縦書きの本文が混在する中国語の雑誌も翻訳できます。写真と説明を一緒に読み、必要な原文は読む順番でコピーしてメモに残せます。",
-        "ko": "가로 제목과 세로 본문이 섞인 일본어 잡지도 번역해요. 사진과 설명을 함께 읽고, 필요한 원문은 읽는 순서대로 복사해 메모에 남기세요.",
-        "zh-Hans": "横排标题与竖排正文混排的日文杂志也能翻译。结合照片和说明阅读，并按阅读顺序复制需要的原文，保存在笔记中。",
-        "zh-Hant": "橫排標題與直排內文混排的日文雜誌也能翻譯。結合照片和說明閱讀，並依閱讀順序複製需要的原文，保存在筆記中。"
+        "en": "Read a Japanese magazine with horizontal headings, vertical columns, and photo captions. Copy the original text into your notes in reading order.",
+        "ja": "中国語の雑誌の横書きの見出し、縦書きの本文、写真の説明をまとめて翻訳します。原文をコピーしてメモに貼り付けると、読む順に文章が並びます。",
+        "ko": "일본어 잡지의 가로 제목과 세로 본문, 사진 설명을 한 번에 번역하세요. 원문을 복사해 메모에 붙여 넣으면 읽는 순서대로 문장이 이어져요.",
+        "zh-Hans": "一次翻译日文杂志中的横排标题、竖排正文和图片说明。将原文复制到笔记里，文字会按阅读顺序排列。",
+        "zh-Hant": "一次翻譯日文雜誌中的橫排標題、直排內文和圖片說明。將原文複製到筆記裡，文字會依閱讀順序排列。"
       },
       "sourceFixture": "Fixtures/manifest.json",
       "title": {
-        "en": "Translate and read vertical-text magazines.",
-        "ja": "縦書きの雑誌も翻訳して読む。",
-        "ko": "세로쓰기 잡지도 번역해서 읽어요.",
-        "zh-Hans": "竖排杂志也能翻译阅读。",
-        "zh-Hant": "直排雜誌也能翻譯閱讀。"
+        "en": "Read a magazine with vertical text.",
+        "ja": "縦書きの雑誌もそのまま翻訳。",
+        "ko": "세로로 쓴 잡지 기사도 번역해요.",
+        "zh-Hans": "翻译竖排的杂志文章。",
+        "zh-Hant": "翻譯直排的雜誌文章。"
       },
       "languagePairs": {
         "en": {
@@ -119,19 +119,19 @@
     },
     "live": {
       "caption": {
-        "en": "Choose the subtitle area once, and new subtitles keep translating as the video plays. You do not need to capture again for every sentence.",
-        "ja": "字幕の範囲を一度選ぶと、動画の再生中も新しい字幕を翻訳し続けます。文が変わるたびにキャプチャし直す必要はありません。",
-        "ko": "자막 영역을 한 번 지정하면, 영상이 재생되는 동안 새 자막을 계속 번역해요. 문장이 바뀔 때마다 다시 캡처할 필요가 없어요.",
-        "zh-Hans": "只需选定一次字幕区域，视频播放时就会持续翻译新字幕。无需每换一句就重新截图。",
-        "zh-Hant": "只需選定一次字幕區域，影片播放時就會持續翻譯新字幕。無須每換一句就重新擷取。"
+        "en": "Select the subtitle area once. SwiftyCrow translates each new caption as the video plays.",
+        "ja": "字幕が表示される範囲を一度選ぶだけで、動画の再生中に次の字幕も自動で翻訳されます。",
+        "ko": "영상에서 자막이 나오는 부분을 한 번만 선택하세요. 재생 중에 새로 뜨는 자막도 자동으로 번역돼요.",
+        "zh-Hans": "只需选一次字幕区域。视频播放时，新出现的字幕也会自动翻译。",
+        "zh-Hant": "只要選取一次字幕範圍。影片播放時，新出現的字幕也會自動翻譯。"
       },
       "sourceFixture": "Fixtures/manifest.json",
       "title": {
-        "en": "Read translated subtitles without stopping the video.",
+        "en": "Watch a video with translated subtitles.",
         "ja": "動画を止めずに字幕を翻訳。",
-        "ko": "영상을 멈추지 않고 자막을 번역해요.",
-        "zh-Hans": "不暂停视频，也能阅读翻译字幕。",
-        "zh-Hant": "不暫停影片，也能閱讀翻譯字幕。"
+        "ko": "영상을 멈추지 않고 자막을 읽어요.",
+        "zh-Hans": "边看视频，边读翻译后的字幕。",
+        "zh-Hant": "一邊看影片，一邊讀翻譯後的字幕。"
       },
       "languagePairs": {
         "en": {
@@ -158,19 +158,19 @@
     },
     "tour": {
       "caption": {
-        "en": "Drag over text you cannot copy, even inside an image. Read the translation, then paste the parts you need into notes or another app.",
-        "ja": "画像の中など、コピーできない文字もドラッグして翻訳できます。必要な訳文はメモやほかのアプリに貼り付けて活用できます。",
-        "ko": "복사할 수 없는 이미지 속 글도 드래그해서 번역하세요. 필요한 번역문은 메모나 다른 앱에 바로 붙여넣을 수 있어요.",
-        "zh-Hans": "图片中无法复制的文字，也可以拖动选取并翻译。需要的译文可直接粘贴到笔记或其他应用中。",
-        "zh-Hant": "圖片中無法複製的文字，也可以拖曳選取並翻譯。需要的譯文可直接貼到筆記或其他 App 中。"
+        "en": "Drag to select the text in a travel guide, then copy the translation into your itinerary. There’s no need to type it out.",
+        "ja": "旅行案内の画像で読みたい部分をドラッグします。訳文をコピーして旅程のメモに貼り付ければ、文字を打ち直す手間が省けます。",
+        "ko": "여행 안내 이미지에서 읽고 싶은 부분을 드래그하세요. 직접 입력할 필요 없이 번역문을 복사해 여행 메모에 붙여 넣을 수 있어요.",
+        "zh-Hans": "在旅行指南的图片上拖动选取文字，再将译文复制到行程笔记中，省去手动输入的麻烦。",
+        "zh-Hant": "在旅遊指南的圖片上拖移選取文字，再將譯文複製到行程筆記中，省下逐字輸入的時間。"
       },
       "sourceFixture": "Fixtures/manifest.json",
       "title": {
-        "en": "Translate foreign text right on your screen.",
-        "ja": "画面の外国語をそのまま翻訳。",
-        "ko": "화면의 외국어를 바로 번역해요.",
-        "zh-Hans": "直接翻译屏幕上的外语。",
-        "zh-Hant": "直接翻譯螢幕上的外語。"
+        "en": "Translate text you can’t copy.",
+        "ja": "コピーできない文字もその場で翻訳。",
+        "ko": "복사할 수 없는 글도 번역해요.",
+        "zh-Hans": "无法复制的文字也能翻译。",
+        "zh-Hant": "無法複製的文字也能翻譯。"
       },
       "languagePairs": {
         "en": {

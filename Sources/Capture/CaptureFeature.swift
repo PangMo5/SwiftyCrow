@@ -449,7 +449,7 @@ struct CaptureFeature {
         if !state.isTranslating {
           state.translationRequestContext = nil
         }
-        state.lastError = message ?? "Translation did not return every requested line."
+        state.lastError = message ?? String(localized: "Translation did not return every requested line.")
         if message != nil {
           state.translationUnavailable = true
         }
@@ -466,7 +466,7 @@ struct CaptureFeature {
           if !state.isTranslating {
             state.translationRequestContext = nil
           }
-          state.lastError = "Translation returned empty text."
+          state.lastError = String(localized: "Translation returned empty text.")
           return .none
         }
         let translation = TranslatedText(

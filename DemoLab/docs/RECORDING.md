@@ -37,24 +37,24 @@ may require another grant.
    Keep the Debug bundle identifier separate from an installed release.
 2. Record the app archive hash, source revision and dirty-state boundary. A
    marketing version alone does not identify a development capture.
-3. Install English (US), Japanese and Korean translation models through System Settings.
-4. Copy the complete `Fixtures` directory, including its manifest and original
-   PNGs and MP4. Build `DemoScenes.app` with `BuildDemoScenes.swift`. Verify every
-   file hash before preparing the scene. The magazine source is Japanese; all
-   other sources are English. No pretranslated text is inserted into the app.
-5. Set the per-locale Application Language override. Keep the translation pair
-   Japanese → Korean for `layout` and English → Korean for the other four films,
-   across `en`, `ko`, `ja`, `zh-Hans` and `zh-Hant` UI recordings.
-   Read accessibility labels from the exact recorded app string catalog.
+3. In System Settings, download the source and target languages listed in the
+   [fixture matrix](../Fixtures/README.md) for the page you are recording.
+4. Copy the complete `Fixtures` directory, including its manifest, localized
+   sources, PNGs and videos. Build `DemoScenes.app` with `BuildDemoScenes.swift`.
+   Verify the hashes before preparing the scene.
+5. Set the app language and the translation target to match the page.
+   Choose the source language for this film from
+   [the scenario matrix](../Scenarios/localized-2.10.json). Read accessibility
+   labels from the string catalog in the recorded app.
 6. Save the guest config before changing it. Use a new output directory for every
    take and restore temporary error-path language pairs after their checks.
 
 Use Preview for the raster documents, DemoScenes for the source video, departure
 board and game, and TextEdit for the travel note and recognized Japanese article.
-Prepare readable source sizes before recording; the export preserves the whole
-desktop. TextEdit may start with the English note heading, but its Korean content
-must come from SwiftyCrow's actual Copy Translation command and native paste.
-Copy Image must similarly reach Preview through New from Clipboard.
+Set a readable size before recording. The export preserves the entire desktop.
+TextEdit may contain the heading from the scenario, but the translated text
+must come from SwiftyCrow’s Copy translation command through a native paste.
+Verify Copy image by choosing New from Clipboard in Preview.
 
 For the game film, open the real separate translation window during preparation,
 place it beside the game, then return to in-place mode and hide translation.

@@ -16,15 +16,17 @@
     });
   });
   document.querySelectorAll('[data-copy-command]').forEach(button => {
+    const label = button.textContent;
+    let reset;
     button.addEventListener('click', async () => {
-      const label = button.textContent;
       try {
         await navigator.clipboard.writeText(button.dataset.copyCommand);
         button.textContent = button.dataset.copiedLabel;
       } catch {
         button.textContent = button.dataset.copyError;
       }
-      setTimeout(() => { button.textContent = label; }, 1800);
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = label; }, 1800);
     });
   });
 })();

@@ -142,9 +142,11 @@ struct OnboardingView: View {
         }
         .font(.callout)
       }
-      Button("Open Language & Region…") { openLanguageSettings() }
-      Button("Check downloads again") { store.send(.checkModelsTapped) }
-        .disabled(store.modelReadiness == .checking)
+      HStack {
+        TranslationSettingsButton()
+        Button("Check downloads again") { store.send(.checkModelsTapped) }
+          .disabled(store.modelReadiness == .checking)
+      }
     }
     .setupCard()
   }
@@ -169,6 +171,11 @@ struct OnboardingView: View {
 
     case .downloadRequired:
       Label("Download these languages to start translating.", systemImage: "arrow.down.circle").foregroundStyle(.orange)
+
+    case .unavailable(let message):
+      Label(message, systemImage: "exclamationmark.circle")
+        .foregroundStyle(.orange)
+        .fixedSize(horizontal: false, vertical: true)
 
     case .unsupported:
       Label("The selected translation mode does not support this language pair.", systemImage: "exclamationmark.circle")

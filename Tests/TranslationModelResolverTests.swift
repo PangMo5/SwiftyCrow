@@ -27,17 +27,36 @@ struct TranslationModelResolverTests {
   }
 
   @Test
-  func `only model errors become download or unsupported guidance`() {
+  func `a missing model suggests downloads only for low latency`() throws {
     let source = Locale.Language(identifier: "ko")
     let target = Locale.Language(identifier: "en")
-    #expect(TranslationModelResolver
-      .explaining(TranslationError.notInstalled, source: source, target: target) is TranslationModelResolver.ModelError)
-    #expect(TranslationModelResolver
-      .explaining(TranslationError.unsupportedLanguagePairing, source: source, target: target) is TranslationModelResolver
-      .ModelError)
+    func message(_ strategy: TranslationStrategy) throws -> String {
+      let error = TranslationModelResolver.explaining(
+        TranslationError.notInstalled,
+        source: source,
+        target: target,
+        strategy: strategy,
+      )
+      return try #require(error as? TranslationModelResolver.ModelError).message
+    }
+    let lowLatency = try message(.lowLatency)
+    let highFidelity = try message(.highFidelity)
+    #expect(!lowLatency.contains("Apple Intelligence"))
+    #expect(highFidelity.contains("Apple Intelligence"))
+    #expect(!LanguageReadiness.unavailable(highFidelity).needsLanguageDownload)
+  }
+
+  @Test(arguments: [TranslationStrategy.lowLatency, .highFidelity])
+  func `only model errors become translation guidance`(_ strategy: TranslationStrategy) {
+    let source = Locale.Language(identifier: "ko")
+    let target = Locale.Language(identifier: "en")
+    func explain(_ error: any Error) -> any Error {
+      TranslationModelResolver.explaining(error, source: source, target: target, strategy: strategy)
+    }
+    #expect(explain(TranslationError.unsupportedLanguagePairing) is TranslationModelResolver.ModelError)
     let unrelated = NSError(domain: "CaptureAudit", code: 41)
-    let preserved = TranslationModelResolver.explaining(unrelated, source: source, target: target) as NSError
+    let preserved = explain(unrelated) as NSError
     #expect(preserved.domain == unrelated.domain && preserved.code == unrelated.code)
-    #expect(TranslationModelResolver.explaining(CancellationError(), source: source, target: target) is CancellationError)
+    #expect(explain(CancellationError()) is CancellationError)
   }
 }

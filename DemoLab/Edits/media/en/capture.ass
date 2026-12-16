@@ -15,20 +15,20 @@ Style: Keys,Menlo,38,&H00FF9729,&H00FF9729,&H40141414,&H40141414,0,0,0,0,100,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:13.48,Chapter,,0,0,0,,{\fad(100,100)}Captured-image translation
-Dialogue: 0,0:00:16.79,0:00:20.07,Chapter,,0,0,0,,{\fad(100,100)}Captured-image translation
+Dialogue: 0,0:00:00.00,0:00:13.48,Chapter,,0,0,0,,{\fad(100,100)}Translate a camera manual
+Dialogue: 0,0:00:16.79,0:00:20.07,Chapter,,0,0,0,,{\fad(100,100)}Translate a camera manual
 Dialogue: 0,0:00:00.00,0:00:02.43,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:00.00,0:00:02.43,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Read foreign-language instructions.
+Dialogue: 1,0:00:00.00,0:00:02.43,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Need help with a new camera?
 Dialogue: 0,0:00:02.43,0:00:08.07,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:02.43,0:00:08.07,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Capture the instruction sheet you want to translate.
+Dialogue: 1,0:00:02.43,0:00:08.07,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Capture the page you want to read.
 Dialogue: 0,0:00:08.07,0:00:11.38,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:08.07,0:00:11.38,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}Read the translation in the captured image.
-Dialogue: 1,0:00:08.07,0:00:11.38,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}Check the diagram labels and instructions together.
+Dialogue: 1,0:00:08.07,0:00:11.38,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}Read the instructions next to the diagram.
+Dialogue: 1,0:00:08.07,0:00:11.38,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}The button labels are translated, too.
 Dialogue: 0,0:00:11.38,0:00:16.79,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1030 l 1680 1030 1680 1110 240 1110
-Dialogue: 1,0:00:11.38,0:00:16.79,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Copy the translated image.
+Dialogue: 1,0:00:11.38,0:00:16.79,Caption,,0,0,0,,{\an5\pos(960,1068)\fad(100,100)}Copy the image with the translation.
 Dialogue: 0,0:00:16.79,0:00:20.07,CaptionPanel,,0,0,0,,{\an7\pos(0,0)\p1\1a&H45&\fad(100,100)}m 240 1012 l 1680 1012 1680 1110 240 1110
-Dialogue: 1,0:00:16.79,0:00:20.07,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}Save or share the translated instructions.
-Dialogue: 1,0:00:16.79,0:00:20.07,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}View the diagram and translation in another app.
+Dialogue: 1,0:00:16.79,0:00:20.07,Caption,,0,0,0,,{\an5\pos(960,1044)\fad(100,100)}Keep the diagram and instructions together.
+Dialogue: 1,0:00:16.79,0:00:20.07,CaptionDetail,,0,0,0,,{\an5\pos(960,1086)\1a&H20&\fad(100,100)}Save or share them as one image.
 Dialogue: 1,0:00:02.43,0:00:04.43,Keys,,0,0,0,,{\fad(100,100)}⇧⌘1
 Dialogue: 1,0:00:07.54,0:00:09.54,Keys,,0,0,0,,{\fad(100,100)}⌘0
 Dialogue: 1,0:00:11.38,0:00:13.38,Keys,,0,0,0,,{\fad(100,100)}⌘C

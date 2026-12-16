@@ -4,35 +4,35 @@
 
 # Configuration
 
-This reference follows `main`. For a released version, read this file in its matching [release tag](https://github.com/PangMo5/SwiftyCrow/tags).
+This guide describes the `main` branch. For an earlier release, open this file under the corresponding [release tag](https://github.com/PangMo5/SwiftyCrow/tags).
 
-SwiftyCrow reads its configuration from:
+SwiftyCrow stores your settings in the following file by default.
 
 ```
 ~/.config/SwiftyCrow/config.toml
 ```
 
-The path is XDG-aware. If `$XDG_CONFIG_HOME` is set, the file lives at
-`$XDG_CONFIG_HOME/SwiftyCrow/config.toml`. The file is created on first launch
-and written back whenever you change something in the app. Changes made in your editor are also picked up while the app is running.
+If you set `$XDG_CONFIG_HOME`, SwiftyCrow uses `$XDG_CONFIG_HOME/SwiftyCrow/config.toml` instead.
+The app creates the file on first launch and saves changes as you make them. You can also edit the
+file while the app is running.
 
-Settings are grouped into tables that mirror the in-app Settings panes:
+Each table groups related settings from the app.
 
-- **`[languages]`:** Source and target language pair
-- **`[overlay]`:** Live translation overlay
-- **`[shortcuts]`:** Global hotkeys and capture-window keys
-- **`[translation]`:** Translation strategy and text recognition
-- **`[updates]`:** Automatic update checks
+- **`[languages]`** Source and target languages
+- **`[overlay]`** Live translation display
+- **`[shortcuts]`** Global and capture window shortcuts
+- **`[translation]`** Translation mode and text recognition
+- **`[updates]`** Automatic update checks
 
-One thing is intentionally **not** in this file:
+SwiftyCrow saves the last translation area separately.
 
-- Overlay window position/size is UI state, saved to
-  `~/Library/Application Support/SwiftyCrow/overlay-frame.json`.
+- The position and size of the area are stored in `~/Library/Application
+  Support/SwiftyCrow/overlay-frame.json`.
 
 ## Shortcut syntax
 
-Global shortcuts use an skhd-style string: zero or more modifiers joined by
-`+`, then ` - `, then the key.
+Write shortcuts in skhd format. Join modifier keys with `+`, then type ` - ` and the main key. If
+there are no modifiers, enter just the key.
 
 ```
 cmd + shift - c
@@ -40,19 +40,20 @@ ctrl + alt - space
 cmd + ctrl + shift + alt - z
 ```
 
-Modifiers: `cmd`, `ctrl`, `alt` (option), `shift`. Keys are letters, digits,
-`tab`, `return`, `space`, arrow keys (`left`/`right`/`up`/`down`), punctuation,
-etc. Use an empty string to leave an action unbound.
+The modifiers are `cmd`, `ctrl`, `alt` (Option), and `shift`. Other keys include letters, digits,
+`tab`, `return`, `space`, the arrow keys (`left`, `right`, `up`, `down`), and punctuation. To clear
+a shortcut, set its value to an empty string.
 
-Live capture adapts automatically: it checks frequently while content changes
-and slows down when the screen is still. OCR runs only for changed pixels or
-language settings. Scrolling refreshes as soon as the gesture settles.
-The former `[capture].interval` setting is ignored and omitted on the next save.
+During live translation, SwiftyCrow checks the screen more often when the content changes and less
+often when it’s still. It reuses recognition results for unchanged content and checks again as soon
+as scrolling stops. SwiftyCrow ignores the old `[capture].interval` setting and removes it the next
+time it saves the file.
 
 ## `[languages]`
 
-A nested table per side, each holding a BCP-47 language `code`. The lists
-available in the app are supported by macOS; source languages must also support OCR. Models for your chosen pair need to be downloaded separately.
+The source and target languages each have a table. Set `code` to a BCP 47 language tag, or use
+automatic detection for the source. Both languages must support translation on your Mac. The source
+also needs text recognition support. Download the models required by your translation mode.
 
 ```toml
 [languages.source]
@@ -64,36 +65,36 @@ code = "ko-KR"
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `source.code` | string | `"auto"` | Language to translate **from**. Defaults to `"auto"`, which detects it per line from the captured text. Set a specific code (e.g. `"en-US"`) to pin it. |
-| `target.code` | string | system | Language to translate **to**. Defaults to your system's preferred language. |
+| `source.code` | string | `"auto"` | The **source language**. The default, `"auto"`, detects the language of each line. To use a fixed language, enter its code, such as `"en-US"`. |
+| `target.code` | string | system | The **target language** for translations. Defaults to your Mac’s preferred language. |
 
 ## `[overlay]`
 
-Click **Live translation** in the menu bar or use the `liveOverlay` shortcut to select a region or window. Clicking the button again chooses a new area. The translation area lets clicks pass through to the app below; controls, resize edges, and an open information popover receive input. Use **LIVE** to pause or resume and **×** to close it.
+Click **Live translation** in the menu bar or use the `liveOverlay` shortcut, then select an area or window. Click the button again to change the selection. Click through the translated text to use the original app. The controls, resize edges, and open popovers respond to clicks in SwiftyCrow. Click **LIVE** to pause or resume and **×** to close.
 
-The `toggleLiveOverlay` shortcut and the **Show overlay** switch show or hide translation in the selected area. Turning it off stops capture and translation. Turning it back on uses the remembered area. The switch is disabled until an area has been selected; the shortcut does nothing without a saved area.
+After selecting an area, use the `toggleLiveOverlay` shortcut or the **Show translation** switch to hide or show the translation. Hiding it stops capture and translation. Showing it again resumes both in the same area. Until you select an area, the switch is disabled and the shortcut has no effect.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `hideOnHover` | bool | `false` | Fade the overlay out while the cursor is over it, so the original text underneath is readable. |
-| `liveMode` | string | `"inPlace"` | How a live translation is shown: `inPlace` draws it over the text, `window` keeps the overlay a thin region frame and shows the translation in a separate window. |
+| `hideOnHover` | bool | `false` | Hide the translation while the pointer is over it so you can read the original. |
+| `liveMode` | string | `"inPlace"` | Use `inPlace` to show the translation over the original text. With `window`, only a thin border marks the selected area and the translation appears in a separate window. |
 
 ## `[shortcuts]`
 
-All values are skhd-style shortcut strings (see above). Capture defaults to ⇧⌘1 and live area selection to ⇧⌘2, including when those keys are omitted from the configuration. Explicit custom bindings are preserved. An empty string clears any shortcut, including its default.
+Write shortcuts in the skhd format shown above. Omitted settings use the defaults, including ⇧⌘1 for capture and ⇧⌘2 for live translation. SwiftyCrow keeps any shortcuts you set. An empty string clears a shortcut even if it has a default.
 
-**Global hotkeys:** Fire even when the app is in the background.
+**Global shortcuts** work even when you’re using another app.
 
 | Key | Action |
 | --- | --- |
-| `selectRegion` | Capture a region. Drag to select, or press Space to pick a window. |
-| `liveOverlay` | Start or replace the live overlay using the same selection, then translate live. |
-| `toggleLiveOverlay` | Show or hide the live overlay on the **last-used region** without another selection. Hiding it stops capture and translation. Showing it restores the remembered region and goes live. |
-| `toggleLive` | Pause/resume Live on the active overlay (keeps it on screen) |
-| `toggleLiveMode` | Switch the live display between In-place and Window |
+| `selectRegion` | Drag to capture an area, or press Space and click a window. |
+| `liveOverlay` | Choose an area or window for live translation, or select a new one. |
+| `toggleLiveOverlay` | Hide or resume live translation in the **last selected area**. Hiding it stops capture and translation. |
+| `toggleLive` | Pause or resume live translation without closing it. |
+| `toggleLiveMode` | Switch between showing the translation over the original and in a separate window. |
 
-**Capture-window keys:** Active only while a capture result window is focused.
-they have ⌘ defaults:
+**Capture window shortcuts** work only when the capture window is active. The table lists the
+defaults.
 
 | Key | Action | Default |
 | --- | --- | --- |
@@ -111,19 +112,19 @@ toggleLive = "cmd + shift - l"
 toggleLiveMode = "cmd + shift - m"
 ```
 
-> **Renamed in 2.6.0:** the `toggleOverlay` key is now `liveOverlay`. An old
-> `toggleOverlay` entry is ignored. Re-add the binding under `liveOverlay`.
+> **In 2.6.0,** `toggleOverlay` was renamed to `liveOverlay`. SwiftyCrow ignores `toggleOverlay`.
+> Use `liveOverlay` to set the shortcut.
 
 ## `[translation]`
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `strategy` | string | `"lowLatency"` | Selected local strategy: `lowLatency` or `highFidelity` (macOS 26.4+). The selected model must be installed; SwiftyCrow never switches to another strategy automatically. |
-| `keepOCRReady` | bool | `false` | Reads built-in sample text about every 10 minutes and after the display wakes to reduce delays after a break. SwiftyCrow skips this work after recent use, while the display sleeps, in Low Power Mode, or when the Mac is hot or low on memory. This can use more power but never captures your screen. |
+| `strategy` | string | `"lowLatency"` | Use `lowLatency` for speed. Choose `highFidelity` to use Apple Intelligence on supported Macs with macOS 26.4 or later. The selected model must be available. SwiftyCrow won’t switch modes automatically. |
+| `keepOCRReady` | bool | `false` | To reduce the wait after a break, SwiftyCrow reads built-in sample text about every 10 minutes and when the display wakes. It skips this after recent use, during display sleep or Low Power Mode, and when the Mac is hot or low on memory. This may use more power. It never captures your screen for this task. |
 
 ## `[updates]`
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `automaticChecks` | bool | `true` | Periodically check for new releases in the background. |
-| `checkInterval` | string | `"daily"` | How often to check: `hourly`, `daily`, or `weekly`. |
+| `checkInterval` | string | `"daily"` | Set the update check interval to `hourly`, `daily`, or `weekly`. |
