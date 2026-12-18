@@ -77,7 +77,7 @@ private final class WhatsNewController: NSObject, NSWindowDelegate {
     panel.isReleasedWhenClosed = false
     panel.delegate = self
     panel.contentView = NSHostingView(rootView: WhatsNewView(version: version, onDone: { [weak panel] in panel?.close() }))
-    panel.setContentSize(NSSize(width: 540, height: 600))
+    panel.setContentSize(WhatsNewView.size)
     panel.center()
     window = panel
     NSApp.activate(ignoringOtherApps: true)

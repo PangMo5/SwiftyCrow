@@ -9,6 +9,8 @@ struct WhatsNewView: View {
 
   // MARK: Internal
 
+  static let size = CGSize(width: 540, height: 420)
+
   let version: String
   let onDone: () -> Void
 
@@ -18,29 +20,19 @@ struct WhatsNewView: View {
         VStack(alignment: .leading, spacing: 24) {
           VStack(alignment: .leading, spacing: 8) {
             Text("What's New in SwiftyCrow \(version)").font(.title.weight(.semibold))
-            Text("Clearer captures and steadier live translations.")
+            Text("Capture menus and search results before they disappear.")
               .font(.subheadline).foregroundStyle(.secondary)
           }
           Label("Highlights", systemImage: "sparkles").font(.headline)
           item(
-            "Read dense pages more easily",
-            icon: "text.alignleft",
-            detail: "Labels stay beside their icons. Lines in the same paragraph or speech bubble are translated together, while equations and footnotes keep their place.",
+            "Freeze screen during area selection",
+            icon: "camera.viewfinder",
+            detail: "Turn this on in Settings → General to take a snapshot of each display before you select an area. It’s off by default.",
           )
           item(
-            "Follow live updates as you scroll",
-            icon: "waveform",
-            detail: "Repeated values in tables use the column heading for context. Text size and placement stay steadier as rows move or change.",
-          )
-          item(
-            "Less waiting after a break",
-            icon: "clock",
-            detail: "Turn on “Keep text recognition ready” in Settings → Translation. It reads sample text without capturing your screen. It’s off by default and may use more power.",
-          )
-          item(
-            "Check what your translation mode needs",
-            icon: "slider.horizontal.3",
-            detail: "Quick Setup checks your downloaded languages for Low latency. For High fidelity, it checks whether Apple Intelligence is ready.",
+            "Try it with a menu",
+            icon: "menubar.rectangle",
+            detail: "Press your capture shortcut while the menu is open, then drag over the text. You can still press Space to select a window on the current screen.",
           )
         }
       }
@@ -52,7 +44,7 @@ struct WhatsNewView: View {
     }
     .padding(24)
     .padding(.top, 16)
-    .frame(width: 540, height: 600)
+    .frame(width: Self.size.width, height: Self.size.height)
     .sheet(isPresented: $showsChangelog) { BundledDocumentView(document: .changelog) }
   }
 

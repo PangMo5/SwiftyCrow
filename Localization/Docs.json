@@ -265,6 +265,13 @@
     "zh-Hans": "**选择语言** 从 macOS 支持的语言中选择源语言和目标语言，并下载所需的模型。如果画面中有多种语言，可将源语言设为“**自动检测**”，逐行识别语言。",
     "zh-Hant": "**選擇語言** 從 macOS 支援的語言中選擇原文語言和翻譯語言，再下載所需的模型。若畫面中有多種語言，可將原文語言設為「**自動偵測**」，逐行辨識語言。"
   },
+  "219b7c16c78ec0eb": {
+    "en": "Capture menus and popovers",
+    "ja": "メニューやポップオーバーをキャプチャ",
+    "ko": "메뉴와 팝오버 캡처",
+    "zh-Hans": "截取菜单和弹出窗口",
+    "zh-Hant": "擷取選單和彈出式視窗"
+  },
   "21b111cbfe6e8fca": {
     "en": "Default",
     "ja": "初期値",
@@ -1084,6 +1091,13 @@
     "zh-Hans": "如果缺少模型或不支持所选语言组合，SwiftyCrow 会说明原因，并保留你的选择。你可以在设置中手动切换模式。",
     "zh-Hant": "如果缺少模型或不支援所選的語言組合，SwiftyCrow 會說明原因並保留你的選擇。你可以在設定中手動切換模式。"
   },
+  "794db2fa24f3d791": {
+    "en": "The option is off by default. With it off, SwiftyCrow captures the area when you finish dragging. Window selection and live translation always use the current screen.",
+    "ja": "デフォルトではオフで、これまでどおりドラッグを終えた時点で選択範囲をキャプチャします。ウインドウの選択とライブ翻訳には常に現在の画面を使います。",
+    "ko": "기본값은 꺼짐이에요. 꺼두면 기존처럼 드래그를 마친 시점에 선택한 영역을 캡처해요. 창 선택과 실시간 번역은 설정과 관계없이 현재 화면을 사용해요.",
+    "zh-Hans": "此选项默认关闭。关闭时，SwiftyCrow 会在拖动结束时截取所选区域。选择窗口和实时翻译始终使用当前画面。",
+    "zh-Hant": "此選項預設為關閉。關閉時，SwiftyCrow 會在拖移結束時擷取所選區域。選取視窗和即時翻譯一律使用目前的畫面。"
+  },
   "79a2afd2cdb14e0d": {
     "en": "If you find SwiftyCrow useful, you can support its development with a coffee.",
     "ja": "SwiftyCrowが役に立ったら、コーヒー1杯分のご支援をいただけるとうれしいです。",
@@ -1104,6 +1118,13 @@
     "ko": "창 아래쪽에서 **번역 언어**를 클릭하세요.",
     "zh-Hans": "点按窗口底部附近的“**翻译语言…**”。",
     "zh-Hant": "點按視窗下方的「**翻譯語言⋯**」。"
+  },
+  "7a82c0ac71322f98": {
+    "en": "Turn on **Freeze screen during area selection** in Settings → General. SwiftyCrow takes a snapshot of each display before you select an area, so you can drag over a menu or search results even after they disappear.",
+    "ja": "「設定」→「一般」で**範囲選択中に画面を固定**をオンにしてください。範囲を選ぶ前にすべてのディスプレイをキャプチャするので、メニューや検索結果が消えても、ドラッグして選択できます。",
+    "ko": "설정 → 일반에서 **영역 선택 중 화면 고정**을 켜세요. 영역을 선택하기 전에 모든 디스플레이를 캡처해요. 메뉴나 검색 결과가 사라져도 캡처한 화면에서 드래그해 선택할 수 있어요.",
+    "zh-Hans": "在“设置”→“通用”中打开**选择区域时冻结屏幕**。SwiftyCrow 会在选择区域前截取所有显示器的画面，即使菜单或搜索结果消失，也能在截图中拖动选中。",
+    "zh-Hant": "在「設定」→「一般」中開啟**選取區域時凍結螢幕**。SwiftyCrow 會在選取區域前擷取所有顯示器的畫面，即使選單或搜尋結果消失，仍能在截圖中拖移選取。"
   },
   "7ad610616409b130": {
     "en": "**Stable {0} ordering:** The config file's sections and keys were written in a non-deterministic order, churning the file on every change. Keys are now written sorted, so edits produce clean, minimal diffs.",
