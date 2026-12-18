@@ -950,6 +950,41 @@
         }
       }
     },
+    "Check what your translation mode needs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check what your translation mode needs"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번역 방식에 맞는 안내"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻訳方式に応じた案内"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按翻译模式检查准备情况"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依翻譯模式確認準備狀態"
+          }
+        }
+      }
+    },
     "Checking language downloads…": {
       "extractionState": "manual",
       "localizations": {
@@ -1086,6 +1121,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "清除快速鍵"
+          }
+        }
+      }
+    },
+    "Clearer captures and steadier live translations.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearer captures and steadier live translations."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면이 바뀌어도 번역문이 제자리에 더 안정적으로 표시돼요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面が変わっても、訳文の位置がずれにくくなりました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使画面发生变化，译文的位置也更稳定了。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使畫面變動，譯文的位置也更穩定了。"
           }
         }
       }
@@ -2072,6 +2142,41 @@
         }
       }
     },
+    "Follow live updates as you scroll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow live updates as you scroll"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤해도 안정적인 실시간 번역"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロール中も読みやすいライブ翻訳"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动时实时翻译更稳定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "捲動時即時翻譯更穩定"
+          }
+        }
+      }
+    },
     "Freeze screen during area selection": {
       "extractionState": "manual",
       "localizations": {
@@ -2422,41 +2527,6 @@
         }
       }
     },
-    "Highlights": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Highlights"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "주요 변경 사항"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主な変更点"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主要变化"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主要變更"
-          }
-        }
-      }
-    },
     "In use": {
       "localizations": {
         "ko": {
@@ -2598,6 +2668,41 @@
         }
       }
     },
+    "Labels stay beside their icons. Lines in the same paragraph or speech bubble are translated together, while equations and footnotes keep their place.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels stay beside their icons. Lines in the same paragraph or speech bubble are translated together, while equations and footnotes keep their place."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아이콘 옆의 짧은 글과 본문을 구분해요. 같은 문단이나 말풍선 안에서 줄이 바뀌어도 이어서 번역하고, 수식과 각주는 원래 위치에 남겨 둬요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイコン横のラベルと本文を区別します。同じ段落や吹き出しの中で折り返した文をつなげて翻訳し、数式や脚注の位置を保ちます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签仍在对应的图标旁边。同一段落或对话气泡内因换行而分开的句子会连起来翻译，公式和脚注也会保留在原处。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標籤會留在對應的圖像旁。同一段落或對話框中因換行而分開的句子會合併翻譯，公式和註腳也會留在原來的位置。"
+          }
+        }
+      }
+    },
     "Language downloads have not been checked.": {
       "extractionState": "manual",
       "localizations": {
@@ -2734,6 +2839,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "法律資訊"
+          }
+        }
+      }
+    },
+    "Less waiting after a break": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Less waiting after a break"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오랜만에 번역할 때 대기 시간 줄이기"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しばらく使わなかった後の待ち時間を短縮"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩短闲置后首次翻译的等待时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮短再次翻譯時的等候時間"
           }
         }
       }
@@ -3791,41 +3931,6 @@
         }
       }
     },
-    "Press your capture shortcut while the menu is open, then drag over the text. You can still press Space to select a window on the current screen.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press your capture shortcut while the menu is open, then drag over the text. You can still press Space to select a window on the current screen."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "メニューを開いたままキャプチャのショートカットを押し、テキストをドラッグして選択します。スペースキーを押すと、これまでどおり現在の画面からウインドウを選べます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "메뉴를 연 채로 캡처 단축키를 누르고 번역할 글자를 드래그하세요. 스페이스 바를 누르면 기존처럼 현재 화면에서 창을 선택할 수 있어요."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开菜单，按下截图快捷键，然后拖动选中要翻译的文字。你仍可按空格键在当前画面中选择窗口。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開啟選單，按下擷取快速鍵，再拖移選取要翻譯的文字。你仍可按空白鍵，在目前的畫面中選取視窗。"
-          }
-        }
-      }
-    },
     "Processing screen text": {
       "extractionState": "manual",
       "localizations": {
@@ -3896,6 +4001,41 @@
         }
       }
     },
+    "Quick Setup checks your downloaded languages for Low latency. For High fidelity, it checks whether Apple Intelligence is ready.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Setup checks your downloaded languages for Low latency. For High fidelity, it checks whether Apple Intelligence is ready."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘빠른 시작’에서 필요한 준비를 안내해요. ‘빠르게’는 언어 다운로드 상태를, ‘자연스럽게’는 Apple Intelligence를 사용할 수 있는지 확인해요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「クイック設定」では、「速度優先」なら言語のダウンロード状況を、「品質優先」ならApple Intelligenceが使えるかどうかを確認し、次の手順を案内します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“快速设置”会根据当前模式提示你下一步该怎么做。“快速”模式会检查语言下载状态，“高质量”模式会检查 Apple Intelligence 是否已就绪。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「快速設定」會根據目前的模式提示下一步操作。「快速」模式會檢查語言下載狀態，「高品質」模式則會確認 Apple Intelligence 是否已準備就緒。"
+          }
+        }
+      }
+    },
     "Quit SwiftyCrow": {
       "extractionState": "manual",
       "localizations": {
@@ -3962,6 +4102,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "直接翻譯螢幕上的文字"
+          }
+        }
+      }
+    },
+    "Read dense pages more easily": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read dense pages more easily"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "복잡한 화면도 읽기 쉽게"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複雑なページも読みやすく"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻松阅读内容密集的页面"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輕鬆閱讀內容密集的頁面"
           }
         }
       }
@@ -4172,6 +4347,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新開啟 App 後，「快速設定」會保留你選擇的語言和目前的進度。"
+          }
+        }
+      }
+    },
+    "Repeated values in tables use the column heading for context. Text size and placement stay steadier as rows move or change.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeated values in tables use the column heading for context. Text size and placement stay steadier as rows move or change."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표에서 같은 값이 반복되면 열 제목을 참고해 번역해요. 행이 이동하거나 내용이 바뀔 때 글자 크기와 위치가 덜 흔들려요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表に同じ値が繰り返し出てくるときは、列見出しを参考に翻訳します。行が移動したり内容が変わったりしても、文字の大きさや位置が安定します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻译表格中重复出现的值时会参考列标题。滚动表格或内容更新时，字号和位置也更稳定。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻譯表格中重複出現的值時會參考欄位標題。捲動表格或內容更新時，字級和位置也更穩定。"
           }
         }
       }
@@ -6491,72 +6701,72 @@
         }
       }
     },
-    "Try it with a menu": {
+    "Turn on “Keep text recognition ready” in Settings → Translation. It reads sample text without capturing your screen. It’s off by default and may use more power.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try it with a menu"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "メニューで試す"
+            "value": "Turn on “Keep text recognition ready” in Settings → Translation. It reads sample text without capturing your screen. It’s off by default and may use more power."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "메뉴에서 사용해 보기"
+            "value": "설정 → 번역에서 ‘글자 인식 준비 상태 유지’를 켜 보세요. 화면을 캡처하지 않고 앱에 내장된 예시 문구를 읽어요. 기본적으로 꺼져 있고, 켜면 전력 소모가 늘 수 있어요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「設定」→「翻訳」で「文字認識の待ち時間を短縮」をオンにすると、画面をキャプチャせずにアプリ内のサンプル文字を読み取ります。初期設定ではオフです。オンにすると消費電力が増える場合があります。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "试试截取菜单"
+            "value": "在“设置”→“翻译”中开启“保持文字识别就绪”。应用会定期识别内置示例文字，不会截取屏幕。此选项默认关闭，开启后可能增加耗电量。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "試著擷取選單"
+            "value": "在「設定」→「翻譯」開啟「讓文字辨識隨時就緒」。App 會定期辨識內建的範例文字，不會擷取螢幕。此選項預設關閉，開啟後可能增加耗電量。"
           }
         }
       }
     },
-    "Turn this on in Settings → General to take a snapshot of each display before you select an area. It’s off by default.": {
+    "Turn this on in Settings → General. Press your capture shortcut while a menu is open, then drag over the text in the snapshot. The option is off by default.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn this on in Settings → General to take a snapshot of each display before you select an area. It’s off by default."
+            "value": "Turn this on in Settings → General. Press your capture shortcut while a menu is open, then drag over the text in the snapshot. The option is off by default."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「設定」→「一般」でオンにすると、範囲を選ぶ前にすべてのディスプレイをキャプチャします。デフォルトではオフです。"
+            "value": "「設定」→「一般」でオンにします。メニューを開いたままキャプチャのショートカットを押し、画像内のテキストをドラッグして選択します。デフォルトではオフです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "설정 → 일반에서 켜면 영역을 선택하기 전에 모든 디스플레이를 캡처해요. 기본값은 꺼짐이에요."
+            "value": "설정 → 일반에서 켜세요. 메뉴를 열고 캡처 단축키를 누른 다음, 고정된 화면에서 번역할 글자를 드래그하세요. 기본값은 꺼짐이에요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在“设置”→“通用”中打开此选项，即可在选择区域前截取所有显示器的画面。此选项默认关闭。"
+            "value": "在“设置”→“通用”中打开此选项。打开菜单，按下截图快捷键，然后在截图中拖动选中要翻译的文字。此选项默认关闭。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在「設定」→「一般」中開啟此選項，就能在選取區域前擷取所有顯示器的畫面。此選項預設為關閉。"
+            "value": "在「設定」→「一般」中開啟此選項。開啟選單，按下擷取快速鍵，再於截圖中拖移選取要翻譯的文字。此選項預設為關閉。"
           }
         }
       }
