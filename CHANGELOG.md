@@ -8,6 +8,13 @@ All notable changes to SwiftyCrow. This file is the source of truth for the
 release notes shown on the website and on GitHub Releases (the release workflow
 appends an Install / Update section when publishing).
 
+## 2.12.0 (2026-12-18)
+
+### Capture menus and popovers
+
+- Turn on **Freeze screen during area selection** in Settings → General. SwiftyCrow takes a snapshot of each display before you select an area, so you can drag over a menu or search results even after they disappear.
+- The option is off by default. With it off, SwiftyCrow captures the area when you finish dragging. Window selection and live translation always use the current screen.
+
 ## 2.11.0 (2026-12-16)
 
 ### Capture and live translation

@@ -9,19 +9,31 @@ struct WhatsNewView: View {
 
   // MARK: Internal
 
+  static let size = CGSize(width: 580, height: 650)
+
   let version: String
   let onDone: () -> Void
 
   var body: some View {
     VStack(alignment: .leading, spacing: 20) {
       ScrollView {
-        VStack(alignment: .leading, spacing: 24) {
+        VStack(alignment: .leading, spacing: 18) {
           VStack(alignment: .leading, spacing: 8) {
             Text("What's New in SwiftyCrow \(version)").font(.title.weight(.semibold))
+            Text("Capture menus and search results before they disappear.")
+              .font(.subheadline).foregroundStyle(.secondary)
+          }
+          item(
+            "Freeze screen during area selection",
+            icon: "camera.viewfinder",
+            detail: "Turn this on in Settings → General. Press your capture shortcut while a menu is open, then drag over the text in the snapshot. The option is off by default.",
+          )
+          Divider()
+          VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: "SwiftyCrow 2.11.0").font(.title2.weight(.semibold))
             Text("Clearer captures and steadier live translations.")
               .font(.subheadline).foregroundStyle(.secondary)
           }
-          Label("Highlights", systemImage: "sparkles").font(.headline)
           item(
             "Read dense pages more easily",
             icon: "text.alignleft",
@@ -52,7 +64,7 @@ struct WhatsNewView: View {
     }
     .padding(24)
     .padding(.top, 16)
-    .frame(width: 540, height: 600)
+    .frame(width: Self.size.width, height: Self.size.height)
     .sheet(isPresented: $showsChangelog) { BundledDocumentView(document: .changelog) }
   }
 

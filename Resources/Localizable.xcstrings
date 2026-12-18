@@ -565,6 +565,41 @@
         }
       }
     },
+    "Capture menus and search results before they disappear.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture menus and search results before they disappear."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消えてしまうメニューや検索結果もキャプチャできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "금방 사라지는 메뉴나 검색 결과도 캡처할 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单和搜索结果消失前截取画面。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在選單和搜尋結果消失前擷取畫面。"
+          }
+        }
+      }
+    },
     "Capture region": {
       "extractionState": "manual",
       "localizations": {
@@ -2488,41 +2523,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Intelligence 尚未就緒，暫時無法使用「高品質」模式。"
-          }
-        }
-      }
-    },
-    "Highlights": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Highlights"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "주요 변경 사항"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主な変更点"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主要变化"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主要變更"
           }
         }
       }
@@ -6732,6 +6732,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "在「設定」→「翻譯」開啟「讓文字辨識隨時就緒」。App 會定期辨識內建的範例文字，不會擷取螢幕。此選項預設關閉，開啟後可能增加耗電量。"
+          }
+        }
+      }
+    },
+    "Turn this on in Settings → General. Press your capture shortcut while a menu is open, then drag over the text in the snapshot. The option is off by default.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn this on in Settings → General. Press your capture shortcut while a menu is open, then drag over the text in the snapshot. The option is off by default."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「設定」→「一般」でオンにします。メニューを開いたままキャプチャのショートカットを押し、画像内のテキストをドラッグして選択します。デフォルトではオフです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 → 일반에서 켜세요. 메뉴를 열고 캡처 단축키를 누른 다음, 고정된 화면에서 번역할 글자를 드래그하세요. 기본값은 꺼짐이에요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“设置”→“通用”中打开此选项。打开菜单，按下截图快捷键，然后在截图中拖动选中要翻译的文字。此选项默认关闭。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「設定」→「一般」中開啟此選項。開啟選單，按下擷取快速鍵，再於截圖中拖移選取要翻譯的文字。此選項預設為關閉。"
           }
         }
       }
