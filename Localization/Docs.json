@@ -1560,6 +1560,13 @@
     "zh-Hans": "**使用“自动检测”时**",
     "zh-Hant": "**使用「自動偵測」時**"
   },
+  "ac5e289632e4efa4": {
+    "en": "**{0}** When to capture an area",
+    "ja": "**{0}** 範囲をキャプチャするタイミング",
+    "ko": "**{0}** 영역 캡처 시점",
+    "zh-Hans": "**{0}** 截取区域的时机",
+    "zh-Hant": "**{0}** 擷取區域的時機"
+  },
   "acbdf3a7c368e525": {
     "en": "**One-time idle guide:** The idle guide shows once per enable. It appears when the overlay turns on, then stays out of the way. Toggling Live leaves a transparent frame instead of bringing the guide back.",
     "ja": "**1回だけ表示する待機ガイド** 表示を有効にしたときに一度案内し、その後は非表示にします。ライブの切り替えでも案内は再表示せず、透明な範囲だけが残ります。",
@@ -2063,6 +2070,13 @@
     "ko": "필수 환경",
     "zh-Hans": "环境要求",
     "zh-Hant": "環境需求"
+  },
+  "e1df1e18180e748c": {
+    "en": "By default, SwiftyCrow captures the area when you finish dragging. Turn on **Freeze screen during area selection** in Settings → General to capture all displays before selecting an area. Menus and popovers remain visible in the snapshot. Window selection and live translation still use the current screen.",
+    "ja": "通常はドラッグを終えた時点で選択範囲をキャプチャします。「設定」→「一般」で**範囲選択中に画面を固定**をオンにすると、範囲を選ぶ前にすべてのディスプレイをキャプチャします。メニューやポップオーバーが閉じても選択できます。ウインドウの選択とライブ翻訳では、引き続き現在の画面を使います。",
+    "ko": "기본적으로 드래그를 마칠 때 선택한 영역을 캡처해요. 설정 → 일반에서 **영역 선택 중 화면 고정**을 켜면 영역을 선택하기 전에 모든 디스플레이를 캡처해요. 메뉴나 팝오버가 닫혀도 선택할 수 있어요. 창 선택과 실시간 번역은 계속 현재 화면을 사용해요.",
+    "zh-Hans": "默认在拖动结束时截取所选区域。在“设置”→“通用”中打开**选择区域时冻结屏幕**，即可在选择区域前截取所有显示器的画面。即使菜单或弹出窗口关闭，仍能选中其中的内容。选择窗口和实时翻译仍使用当前画面。",
+    "zh-Hant": "預設會在拖移結束時擷取所選區域。在「設定」→「一般」中開啟**選取區域時凍結螢幕**，就會在選取區域前擷取所有顯示器的畫面。即使選單或彈出式視窗關閉，仍能選取其中的內容。選取視窗和即時翻譯仍會使用目前的畫面。"
   },
   "e214953e7677b85d": {
     "en": "Download both the source and target languages, then try again in SwiftyCrow.",

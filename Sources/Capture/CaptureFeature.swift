@@ -207,9 +207,16 @@ struct CaptureFeature {
         )
 
       case .selectRegionRequested:
-        return .run { _ in
-          guard let target = await regionSelector.selectRegion(initialMode: .region) else { return }
-          await regionResult.present(target)
+        return .run { [freeze = state.settings.capture.freezeBeforeSelection] _ in
+          let source: RegionCaptureSource? =
+            if freeze {
+              await regionSelector.selectFrozenRegion()
+            } else {
+              await regionSelector.selectRegion(initialMode: .region).map(RegionCaptureSource.target)
+            }
+          if let source {
+            await regionResult.present(source)
+          }
         }
 
       case .liveSelectRequested:

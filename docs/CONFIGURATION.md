@@ -18,6 +18,7 @@ file while the app is running.
 
 Each table groups related settings from the app.
 
+- **`[capture]`** When to capture an area
 - **`[languages]`** Source and target languages
 - **`[overlay]`** Live translation display
 - **`[shortcuts]`** Global and capture window shortcuts
@@ -48,6 +49,12 @@ During live translation, SwiftyCrow checks the screen more often when the conten
 often when it’s still. It reuses recognition results for unchanged content and checks again as soon
 as scrolling stops. SwiftyCrow ignores the old `[capture].interval` setting and removes it the next
 time it saves the file.
+
+## `[capture]`
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `freezeBeforeSelection` | bool | `false` | By default, SwiftyCrow captures the area when you finish dragging. Turn on **Freeze screen during area selection** in Settings → General to capture all displays before selecting an area. Menus and popovers remain visible in the snapshot. Window selection and live translation still use the current screen. |
 
 ## `[languages]`
 

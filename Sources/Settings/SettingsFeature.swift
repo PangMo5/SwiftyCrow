@@ -12,6 +12,8 @@ import Sharing
 @Reducer
 struct SettingsFeature {
 
+  // MARK: Internal
+
   @ObservableState
   struct State: Equatable {
     var pane = SettingsPane.general
@@ -39,6 +41,7 @@ struct SettingsFeature {
     case accessRequestFinished(Bool)
     case launchAtLoginLoaded(Bool)
     case launchAtLoginChanged(Bool)
+    case freezeBeforeSelectionChanged(Bool)
     case keepOCRReadyChanged(Bool)
     case languagesLoaded(source: [Language], target: [Language])
     case canCheckForUpdatesChanged(Bool)
@@ -133,15 +136,15 @@ struct SettingsFeature {
         state.launchAtLogin = enabled
         return .run { [loginItem] _ in loginItem.setEnabled(enabled) }
 
+      case .freezeBeforeSelectionChanged(let enabled):
+        guard state.settings.capture.freezeBeforeSelection != enabled else { return .none }
+        state.$settings.withLock { $0.capture.freezeBeforeSelection = enabled }
+        return savePreference(state.$settings)
+
       case .keepOCRReadyChanged(let enabled):
         guard state.settings.translation.keepOCRReady != enabled else { return .none }
         state.$settings.withLock { $0.translation.keepOCRReady = enabled }
-        // File storage coalesces rapid changes. Flush this opt-in so a quick
-        // toggle followed by Quit cannot restore the previous choice on launch.
-        return .run { [settings = state.$settings] _ in
-          do { try await settings.save() }
-          catch { Log.ocr.error("Could not save text recognition preference: \(error.localizedDescription, privacy: .private)") }
-        }
+        return savePreference(state.$settings)
 
       case .languagesLoaded(let source, let target):
         state.sourceLanguages = source
@@ -155,6 +158,16 @@ struct SettingsFeature {
       case .checkForUpdatesTapped:
         return .run { [updater] _ in updater.checkForUpdates() }
       }
+    }
+  }
+
+  // MARK: Private
+
+  /// Flush opt-ins so quitting immediately after a change cannot restore the old choice.
+  private func savePreference(_ settings: Shared<AppSettings>) -> Effect<Action> {
+    .run { _ in
+      do { try await settings.save() }
+      catch { Log.settings.error("Could not save preference: \(error.localizedDescription, privacy: .private)") }
     }
   }
 

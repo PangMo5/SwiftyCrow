@@ -111,6 +111,17 @@ private struct GeneralSection: View {
         Text("Launch at login")
         Text("Start SwiftyCrow automatically when you log in.")
       }
+      Toggle(isOn: Binding(
+        get: { store.settings.capture.freezeBeforeSelection },
+        set: { store.send(.freezeBeforeSelectionChanged($0)) },
+      )) {
+        Text("Freeze screen during area selection")
+        Text("Capture the screen first so you can select menus and popovers even after they close.")
+      }
+      .accessibilityIdentifier("freeze-before-selection")
+      if let error = store.$settings.saveError {
+        Text(verbatim: error.localizedDescription).font(.caption).foregroundStyle(.red)
+      }
     } header: {
       Text("General")
     }

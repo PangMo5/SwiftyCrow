@@ -14,6 +14,7 @@ struct AppSettings: Codable, Equatable, Sendable {
   init(from decoder: any Decoder) throws {
     let c = try decoder.container(keyedBy: CodingKeys.self)
     let d = AppSettings()
+    capture = try c.decodeIfPresent(CaptureSettings.self, forKey: .capture) ?? d.capture
     languages = try c.decodeIfPresent(LanguageSettings.self, forKey: .languages) ?? d.languages
     overlay = try c.decodeIfPresent(OverlaySettings.self, forKey: .overlay) ?? d.overlay
     shortcuts = try c.decodeIfPresent(ShortcutSettings.self, forKey: .shortcuts) ?? d.shortcuts
@@ -23,12 +24,26 @@ struct AppSettings: Codable, Equatable, Sendable {
 
   // MARK: Internal
 
+  var capture = CaptureSettings()
   var languages = LanguageSettings()
   var overlay = OverlaySettings()
   var shortcuts = ShortcutSettings()
   var translation = TranslationSettings()
   var updates = UpdateSettings()
 
+}
+
+// MARK: - CaptureSettings
+
+struct CaptureSettings: Codable, Equatable, Sendable {
+  init() { }
+
+  init(from decoder: any Decoder) throws {
+    let c = try decoder.container(keyedBy: CodingKeys.self)
+    freezeBeforeSelection = try c.decodeIfPresent(Bool.self, forKey: .freezeBeforeSelection) ?? false
+  }
+
+  var freezeBeforeSelection = false
 }
 
 // MARK: - LanguageSettings

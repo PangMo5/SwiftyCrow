@@ -36,10 +36,8 @@ enum SelectionMode: Equatable, Sendable {
 
 @DependencyClient
 struct RegionSelectorClient {
-  /// Presents a full-screen selector across every display. In `.region` mode the
-  /// user drags a rectangle; in `.window` mode the window under the cursor
-  /// highlights and a click picks it. Space toggles modes, Escape cancels.
-  /// Returns the chosen target in global AppKit coordinates, or nil if cancelled.
+  /// Only opt-in area captures acquire pixels before the selector takes focus.
+  var selectFrozenRegion: @Sendable () async -> RegionCaptureSource?
   var selectRegion: @Sendable (_ initialMode: SelectionMode) async -> CaptureTarget?
 }
 
@@ -58,7 +56,8 @@ extension RegionSelectorClient: DependencyKey {
       return new
     }
     return RegionSelectorClient(
-      selectRegion: { mode in await resolve().selectRegion(initialMode: mode) }
+      selectFrozenRegion: { await resolve().selectFrozenRegion() },
+      selectRegion: { mode in await resolve().selectRegion(initialMode: mode) },
     )
   }()
 }
@@ -82,11 +81,47 @@ private final class RegionSelectorController {
   /// The window currently under the cursor in `.window` mode (global AppKit).
   private(set) var hovered: PickableWindow?
 
+  func selectFrozenRegion() async -> RegionCaptureSource? {
+    @Dependency(\.screenCapture) var screenCapture
+    @Dependency(\.continuousClock) var clock
+    beginSelection()
+    let request = generation
+    do {
+      let displays = try SelectionDisplay.current()
+      // Both activation and makeKey() can dismiss another app's transient UI.
+      // Acquire every display before ordering even the first selector panel.
+      let snapshots = try await withDeadline(CaptureDeadline.screenCapture, stage: .screenCapture, clock: clock) {
+        [screenCapture] in
+        try await SelectionSnapshot.capture(displays, using: screenCapture)
+      }
+      guard request == generation, !Task.isCancelled else { return nil }
+      guard try SelectionDisplay.current() == displays else { throw ScreenCaptureError.noDisplay }
+      let target = await withCheckedContinuation { continuation in
+        present(initialMode: .region, snapshots: snapshots, continuation)
+      }
+      guard request == generation, !Task.isCancelled, let target else { return nil }
+      switch target {
+      case .region(let rect):
+        guard let snapshot = snapshots.first(where: { $0.display.frame.contains(rect) }) else {
+          throw ScreenCaptureError.noDisplay
+        }
+        let image = try await snapshot.crop(rect)
+        guard request == generation, !Task.isCancelled else { return nil }
+        return .image(image)
+
+      case .window:
+        return .target(target)
+      }
+    } catch {
+      guard request == generation, !Task.isCancelled else { return nil }
+      return .failure(error)
+    }
+  }
+
   func selectRegion(initialMode: SelectionMode) async -> CaptureTarget? {
-    // Tear down any selector still on screen from a previous, abandoned call.
-    finish(nil)
+    beginSelection()
     return await withCheckedContinuation { continuation in
-      present(initialMode: initialMode, continuation)
+      present(initialMode: initialMode, snapshots: [], continuation)
     }
   }
 
@@ -110,6 +145,7 @@ private final class RegionSelectorController {
 
   // MARK: Private
 
+  private var generation = 0
   private var panels = [SelectorPanel]()
   private var views = [SelectionView]()
   private var continuation: CheckedContinuation<CaptureTarget?, Never>?
@@ -117,7 +153,11 @@ private final class RegionSelectorController {
   private var mouseMonitors = [Any]()
   private var keyMonitor: Any?
 
-  private func present(initialMode: SelectionMode, _ continuation: CheckedContinuation<CaptureTarget?, Never>) {
+  private func present(
+    initialMode: SelectionMode,
+    snapshots: [SelectionSnapshot],
+    _ continuation: CheckedContinuation<CaptureTarget?, Never>,
+  ) {
     mode = initialMode
     if mode == .window {
       refreshWindows()
@@ -143,7 +183,8 @@ private final class RegionSelectorController {
       // apps below); the local monitor needs them to track the hovered window.
       panel.acceptsMouseMovedEvents = true
 
-      let view = SelectionView(screen: screen, controller: self)
+      let snapshot = snapshots.first { $0.display.frame == screen.frame }
+      let view = SelectionView(screen: screen, controller: self, snapshot: snapshot?.backdrop.image)
       view.frame = CGRect(origin: .zero, size: screen.frame.size)
       panel.contentView = view
 
@@ -252,6 +293,12 @@ private final class RegionSelectorController {
     keyMonitor = key
   }
 
+  /// A second shortcut supersedes even a snapshot that has not returned yet.
+  private func beginSelection() {
+    generation += 1
+    finish(nil)
+  }
+
   private func finish(_ target: CaptureTarget?) {
     mouseMonitors.forEach(NSEvent.removeMonitor)
     mouseMonitors.removeAll()
@@ -288,7 +335,8 @@ private final class SelectionView: NSView {
 
   // MARK: Lifecycle
 
-  init(screen: NSScreen, controller: RegionSelectorController) {
+  init(screen: NSScreen, controller: RegionSelectorController, snapshot: CGImage?) {
+    self.snapshot = snapshot
     self.screen = screen
     self.controller = controller
     super.init(frame: .zero)
@@ -377,6 +425,9 @@ private final class SelectionView: NSView {
       ),
       options: .alignAllEdgesNearest,
     )
+    if snapshot != nil {
+      selection = selection.intersection(bounds)
+    }
     needsDisplay = true
   }
 
@@ -402,8 +453,18 @@ private final class SelectionView: NSView {
   }
 
   override func draw(_: NSRect) {
+    // Space switches to actual windows, including occluded content. Switching
+    // back restores the original snapshot instead of sampling a second time.
+    if controller.mode == .region, let snapshot {
+      NSGraphicsContext.current?.cgContext.draw(snapshot, in: bounds)
+    }
     NSColor.black.withAlphaComponent(0.28).setFill()
-    bounds.fill()
+    let shade = NSBezierPath(rect: bounds)
+    if controller.mode == .region, !selection.isEmpty {
+      shade.appendRect(selection)
+      shade.windingRule = .evenOdd
+    }
+    shade.fill()
 
     switch controller.mode {
     case .region:
@@ -419,6 +480,7 @@ private final class SelectionView: NSView {
   private let targetLabel = NSTextField(labelWithString: "")
   private let instructions = NSTextField(wrappingLabelWithString: "")
 
+  private let snapshot: CGImage?
   private let screen: NSScreen
   private unowned let controller: RegionSelectorController
   private var startPoint: CGPoint?
@@ -430,9 +492,6 @@ private final class SelectionView: NSView {
 
   private func drawRegionSelection() {
     guard selection.width > 0, selection.height > 0 else { return }
-    // Punch the selection clear so the live screen shows through.
-    selection.fill(using: .clear)
-
     let border = NSBezierPath(rect: selection)
     border.lineWidth = 1.5
     NSColor.controlAccentColor.setStroke()

@@ -85,7 +85,7 @@ extension ScreenCaptureClient: DependencyKey {
             return display.displayID == displayID
           }
           return display.displayID == CGMainDisplayID()
-        } ?? content.displays.first
+        }
 
         guard let display else {
           throw ScreenCaptureError.noDisplay
@@ -118,25 +118,30 @@ extension ScreenCaptureClient: DependencyKey {
           filter = SCContentFilter(display: display, excludingWindows: excludedWindows)
         }
 
+        guard let overlayFrame else {
+          // One-shot selection waits for this frame before taking key focus.
+          let configuration = SCScreenshotConfiguration()
+          configuration.showsCursor = false
+          configuration.dynamicRange = .sdr
+          configuration.width = Int(Double(display.width) * scale)
+          configuration.height = Int(Double(display.height) * scale)
+          let output = try await SCScreenshotManager.captureScreenshot(contentFilter: filter, configuration: configuration)
+          guard let image = output.sdrImage else { throw ScreenCaptureError.unreadableImage }
+          return image
+        }
+
         let configuration = SCStreamConfiguration()
         configuration.pixelFormat = kCVPixelFormatType_32BGRA
         configuration.showsCursor = false
 
-        var capturedFrame: CGRect?
-        if let overlayFrame {
-          guard let frame = screen.frame else { throw ScreenCaptureError.noDisplay }
-          let geometry = try ScreenCaptureRegionGeometry(requested: overlayFrame, display: frame)
-          capturedFrame = geometry.intersection
-          configuration.sourceRect = geometry.sourceRect
-          configuration.width = max(1, Int((geometry.intersection.width * scale).rounded(.up)))
-          configuration.height = max(1, Int((geometry.intersection.height * scale).rounded(.up)))
-        } else {
-          configuration.width = Int(Double(display.width) * scale)
-          configuration.height = Int(Double(display.height) * scale)
-        }
-
+        guard let frame = screen.frame else { throw ScreenCaptureError.noDisplay }
+        let geometry = try ScreenCaptureRegionGeometry(requested: overlayFrame, display: frame)
+        let capturedFrame = geometry.intersection
+        configuration.sourceRect = geometry.sourceRect
+        configuration.width = max(1, Int((capturedFrame.width * scale).rounded(.up)))
+        configuration.height = max(1, Int((capturedFrame.height * scale).rounded(.up)))
         let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
-        guard let overlayFrame, let capturedFrame, overlayFrame != capturedFrame else { return image }
+        guard overlayFrame != capturedFrame else { return image }
         // A partially off-screen panel still renders over its full frame. Keep
         // that canvas extent instead of stretching a clipped screenshot across it.
         let width = max(1, Int((overlayFrame.width * scale).rounded(.up)))

@@ -600,6 +600,41 @@
         }
       }
     },
+    "Capture the screen first so you can select menus and popovers even after they close.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture the screen first so you can select menus and popovers even after they close."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先に画面をキャプチャするので、メニューやポップオーバーが閉じても選択できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면을 먼저 캡처해 메뉴나 팝오버가 닫혀도 선택할 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先截取屏幕，即使菜单或弹出窗口关闭，也能选中其中的内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先擷取螢幕，即使選單或彈出式視窗關閉，仍能選取其中的內容。"
+          }
+        }
+      }
+    },
     "Capture translation": {
       "extractionState": "manual",
       "localizations": {
@@ -2103,6 +2138,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "捲動時即時翻譯更穩定"
+          }
+        }
+      }
+    },
+    "Freeze screen during area selection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freeze screen during area selection"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲選択中に画面を固定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영역 선택 중 화면 고정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择区域时冻结屏幕"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選取區域時凍結螢幕"
           }
         }
       }
