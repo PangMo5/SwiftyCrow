@@ -16,6 +16,40 @@ struct CapturePresentationTests {
 
   // MARK: Internal
 
+  @Test
+  func `late screen acquisition errors cannot replace a newer selection`() async {
+    let started = AsyncStream<Void>.makeStream()
+    let release = AsyncStream<Void>.makeStream()
+    let selector = RegionSelectorClient.liveValue
+    let first = Task {
+      await withDependencies {
+        $0.continuousClock = ContinuousClock()
+        $0.screenCapture.captureImage = { _, _, _ in
+          started.continuation.yield(())
+          for await _ in release.stream { break }
+          throw ScreenCaptureError.noDisplay
+        }
+      } operation: {
+        await selector.selectFrozenRegion()
+      }
+    }
+    for await _ in started.stream { break }
+    let second = await withDependencies {
+      $0.continuousClock = ContinuousClock()
+      $0.screenCapture.captureImage = { _, _, _ in throw ScreenCaptureError.permissionRequired }
+    } operation: {
+      await selector.selectFrozenRegion()
+    }
+    release.continuation.finish()
+    if case .failure(let error) = second {
+      #expect(error as? ScreenCaptureError == .permissionRequired)
+    } else {
+      Issue.record("Expected the current request to surface its permission error")
+    }
+    let original = await first.value
+    #expect(original == nil)
+  }
+
   @Test(arguments: [false, true])
   func `result window waits for source acquisition`(_ fails: Bool) async throws {
     let started = AsyncStream<Void>.makeStream()
@@ -27,9 +61,10 @@ struct CapturePresentationTests {
       $0.defaultFileStorage = .inMemory
       $0.continuousClock = TestClock()
       $0.languageDetection = .liveValue
-      $0.screenCapture.captureImage = { _, _, excludedPID in
+      $0.screenCapture.captureImage = { frame, _, excludedPID in
         #expect(!captureRunsOnMainThread())
         #expect(excludedPID == ProcessInfo.processInfo.processIdentifier)
+        #expect(frame == CGRect(x: 0, y: 0, width: 32, height: 32))
         started.continuation.yield(())
         for await _ in release.stream { break }
         if fails {
@@ -46,7 +81,7 @@ struct CapturePresentationTests {
       }
     } operation: {
       let controller = RegionResultWindowController()
-      controller.present(target: .region(CGRect(x: 0, y: 0, width: 32, height: 32)))
+      controller.present(source: .target(.region(CGRect(x: 0, y: 0, width: 32, height: 32))))
       return controller
     }
     let panel = try #require(controller.panel)
@@ -82,8 +117,8 @@ struct CapturePresentationTests {
       $0.defaultFileStorage = .inMemory
       $0.continuousClock = TestClock()
       $0.languageDetection = .liveValue
-      $0.screenCapture.captureImage = { frame, _, _ in
-        if frame?.width == 32 {
+      $0.screenCapture.captureWindow = { id in
+        if id == 42 {
           started.continuation.yield(())
           for await _ in release.stream { break }
         }
@@ -92,7 +127,7 @@ struct CapturePresentationTests {
       $0.ocr.recognizeCapture = { _, _, _ in OCRResult(lines: []) }
     } operation: {
       let controller = RegionResultWindowController()
-      controller.present(target: .region(CGRect(x: 0, y: 0, width: 32, height: 32)))
+      controller.present(source: .target(.window(id: 42, frame: .zero)))
       return controller
     }
     let previousPanel = try #require(controller.panel)
@@ -103,10 +138,9 @@ struct CapturePresentationTests {
       $0.defaultFileStorage = .inMemory
       $0.continuousClock = TestClock()
       $0.languageDetection = .liveValue
-      $0.screenCapture.captureImage = { _, _, _ in image }
       $0.ocr.recognizeCapture = { _, _, _ in OCRResult(lines: []) }
     } operation: {
-      controller.present(target: .region(CGRect(x: 0, y: 0, width: 64, height: 32)))
+      controller.present(source: .image(image))
     }
     let currentPanel = try #require(controller.panel)
     let currentTask = try #require(controller.captureTask)

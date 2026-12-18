@@ -75,7 +75,7 @@ final class CaptureQualityRunner {
     let cached = reuse && traceDirectory == nil ? recognitionCache.lookup(data: data, language: language) : nil
     let recognition = LockIsolated<OCRResult?>(nil)
     let state = withDependencies { $0.defaultFileStorage = .inMemory } operation: {
-      RegionCaptureFeature.State(target: .region(CGRect(origin: .zero, size: size)))
+      RegionCaptureFeature.State()
     }
     state.$settings.withLock {
       $0.languages.source = Language(code: item.sourceLanguage ?? Language.autoCode)
@@ -87,10 +87,6 @@ final class CaptureQualityRunner {
       $0.translation = .liveValue
       $0.uuid = .incrementing
       $0.continuousClock = ContinuousClock()
-      // The fixture replaces only screen acquisition. Preview delivery,
-      // recognition, concurrent translation/restoration and reducer delivery
-      // now follow the actual user-action path instead of injecting final OCR.
-      $0.screenCapture.captureImage = { _, _, _ in image }
       $0.ocr.recognizeCapture = { image, language, textReady in
         let result: OCRResult
         if let cached {
@@ -113,7 +109,7 @@ final class CaptureQualityRunner {
         return result
       }
     }
-    await store.send(.task).finish()
+    await store.send(.task(.image(image))).finish()
     guard let ocr = recognition.value else {
       throw NSError(domain: "CaptureQuality", code: 1, userInfo: [
         NSLocalizedDescriptionKey: store.state.lastError ?? "Capture completed without a recognition result"

@@ -17,7 +17,7 @@ struct CapturePreviewProgressTests {
   @Test(arguments: [false, true])
   func `auto source failure keeps original and stops loading with an explicit error`(_ missingModel: Bool) async throws {
     var state = withDependencies { $0.defaultFileStorage = .inMemory } operation: {
-      RegionCaptureFeature.State(target: .region(.zero))
+      RegionCaptureFeature.State()
     }
     state.isRecognizing = true
     let original = try #require(fixture())
@@ -56,7 +56,7 @@ struct CapturePreviewProgressTests {
   @Test
   func `translation can finish during restoration but cannot paint unrestored pixels`() async throws {
     var state = withDependencies { $0.defaultFileStorage = .inMemory } operation: {
-      RegionCaptureFeature.State(target: .region(CGRect(x: 0, y: 0, width: 300, height: 200)))
+      RegionCaptureFeature.State()
     }
     state.isRecognizing = true
     state.$settings.withLock {
@@ -101,7 +101,7 @@ struct CapturePreviewProgressTests {
   @Test
   func `restoration failure discards provisional translations and late responses`() async throws {
     var state = withDependencies { $0.defaultFileStorage = .inMemory } operation: {
-      RegionCaptureFeature.State(target: .region(.zero))
+      RegionCaptureFeature.State()
     }
     state.isRestoring = true
     let original = try #require(fixture())
@@ -125,7 +125,7 @@ struct CapturePreviewProgressTests {
   @Test
   func `original preview is available while OCR runs and survives an OCR failure`() async throws {
     var state = withDependencies { $0.defaultFileStorage = .inMemory } operation: {
-      RegionCaptureFeature.State(target: .region(CGRect(x: 0, y: 0, width: 300, height: 200)))
+      RegionCaptureFeature.State()
     }
     state.isRecognizing = true
     let store = TestStore(initialState: state) { RegionCaptureFeature() }

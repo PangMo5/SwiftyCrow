@@ -14,7 +14,7 @@ struct OverlayReadingOrderTests {
   @Test(arguments: [false, true])
   func `both copy actions follow the original vertical article`(_ translated: Bool) async {
     var state = withDependencies { $0.defaultFileStorage = .inMemory } operation: {
-      RegionCaptureFeature.State(target: .region(.zero))
+      RegionCaptureFeature.State()
     }
     state.overlayLines = [
       line("川沿いの本屋", x: 0.07, vertical: false),

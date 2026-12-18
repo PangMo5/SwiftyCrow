@@ -501,7 +501,8 @@ struct LiveCapturePipelineTests {
       """)
     expectNoDifference(settings.languages.target, Language(code: "ko"))
     let encoded = String(decoding: try TOMLEncoder().encode(settings), as: UTF8.self)
-    #expect(!encoded.contains("[capture]"))
+    #expect(!settings.capture.freezeBeforeSelection)
+    #expect(encoded.contains("freezeBeforeSelection = false"))
     #expect(!encoded.contains("interval"))
   }
 

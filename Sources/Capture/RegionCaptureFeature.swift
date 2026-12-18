@@ -10,6 +10,16 @@ import Foundation
 import Sharing
 import SwiftUI
 
+// MARK: - RegionCaptureSource
+
+/// A frozen region owns the pixels shown during the drag. Other selections
+/// are acquired after the selector closes, including windows picked by ID.
+enum RegionCaptureSource: Sendable {
+  case image(CGImage)
+  case target(CaptureTarget)
+  case failure(any Error)
+}
+
 // MARK: - RegionCaptureFeature
 
 @Reducer
@@ -19,7 +29,6 @@ struct RegionCaptureFeature {
 
   @ObservableState
   struct State: Equatable {
-    var target: CaptureTarget
     var backdrop: OverlayBackdrop?
     var overlayLines = [OverlayLine]()
     var isTranslating = false
@@ -54,7 +63,7 @@ struct RegionCaptureFeature {
   }
 
   enum Action {
-    case task
+    case task(RegionCaptureSource)
     case captureIsTakingLong
     case capturePreviewReady(OverlayBackdrop)
     case resultWindowPresented
@@ -77,18 +86,17 @@ struct RegionCaptureFeature {
   var body: some Reducer<State, Action> {
     Reduce { state, action in
       switch action {
-      case .task:
+      case .task(let source):
         guard !state.isRecognizing, state.backdrop == nil else { return .none }
         state.isRecognizing = true
         state.startedAt = .now
         state.requestedSettings = state.settings
-        let target = state.target
         return .merge(
           .run { [clock] send in
             try await clock.sleep(for: .seconds(2))
             await send(.captureIsTakingLong)
           }.cancellable(id: CancelID.slowHint),
-          captureEffect(target: target, settings: state.settings),
+          captureEffect(source: source, settings: state.settings),
         )
 
       case .captureIsTakingLong:
@@ -311,18 +319,16 @@ struct RegionCaptureFeature {
     }
   }
 
-  private func captureEffect(target: CaptureTarget, settings: AppSettings) -> Effect<Action> {
+  private func captureEffect(source: RegionCaptureSource, settings: AppSettings) -> Effect<Action> {
     .run { [clock, ocr, screenCapture] send in
       let captured = await Result {
-        // Both stages are bounded so a daemon that stops answering surfaces as an
-        // error instead of an endlessly spinning window, and the message names
-        // which stage it was.
-        let image = try await withDeadline(
-          CaptureDeadline.screenCapture,
-          stage: .screenCapture,
-          clock: clock,
-        ) {
-          let image: CGImage =
+        let image: CGImage
+        switch source {
+        case .image(let selected):
+          image = selected
+
+        case .target(let target):
+          image = try await withDeadline(CaptureDeadline.screenCapture, stage: .screenCapture, clock: clock) {
             switch target {
             case .region(let region):
               try await screenCapture.captureImage(
@@ -334,7 +340,10 @@ struct RegionCaptureFeature {
             case .window(let id, _):
               try await screenCapture.captureWindow(id)
             }
-          return image
+          }
+
+        case .failure(let error):
+          throw error
         }
         try Task.checkCancellation()
         // Present the exact immutable pixels immediately. PNG compression
@@ -384,10 +393,8 @@ extension CGImage {
 
 @DependencyClient
 struct RegionResultClient {
-  /// Captures `target` (a dragged region or a picked window), runs OCR + per-line
-  /// translation, and shows the result window with the translation drawn in place
-  /// over the screenshot.
-  var present: @Sendable (_ target: CaptureTarget) async -> Void
+  /// Runs OCR and translation for the selection, or shows its acquisition error.
+  var present: @Sendable (_ source: RegionCaptureSource) async -> Void
 }
 
 // MARK: DependencyKey
@@ -405,7 +412,7 @@ extension RegionResultClient: DependencyKey {
       return new
     }
     return RegionResultClient(
-      present: { target in await resolve().present(target: target) }
+      present: { source in await resolve().present(source: source) }
     )
   }()
 }
@@ -427,12 +434,12 @@ final class RegionResultWindowController {
   private(set) var panel: NSWindow?
   private(set) var captureTask: StoreTask?
 
-  func present(target: CaptureTarget) {
+  func present(source: RegionCaptureSource) {
     captureTask?.cancel()
     observeToken = nil
     panel?.close()
 
-    let store = Store(initialState: RegionCaptureFeature.State(target: target)) {
+    let store = Store(initialState: RegionCaptureFeature.State()) {
       RegionCaptureFeature()
     }
     let panel = ResultPanel(
@@ -500,7 +507,7 @@ final class RegionResultWindowController {
         NSApp.activate(ignoringOtherApps: true)
       }
     }
-    captureTask = store.send(.task)
+    captureTask = store.send(.task(source))
     closeObserver = NotificationCenter.default.addObserver(
       forName: NSWindow.willCloseNotification,
       object: panel,

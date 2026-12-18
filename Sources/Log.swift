@@ -16,6 +16,7 @@ enum Log {
   static let capture = Logger(subsystem: subsystem, category: "Capture")
   static let loginItem = Logger(subsystem: subsystem, category: "LoginItem")
   static let ocr = Logger(subsystem: subsystem, category: "OCR")
+  static let settings = Logger(subsystem: subsystem, category: "Settings")
   static let translation = Logger(subsystem: subsystem, category: "Translation")
 
   private static let subsystem = "dev.PangMo5.SwiftyCrow"
